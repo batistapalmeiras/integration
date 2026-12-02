@@ -6,7 +6,7 @@ import { TonePill } from '../../../components/StatusPill';
 import { Couple } from '../../../domain/couples';
 import { MEMBERSHIP_STATUS_LABELS, MEMBERSHIP_STATUS_TONES } from '../../../domain/memberRecords';
 import { MemberRow } from '../../../repositories/memberRecords';
-import { CoupleCard, CoupleGrid, MemberCard, MemberCardName } from '../styles';
+import { ConfirmedChip, CoupleCard, CoupleGrid, MemberCard, MemberCardName, PhotoFrame } from '../styles';
 
 type PhotoUrls = Record<string, string>;
 
@@ -27,7 +27,16 @@ function StatusPill({ member }: { member: MemberRow }) {
 export function MemberTileContent({ member, photoUrl, interactive = false }: EntryProps) {
   return (
     <>
-      <MemberPhoto url={photoUrl} size={MEMBER_PHOTO_SIZE} shape="square" interactive={interactive} fluid />
+      <PhotoFrame>
+        <MemberPhoto url={photoUrl} size={MEMBER_PHOTO_SIZE} shape="square" interactive={interactive} fluid />
+        {member.registrationConfirmed && (
+          <ConfirmedChip>
+            <TonePill $tone="success" title="Cadastro confirmado">
+              Confirmado
+            </TonePill>
+          </ConfirmedChip>
+        )}
+      </PhotoFrame>
       <MemberCardName>{member.name}</MemberCardName>
       <StatusPill member={member} />
       {member.consolidation && <ConsolidationPill state={member.consolidation} />}

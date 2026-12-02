@@ -117,7 +117,8 @@ create table public.member_profiles (
   address_reference text,
   cpf text,
   photo_updated_at timestamp with time zone,
-  photo_folder text
+  photo_folder text,
+  registration_confirmed_at timestamp with time zone
 );
 
 create table public.membership_alert_resolutions (

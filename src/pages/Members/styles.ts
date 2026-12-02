@@ -26,6 +26,17 @@ export const MemberCard = styled.div<{ $clickable: boolean }>`
   cursor: ${({ $clickable }) => ($clickable ? 'pointer' : 'default')};
 `;
 
+export const PhotoFrame = styled.div`
+  position: relative;
+  width: 100%;
+`;
+
+export const ConfirmedChip = styled.span`
+  position: absolute;
+  top: ${({ theme }) => theme.spacing.sm};
+  right: ${({ theme }) => theme.spacing.sm};
+`;
+
 export const MemberCardName = styled.span`
   display: -webkit-box;
   -webkit-line-clamp: 2;

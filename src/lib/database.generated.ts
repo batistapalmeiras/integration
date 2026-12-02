@@ -589,6 +589,7 @@ export type Database = {
           person_id: string
           photo_folder: string | null
           photo_updated_at: string | null
+          registration_confirmed_at: string | null
         }
         Insert: {
           address_city?: string | null
@@ -606,6 +607,7 @@ export type Database = {
           person_id: string
           photo_folder?: string | null
           photo_updated_at?: string | null
+          registration_confirmed_at?: string | null
         }
         Update: {
           address_city?: string | null
@@ -623,6 +625,7 @@ export type Database = {
           person_id?: string
           photo_folder?: string | null
           photo_updated_at?: string | null
+          registration_confirmed_at?: string | null
         }
         Relationships: [
           {

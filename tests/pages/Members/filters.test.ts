@@ -15,6 +15,7 @@ const member = (overrides: Partial<MemberRow>): MemberRow => ({
   gender: null,
   maritalStatus: null,
   inSmallGroup: true,
+  registrationConfirmed: false,
   inMinistry: true,
   ...overrides,
 });

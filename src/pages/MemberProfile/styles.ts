@@ -16,6 +16,12 @@ export const StatusRow = styled.div`
   }
 `;
 
+export const ConfirmationGroup = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+`;
+
 export const RelativeGrid = styled(Fields)`
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 `;

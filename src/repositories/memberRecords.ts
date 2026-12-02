@@ -48,6 +48,19 @@ const PROFILE_COLUMNS = {
 
 type ProfileKey = keyof typeof PROFILE_COLUMNS;
 
+const ADDRESS_KEYS = [
+  'addressZip',
+  'addressStreet',
+  'addressNumber',
+  'addressComplement',
+  'addressNeighborhood',
+  'addressCity',
+  'addressState',
+  'addressReference',
+] as const satisfies readonly ProfileKey[];
+
+export type MemberAddress = Pick<MemberRecord, (typeof ADDRESS_KEYS)[number]>;
+
 const blankToNull = (value: string) => (value.trim() === '' ? null : value.trim());
 
 const digitsOrNull = (value: string) => blankToNull(onlyDigits(value));
@@ -119,6 +132,7 @@ export interface MemberPage {
   info: MemberRecordInfo;
   community: MemberCommunity;
   flags: MemberFlagMark[];
+  registrationConfirmedAt: string | null;
 }
 
 const MEMBER_PAGE_COLUMNS =
@@ -180,18 +194,38 @@ export async function getMemberPage(personId: string): Promise<MemberPage> {
     flags: member.member_flags.flatMap(({ flag, created_at }) =>
       isMemberFlag(flag) ? [{ flag, flaggedAt: created_at }] : [],
     ),
+    registrationConfirmedAt: member.member_profiles?.registration_confirmed_at ?? null,
   };
 }
 
-export async function saveMemberRecord(personId: string, record: MemberRecord): Promise<void> {
-  const profile: Record<string, string | number | boolean | null> = Object.fromEntries(
-    (Object.entries(PROFILE_COLUMNS) as [ProfileKey, string][]).map(([key, column]) => [
-      column,
-      blankToNull(record[key]),
+export async function setRegistrationConfirmed(personId: string, confirmed: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('member_profiles')
+    .upsert(
+      { person_id: personId, registration_confirmed_at: confirmed ? new Date().toISOString() : null },
+      { onConflict: 'person_id' },
+    );
+  if (error) throw error;
+}
+
+function profileRow<K extends ProfileKey>(record: Pick<MemberProfile, K>, keys: readonly K[]): Record<string, string | null> {
+  return Object.fromEntries(
+    keys.map((key) => [
+      PROFILE_COLUMNS[key],
+      key === 'cpf' || key === 'addressZip' ? digitsOrNull(record[key]) : blankToNull(record[key]),
     ]),
   );
-  profile.cpf = digitsOrNull(record.cpf);
-  profile.address_zip = digitsOrNull(record.addressZip);
+}
+
+export async function saveMemberAddress(personId: string, address: MemberAddress): Promise<void> {
+  const { error } = await supabase
+    .from('member_profiles')
+    .upsert({ person_id: personId, ...profileRow(address, ADDRESS_KEYS) }, { onConflict: 'person_id' });
+  if (error) throw error;
+}
+
+export async function saveMemberRecord(personId: string, record: MemberRecord): Promise<void> {
+  const profile = profileRow(record, Object.keys(PROFILE_COLUMNS) as ProfileKey[]);
 
   const results = await Promise.all([
     supabase
@@ -232,13 +266,14 @@ export interface MemberRow {
   maritalStatus: MaritalStatus | null;
   inSmallGroup: boolean;
   inMinistry: boolean;
+  registrationConfirmed: boolean;
 }
 
 export async function listMemberRows(): Promise<MemberRow[]> {
   const [{ data, error }, consolidations] = await Promise.all([
     supabase
       .from('people')
-      .select('id, name, phone, entry_type, membership_status, member_profiles(photo_updated_at, photo_folder, gender, marital_status), member_flags(flag), person_sensitive(birth_date), person_small_groups!person_small_groups_person_id_fkey(small_group_id), person_ministries(ministry_id)')
+      .select('id, name, phone, entry_type, membership_status, member_profiles(photo_updated_at, photo_folder, gender, marital_status, registration_confirmed_at), member_flags(flag), person_sensitive(birth_date), person_small_groups!person_small_groups_person_id_fkey(small_group_id), person_ministries(ministry_id)')
       .eq('status', 'member')
       .order('name', { ascending: true }),
     listConsolidationStates(),
@@ -254,6 +289,7 @@ export async function listMemberRows(): Promise<MemberRow[]> {
       consolidation: consolidations[row.id] ?? null,
       inSmallGroup: smallGroups.length > 0,
       inMinistry: ministries.length > 0,
+      registrationConfirmed: profile?.registration_confirmed_at != null,
       birthDate: sensitive?.birth_date ?? null,
       gender: toGender(profile?.gender ?? null),
       maritalStatus: toMaritalStatus(profile?.marital_status ?? null),

@@ -39,6 +39,7 @@ import { FamilyPanel } from './components/FamilyPanel';
 import { GroupNames } from './components/GroupNames';
 import { MemberHistory } from './components/MemberHistory';
 import { PhotoModal } from './components/PhotoModal';
+import { RegistrationConfirmation } from './components/RegistrationConfirmation';
 import {
   HeroCards,
   HeroFrame,
@@ -95,7 +96,7 @@ export function MemberProfile({ id }: MemberProfileProps) {
   if (loadError) return <Empty title="Membro não encontrado" description={loadError} />;
   if (!page) return <Skeleton $h="320px" />;
 
-  const { record, info, community, flags } = page;
+  const { record, info, community, flags, registrationConfirmedAt } = page;
   const councils = info.council ? [info.council] : [];
   const smallGroups = community.smallGroupNames;
   const ministries = community.ministryNames;
@@ -212,6 +213,7 @@ export function MemberProfile({ id }: MemberProfileProps) {
               </LinkButton>
             )}
             <AccessRolePill personId={id} />
+            <RegistrationConfirmation personId={id} confirmedAt={registrationConfirmedAt} />
           </HeroStatus>
           <HeroCards>
             <MemberFlagsCard flags={flags} />
