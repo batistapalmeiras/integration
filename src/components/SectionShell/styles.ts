@@ -54,18 +54,6 @@ export const BackButton = styled.button`
   }
 `;
 
-export const BrandLink = styled(Link)`
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-`;
-
-export const BrandLogo = styled.img`
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-`;
-
 export const SectionSwitcher = styled.nav`
   display: flex;
   gap: 4px;

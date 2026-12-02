@@ -5,12 +5,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useMediaQuery } from 'bp-kit';
 import { ChevronLeft, LucideIcon } from 'lucide-react';
 // Components
-import logo from '../../assets/palmeiras-horizontal-verde.png';
 import { useFlowPath } from '../Layout/flow';
 import { SideNav, SideNavAreaLabel, SideNavLink, SIDEMENU_MEDIA } from '../Layout/styles';
 // Local
-import { AppRoute } from '../../routes/paths';
-import { BackButton, BrandLink, BrandLogo, Content, Header, Page, SectionMenu, SectionSwitcher, SwitcherLink } from './styles';
+import { BackButton, Content, Header, Page, SectionMenu, SectionSwitcher, SwitcherLink } from './styles';
 
 export interface SectionItem {
   label: string;
@@ -38,9 +36,6 @@ export function SectionShell({ title, items, switcher = false, children }: Props
           <ChevronLeft size={20} />
           Voltar
         </BackButton>
-        <BrandLink to={AppRoute.Dashboard}>
-          <BrandLogo src={logo} alt="Palmeiras Igreja Batista" />
-        </BrandLink>
       </Header>
       {desktop ? (
         <>
