@@ -12,16 +12,37 @@ import { SwitchRow } from '../../../components/SwitchRow';
 import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MEMBER_FLAGS, MemberFlag } from '../../../domain/memberFlags';
 import { MemberRecord } from '../../../domain/memberRecords';
 import { firstNameOf } from '../../../domain/text';
-import { RecordSection, RecordSectionFields, saveRecord, sectionResolver } from '../../../features/memberRecord';
+import {
+  RecordSection,
+  RecordSectionFields,
+  saveAddress,
+  saveRecord,
+  sectionResolver,
+} from '../../../features/memberRecord';
 import { invalidateQueries } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { sameItems } from '../../../lib/sameItems';
 import { Relative } from '../../../repositories/family';
+import { MemberAddress } from '../../../repositories/memberRecords';
 import { addMemberFlags, listMemberFlags, removeMemberFlags, saveMemberFlags } from '../../../repositories/memberFlags';
 
-interface SpouseOffer {
-  action: 'add' | 'remove';
-  flags: MemberFlag[];
+type SpouseOffer =
+  | { kind: 'flags'; action: 'add' | 'remove'; flags: MemberFlag[] }
+  | { kind: 'address'; address: MemberAddress };
+
+const flagNamesOf = (flags: MemberFlag[]) => flags.map((flag) => MEMBER_FLAG_LABELS[flag].toLowerCase()).join(' e ');
+
+const offerTitle = (offer: SpouseOffer) => (offer.kind === 'address' ? 'Endereço salvo' : 'Sinalização salva');
+
+function offerQuestion(offer: SpouseOffer): string {
+  if (offer.kind === 'address') return 'Atualizar o endereço também?';
+  const names = flagNamesOf(offer.flags);
+  return offer.action === 'add' ? `Marcar também como ${names}?` : `Também está como ${names}. Desmarcar?`;
+}
+
+function offerYes(offer: SpouseOffer): string {
+  if (offer.kind === 'address') return 'Sim, atualizar';
+  return offer.action === 'add' ? 'Sim, marcar' : 'Sim, desmarcar';
 }
 
 interface Props {
@@ -62,7 +83,7 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
         await saveMemberFlags(personId, flags, nextFlags);
         await invalidateQueries(queryKeys.memberPage(personId));
       }
-      const offer = spouse && flags ? await spouseOfferFor(spouse.id, flags) : null;
+      const offer = await spouseOfferAfterSave(values);
       if (offer) {
         setSpouseOffer(offer);
         return;
@@ -73,44 +94,48 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
     }
   });
 
-  const spouseOfferFor = async (spouseId: string, current: MemberFlag[]): Promise<SpouseOffer | null> => {
+  const spouseOfferAfterSave = async (values: MemberRecord): Promise<SpouseOffer | null> => {
+    if (!spouse) return null;
+    if (section.id === 'address') return isDirty ? { kind: 'address', address: values } : null;
+    return flags ? spouseFlagOffer(spouse.id, flags) : null;
+  };
+
+  const spouseFlagOffer = async (spouseId: string, current: MemberFlag[]): Promise<SpouseOffer | null> => {
     const added = nextFlags.filter((flag) => !current.includes(flag));
-    if (added.length > 0) return { action: 'add', flags: added };
+    if (added.length > 0) return { kind: 'flags', action: 'add', flags: added };
     const removed = flaggable ? current.filter((flag) => !nextFlags.includes(flag)) : [];
     if (removed.length === 0) return null;
     const spouseFlags = await listMemberFlags(spouseId);
     const shared = removed.filter((flag) => spouseFlags.includes(flag));
-    return shared.length > 0 ? { action: 'remove', flags: shared } : null;
+    return shared.length > 0 ? { kind: 'flags', action: 'remove', flags: shared } : null;
   };
 
   const applyToSpouse = async (offer: SpouseOffer) => {
     if (!spouse) return;
     setSharing(true);
     try {
-      await (offer.action === 'add' ? addMemberFlags : removeMemberFlags)(spouse.id, offer.flags);
-      await invalidateQueries(queryKeys.memberPage(spouse.id));
+      if (offer.kind === 'address') {
+        await saveAddress(spouse.id, offer.address);
+      } else {
+        await (offer.action === 'add' ? addMemberFlags : removeMemberFlags)(spouse.id, offer.flags);
+        await invalidateQueries(queryKeys.memberPage(spouse.id));
+      }
       close();
     } catch (e) {
       setSharing(false);
-      showToast(e instanceof Error ? e.message : `Não foi possível salvar a sinalização de ${spouse.name}.`);
+      showToast(e instanceof Error ? e.message : `Não foi possível salvar as alterações de ${spouse.name}.`);
     }
   };
 
   if (spouse && spouseOffer) {
-    const flagNames = spouseOffer.flags.map((flag) => MEMBER_FLAG_LABELS[flag].toLowerCase()).join(' e ');
-    const adding = spouseOffer.action === 'add';
     return (
       <>
-        <ModalTitle onClose={close}>Sinalização salva</ModalTitle>
+        <ModalTitle onClose={close}>{offerTitle(spouseOffer)}</ModalTitle>
         <YesNoPrompt
-          label={
-            adding
-              ? `Marcar também como ${flagNames}?`
-              : `Também está como ${flagNames}. Desmarcar?`
-          }
+          label={offerQuestion(spouseOffer)}
           subject={spouse.name}
           disabled={sharing}
-          yesLabel={`${adding ? 'Sim, marcar' : 'Sim, desmarcar'} ${firstNameOf(spouse.name)}`}
+          yesLabel={`${offerYes(spouseOffer)} ${firstNameOf(spouse.name)}`}
           noLabel="Não"
           onChange={(apply) => (apply ? applyToSpouse(spouseOffer) : close())}
         />

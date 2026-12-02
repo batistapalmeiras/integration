@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 // Local
 import { MemberFlag } from '../../../src/domain/memberFlags';
 import { MemberRecord } from '../../../src/domain/memberRecords';
-import { MEMBER_RECORD_SECTIONS, saveRecord } from '../../../src/features/memberRecord';
+import { MEMBER_RECORD_SECTIONS, saveAddress, saveRecord } from '../../../src/features/memberRecord';
 import { EditSectionModal } from '../../../src/pages/MemberProfile/components/EditSectionModal';
 import {
   addMemberFlags,
@@ -18,6 +18,7 @@ import { renderScreen } from '../../support/render';
 vi.mock('../../../src/features/memberRecord', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../src/features/memberRecord')>()),
   saveRecord: vi.fn().mockResolvedValue(undefined),
+  saveAddress: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('../../../src/repositories/memberFlags', () => ({
   addMemberFlags: vi.fn().mockResolvedValue(undefined),
@@ -183,5 +184,55 @@ describe('edit the personal data and the address', () => {
     expect(screen.getByDisplayValue('Cinquentenário')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Belo Horizonte')).toBeInTheDocument();
     expect(screen.getByDisplayValue('MG')).toBeInTheDocument();
+  });
+});
+
+describe('edit the address of a member with a spouse', () => {
+  const address = MEMBER_RECORD_SECTIONS.find((section) => section.id === 'address')!;
+
+  const renderAddress = () => {
+    const close = vi.fn();
+    renderScreen(
+      <EditSectionModal
+        personId="p1"
+        record={record}
+        section={address}
+        optionalPhone={false}
+        spouse={{ id: 'p2', name: 'Bruno Lima' }}
+        close={close}
+      />,
+      { role: UserRole.GeneralAdmin },
+    );
+    return close;
+  };
+
+  afterEach(() => vi.clearAllMocks());
+
+  it('asks to update the spouse too and copies the address only when the general admin says yes', async () => {
+    const close = renderAddress();
+
+    await userEvent.type(screen.getByPlaceholderText('MG'), 'SP');
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(saveRecord).toHaveBeenCalled();
+    expect(screen.getByText('Atualizar o endereço também?')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
+    expect(close).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sim, atualizar Bruno' }));
+
+    expect(saveAddress).toHaveBeenCalledWith('p2', expect.objectContaining({ addressState: 'SP' }));
+    expect(close).toHaveBeenCalled();
+  });
+
+  it('leaves the spouse as is when the answer is no', async () => {
+    const close = renderAddress();
+
+    await userEvent.type(screen.getByPlaceholderText('MG'), 'SP');
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Não' }));
+
+    expect(saveAddress).not.toHaveBeenCalled();
+    expect(close).toHaveBeenCalled();
   });
 });

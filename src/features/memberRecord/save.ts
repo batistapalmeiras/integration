@@ -5,7 +5,7 @@ import { FieldErrors, Resolver } from 'react-hook-form';
 import { MemberRecord } from '../../domain/memberRecords';
 import { invalidateQueries, markPipelineStale } from '../../lib/queryCache';
 import { queryKeys } from '../../lib/queryKeys';
-import { saveMemberRecord } from '../../repositories/memberRecords';
+import { MemberAddress, saveMemberAddress, saveMemberRecord } from '../../repositories/memberRecords';
 import { memberRecordSchema } from './schema';
 import { RecordSection } from './sections';
 
@@ -24,6 +24,12 @@ export function sectionResolver(section: RecordSection, optionalPhone: boolean):
 
 export async function saveRecord(personId: string, record: MemberRecord): Promise<void> {
   await saveMemberRecord(personId, record);
+  await markPipelineStale();
+  await invalidateQueries(queryKeys.memberPage(personId));
+}
+
+export async function saveAddress(personId: string, address: MemberAddress): Promise<void> {
+  await saveMemberAddress(personId, address);
   await markPipelineStale();
   await invalidateQueries(queryKeys.memberPage(personId));
 }
