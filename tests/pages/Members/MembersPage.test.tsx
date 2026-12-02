@@ -2,8 +2,10 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 // Libs
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 // Local
 import { MembersPage } from '../../../src/pages/Members';
+import { listMemberRows, MemberRow } from '../../../src/repositories/memberRecords';
 import { membersPath } from '../../../src/pages/Members/persistence';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
@@ -22,6 +24,7 @@ class StubIntersectionObserver {
 
 beforeAll(() => {
   vi.stubGlobal('IntersectionObserver', StubIntersectionObserver);
+  vi.stubGlobal('ResizeObserver', StubIntersectionObserver);
 });
 
 afterAll(() => {
@@ -63,16 +66,56 @@ describe('members page filters', () => {
 describe('members page default', () => {
   beforeEach(() => window.localStorage.clear());
 
-  it('starts with the active status selected when nothing was saved', async () => {
+  it('starts with the active status and the pending registration selected when nothing was saved', async () => {
     renderMembers(AppRoute.Members);
 
-    expect(await screen.findByRole('button', { name: /Filtros \(1\)/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Filtros \(2\)/ })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Pendentes' })).toBeChecked();
   });
 
   it('keeps what was saved, even when it is no filter at all', async () => {
-    window.localStorage.setItem('members-list-filters-v2', JSON.stringify({ status: [] }));
+    window.localStorage.setItem('members-list-filters-v2', JSON.stringify({ status: [], registration: [] }));
     renderMembers(AppRoute.Members);
 
     expect(await screen.findByRole('button', { name: 'Filtros' })).toBeInTheDocument();
+  });
+});
+
+const row = (id: string, name: string, registrationConfirmed: boolean): MemberRow => ({
+  id,
+  name,
+  phone: null,
+  entry_type: null,
+  membership_status: 'active',
+  photo: null,
+  flags: [],
+  consolidation: null,
+  birthDate: null,
+  gender: null,
+  maritalStatus: null,
+  inSmallGroup: true,
+  inMinistry: true,
+  registrationConfirmed,
+});
+
+describe('members page pending registrations toggle', () => {
+  beforeEach(() => window.localStorage.clear());
+
+  it('starts with who has not confirmed and switches to who already confirmed when turned off', async () => {
+    vi.mocked(listMemberRows).mockResolvedValue([row('1', 'Ana', false), row('2', 'Bia', true), row('3', 'Caio', false)]);
+    renderMembers(AppRoute.Members);
+
+    expect(await screen.findByText('2 pessoas')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Pendentes' })).toBeChecked();
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Pendentes' }));
+
+    expect(await screen.findByText('1 pessoa')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Pendentes' })).not.toBeChecked();
+    expect(screen.getByText('at:/membros/ativo/confirmados')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Pendentes' }));
+
+    expect(await screen.findByText('2 pessoas')).toBeInTheDocument();
+    expect(screen.getByText('at:/membros/ativo/pendentes')).toBeInTheDocument();
   });
 });

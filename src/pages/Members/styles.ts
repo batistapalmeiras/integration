@@ -37,6 +37,14 @@ export const ConfirmedChip = styled.span`
   right: ${({ theme }) => theme.spacing.sm};
 `;
 
+export const CountGroup = styled.div`
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.md};
+`;
+
 export const MemberCardName = styled.span`
   display: -webkit-box;
   -webkit-line-clamp: 2;

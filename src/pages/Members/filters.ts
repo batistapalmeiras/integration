@@ -3,6 +3,7 @@ import { AgeGroup, ageGroupOf, ageOn } from '../../domain/ageGroups';
 import { ConsolidationState } from '../../domain/consolidation';
 import { Couple, MemberGrouping } from '../../domain/couples';
 import { MemberFlag } from '../../domain/memberFlags';
+import { RegistrationFilter } from '../../domain/registrationCampaign';
 import { isMissingCommunity, MissingCommunity } from '../../domain/missingCommunity';
 import { Gender, MaritalStatus, MembershipStatus } from '../../domain/memberRecords';
 import { matchesNameOrPhone } from '../../domain/search';
@@ -19,6 +20,7 @@ export interface MemberFilters {
   flag: MemberFlag[];
   consolidation: ConsolidationState[];
   missing: MissingCommunity[];
+  registration: RegistrationFilter[];
 }
 
 export const NO_MEMBER_FILTERS: MemberFilters = {
@@ -30,12 +32,27 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   flag: [],
   consolidation: [],
   missing: [],
+  registration: [],
 };
 
-export const DEFAULT_MEMBER_FILTERS: MemberFilters = { ...NO_MEMBER_FILTERS, status: ['active'] };
+export const DEFAULT_MEMBER_FILTERS: MemberFilters = {
+  ...NO_MEMBER_FILTERS,
+  status: ['active'],
+  registration: ['pending'],
+};
 
 const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]> = {
-  individual: ['status', 'flag', 'consolidation', 'missing', 'entryType', 'gender', 'maritalStatus', 'ageGroup'],
+  individual: [
+    'status',
+    'flag',
+    'consolidation',
+    'missing',
+    'entryType',
+    'gender',
+    'maritalStatus',
+    'ageGroup',
+    'registration',
+  ],
   couple: ['status', 'flag'],
 };
 
@@ -64,6 +81,7 @@ export function matchesMember(member: MemberRow, filters: MemberFilters, search:
     allows(filters.maritalStatus, member.maritalStatus) &&
     allows(filters.ageGroup, member.birthDate ? ageGroupOf(ageOn(member.birthDate, today)) : null) &&
     allows(filters.consolidation, member.consolidation) &&
+    allows(filters.registration, member.registrationConfirmed ? 'confirmed' : 'pending') &&
     (filters.flag.length === 0 || member.flags.some((flag) => filters.flag.includes(flag))) &&
     (filters.missing.length === 0 || filters.missing.every((missing) => isMissingCommunity(member, missing)))
   );

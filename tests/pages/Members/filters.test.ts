@@ -67,3 +67,25 @@ describe('members in consolidation', () => {
     expect(inState(member({ consolidation: null }), both)).toBe(false);
   });
 });
+
+describe('members by registration confirmation', () => {
+  const today = '2026-12-02';
+  const filtersFor = (registration: ('pending' | 'confirmed')[]) => ({ ...NO_MEMBER_FILTERS, registration });
+  const pending = member({ registrationConfirmed: false });
+  const confirmed = member({ registrationConfirmed: true });
+
+  it('keeps everyone when no registration filter is chosen', () => {
+    expect(matchesMember(pending, filtersFor([]), '', today)).toBe(true);
+    expect(matchesMember(confirmed, filtersFor([]), '', today)).toBe(true);
+  });
+
+  it('keeps only who has not confirmed when pending is chosen', () => {
+    expect(matchesMember(pending, filtersFor(['pending']), '', today)).toBe(true);
+    expect(matchesMember(confirmed, filtersFor(['pending']), '', today)).toBe(false);
+  });
+
+  it('keeps only who already confirmed when confirmed is chosen', () => {
+    expect(matchesMember(confirmed, filtersFor(['confirmed']), '', today)).toBe(true);
+    expect(matchesMember(pending, filtersFor(['confirmed']), '', today)).toBe(false);
+  });
+});

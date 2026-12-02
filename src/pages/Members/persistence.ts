@@ -4,6 +4,7 @@ import { CONSOLIDATION_STATE_LABELS } from '../../domain/consolidation';
 import { GROUPING_PATH_LABELS } from '../../domain/couples';
 import { MEMBER_FLAG_LABELS } from '../../domain/memberFlags';
 import { MISSING_COMMUNITY_LABELS } from '../../domain/missingCommunity';
+import { REGISTRATION_FILTER_LABELS } from '../../domain/registrationCampaign';
 import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../domain/memberRecords';
 import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../../lib/pathFilters';
 import { AppRoute } from '../../routes/paths';
@@ -19,7 +20,8 @@ export type MembersFilterKey =
   | 'ageGroup'
   | 'flag'
   | 'consolidation'
-  | 'missing';
+  | 'missing'
+  | 'registration';
 
 export const MEMBERS_FILTERS: PathFilter<MembersFilterKey>[] = [
   { key: 'grouping', slugs: slugTable(GROUPING_PATH_LABELS) },
@@ -31,6 +33,7 @@ export const MEMBERS_FILTERS: PathFilter<MembersFilterKey>[] = [
   { key: 'flag', slugs: slugTable(MEMBER_FLAG_LABELS) },
   { key: 'consolidation', slugs: slugTable(CONSOLIDATION_STATE_LABELS) },
   { key: 'missing', slugs: slugTable(MISSING_COMMUNITY_LABELS) },
+  { key: 'registration', slugs: slugTable(REGISTRATION_FILTER_LABELS) },
 ];
 
 export const membersPath = (filters: ListFilters<MembersFilterKey>): string =>

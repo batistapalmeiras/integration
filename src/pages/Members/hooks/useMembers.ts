@@ -11,6 +11,7 @@ import { todayKey } from '../../../domain/dates';
 import { MEMBER_FLAG_LABELS } from '../../../domain/memberFlags';
 import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../../domain/memberRecords';
 import { MISSING_COMMUNITY_LABELS } from '../../../domain/missingCommunity';
+import { REGISTRATION_FILTER_LABELS } from '../../../domain/registrationCampaign';
 import { ENTRY_TYPE_LABELS } from '../../../types/church';
 import { useFamilyTraits } from '../../../queries/person';
 import { activeFilterCountOf, DEFAULT_MEMBER_FILTERS, filtersFor, matchesCouple, matchesMember, MemberFilters } from '../filters';
@@ -44,6 +45,7 @@ export function useMembers(pageSizeOf: (grouping: MemberGrouping) => number | un
     flag: pickKeys(list.filter('flag'), MEMBER_FLAG_LABELS),
     consolidation: pickKeys(list.filter('consolidation'), CONSOLIDATION_STATE_LABELS),
     missing: pickKeys(list.filter('missing'), MISSING_COMMUNITY_LABELS),
+    registration: pickKeys(list.filter('registration'), REGISTRATION_FILTER_LABELS),
   });
   const activeFilterCount = activeFilterCountOf(filters);
   const rows = query.data ?? [];

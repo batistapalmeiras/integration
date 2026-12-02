@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { Button, Empty, BottomSheet, Pagination, SearchInput, Skeleton, text, useMediaQuery, useModal } from 'bp-kit';
+import { Button, Empty, BottomSheet, Pagination, SearchInput, Skeleton, Switch, text, useMediaQuery, useModal } from 'bp-kit';
 import { ArrowUpDown, SlidersHorizontal, Users } from 'lucide-react';
 // Components
 import { CountBadge } from '../../components/CountBadge';
@@ -24,7 +24,7 @@ import { MembersFiltersModal } from './components/MembersFiltersModal';
 import { MembersTopBar } from './components/MembersTopBar';
 import { useMembers } from './hooks/useMembers';
 import { MEMBER_SORT_OPTIONS } from './sort';
-import { MemberCard, MemberGrid } from './styles';
+import { CountGroup, MemberCard, MemberGrid } from './styles';
 
 const GRID_PAGE_TARGET = 15;
 const GRID_MIN_ROWS = 3;
@@ -109,11 +109,22 @@ export function MembersPage() {
 
       {!loading && !error && (
         <CountRow>
-          {coupled ? (
-            <CountBadge icon={Users} count={totalCount} singular="casal" plural="casais" />
-          ) : (
-            <PeopleCount count={totalCount} />
-          )}
+          <CountGroup>
+            {coupled ? (
+              <CountBadge icon={Users} count={totalCount} singular="casal" plural="casais" />
+            ) : (
+              <>
+                <PeopleCount count={totalCount} />
+                <Switch
+                  label="Pendentes"
+                  checked={filters.registration.includes('pending')}
+                  onChange={(event) =>
+                    setFilters(grouping, { ...filters, registration: [event.target.checked ? 'pending' : 'confirmed'] })
+                  }
+                />
+              </>
+            )}
+          </CountGroup>
           <Button variant="secondary" size="sm" aria-label="Ordenar" onClick={() => setSorting(true)}>
             <ArrowUpDown size={16} />
           </Button>
