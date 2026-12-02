@@ -138,6 +138,7 @@ export function ClassesPage() {
           <OptionsMenuActions>
           <Button
             type="button"
+            variant="secondary"
             disabled={!canCreateCohort}
             title={
               canCreateCohort

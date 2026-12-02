@@ -103,7 +103,8 @@ describe('edit section modal', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /Membro ausente/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
 
-    expect(screen.getByText('Deseja marcar Bruno Lima também como membro ausente?')).toBeInTheDocument();
+    expect(screen.getByText('Marcar também como membro ausente?')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
     expect(close).not.toHaveBeenCalled();
 
     await userEvent.click(screen.getByRole('button', { name: 'Sim, marcar Bruno' }));
@@ -130,7 +131,8 @@ describe('edit section modal', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /Membro ausente/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
 
-    expect(screen.getByText('Bruno Lima também está como membro ausente. Deseja desmarcar?')).toBeInTheDocument();
+    expect(screen.getByText('Também está como membro ausente. Desmarcar?')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Sim, desmarcar Bruno' }));
 

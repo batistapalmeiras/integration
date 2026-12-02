@@ -290,10 +290,16 @@ export const ProfileAnchor = styled.div`
 `;
 
 const PROFILE_RESERVE = '52px';
+const PROFILE_RESERVE_WITH_NAME = '160px';
 
 export const MainInner = styled.div<{ $profileSlot: boolean }>`
   --page-gutter: ${({ theme }) => theme.spacing.lg};
   --profile-reserve: ${({ $profileSlot }) => ($profileSlot ? PROFILE_RESERVE : '0px')};
+
+  @media ${SIDEMENU_MEDIA} {
+    --profile-reserve: ${({ $profileSlot }) => ($profileSlot ? PROFILE_RESERVE_WITH_NAME : '0px')};
+  }
+
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;

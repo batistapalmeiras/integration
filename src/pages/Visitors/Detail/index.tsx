@@ -5,7 +5,6 @@ import { Empty, Skeleton } from 'bp-kit';
 // Components
 import { NotFound } from '../../../components/NotFound';
 import { NotesPanel } from '../../../components/NotesPanel';
-import { WideContent } from '../../../components/PageColumns';
 import { OptionsMenuButton } from '../../../components/OptionsMenu';
 import { DirectSignupFlag } from '../../../components/DirectSignupFlag';
 import { PageHeader } from '../../../components/PageHeader';
@@ -23,7 +22,7 @@ import { PersonDetailsCard } from './components/PersonDetailsCard';
 import { ProgressStepper } from './components/ProgressStepper';
 import { VisitHistory } from './components/VisitHistory';
 import { useVisitorMenu } from './components/useVisitorMenu';
-import { ActionArea, Hero, HistoryArea, Layout, MenuSlot, NotesArea, SideArea, StatusLine } from './styles';
+import { ActionArea, Content, Hero, HistoryArea, Layout, MenuSlot, NotesArea, SideArea, StatusLine } from './styles';
 
 export function VisitorDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -69,7 +68,7 @@ function VisitorDetailContent({ detail, person }: ContentProps) {
   });
 
   return (
-    <WideContent>
+    <Content>
       <Hero>
         <div>
           <PageHeader title={person.name} back />
@@ -100,6 +99,6 @@ function VisitorDetailContent({ detail, person }: ContentProps) {
         </HistoryArea>
       </Layout>
       {menu.overlays}
-    </WideContent>
+    </Content>
   );
 }

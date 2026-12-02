@@ -29,9 +29,13 @@ export const TriggerName = styled.span`
   font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
   font-weight: 600;
   color: ${({ theme }) => theme.colors.ink};
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   @media (min-width: 745px) {
-    display: inline;
+    display: inline-block;
   }
 `;
 

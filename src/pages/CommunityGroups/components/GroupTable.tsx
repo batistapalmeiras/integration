@@ -4,14 +4,13 @@ import { ReactNode } from 'react';
 import { Button, Empty, Skeleton, text, theme, useMediaQuery, useModal } from 'bp-kit';
 import { Plus } from 'lucide-react';
 // Components
-import { CountRow } from '../../../components/CountRow';
 import { IconBadge } from '../../../components/MenuOptions';
 import { PageHeader } from '../../../components/PageHeader';
 // Local
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
 import { GroupInput, WEEK_DAY_LABELS, WeekDay } from '../../../domain/communityGroups';
 import { GroupRow } from '../hooks/useCommunityGroupsList';
-import { CountPill, DaySuffix, NameWithIcon } from '../styles';
+import { CountPill, DaySuffix, HeaderCounts, NameWithIcon } from '../styles';
 import { GroupModal } from './GroupModal';
 
 interface Props {
@@ -51,16 +50,14 @@ export function GroupTable({ title, fieldLabel, rows, loading, error, smallGroup
 
   return (
     <div>
-      <PageHeader title={title} back action={inlineAction ? undefined : addButton} />
+      <PageHeader
+        title={title}
+        subtitle={inlineAction && !loading && !error ? <HeaderCounts>{counts}</HeaderCounts> : undefined}
+        back
+        action={addButton}
+      />
 
-      {inlineAction ? (
-        <CountRow>
-          {!loading && !error ? counts : <span />}
-          {addButton}
-        </CountRow>
-      ) : (
-        !loading && !error && counts
-      )}
+      {!inlineAction && !loading && !error && counts}
 
       {loading && <Skeleton $h="240px" />}
       {!loading && error && <Empty title={text.feedback.loadError} description={error} />}

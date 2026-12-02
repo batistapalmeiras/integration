@@ -1,8 +1,8 @@
 // React
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 // Libs
-import { Button, ModalActions, ModalTitle, Typography, useToast } from 'bp-kit';
-import { Check, Crop, Save, Trash2, Upload } from 'lucide-react';
+import { Button, ModalActions, ModalTitle, Typography, useToast, YesNoPrompt } from 'bp-kit';
+import { Crop, Save, Trash2, Upload } from 'lucide-react';
 // Components
 import { MemberPhoto } from '../../../components/MemberPhoto';
 // Local
@@ -166,25 +166,17 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
         <PhotoPreview>
           <MemberPhoto url={spouseOffer.previewUrl} size={PREVIEW_SIZE} />
         </PhotoPreview>
-        <Typography type="p">
-          Deseja atribuir essa imagem a {spouse.name}?
-          {spouseOffer.replacing && ` A foto atual de ${firstNameOf(spouse.name)} será substituída.`}
-        </Typography>
-        <ModalActions>
-          <Button type="button" variant="primary" disabled={saving} onClick={() => shareWithSpouse(spouseOffer.files)}>
-            {saving ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Check size={16} />
-                Sim, usar para {firstNameOf(spouse.name)}
-              </>
-            )}
-          </Button>
-          <Button type="button" variant="secondary" disabled={saving} onClick={close}>
-            Não
-          </Button>
-        </ModalActions>
+        <YesNoPrompt
+          label="Usar essa foto também para o cônjuge?"
+          subject={spouse.name}
+          disabled={saving}
+          yesLabel={`Sim, usar para ${firstNameOf(spouse.name)}`}
+          noLabel="Não"
+          onChange={(share) => (share ? shareWithSpouse(spouseOffer.files) : close())}
+        />
+        {spouseOffer.replacing && (
+          <Typography type="p">A foto atual de {firstNameOf(spouse.name)} será substituída.</Typography>
+        )}
         {toast}
       </>
     );

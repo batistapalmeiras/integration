@@ -1,6 +1,6 @@
 // Local
 import { AGENDA_TITLE, AgendaPanel, agendaEntries } from '../components/AgendaPanel';
-import { BirthdaysHighlight } from '../components/BirthdaysHighlight';
+import { BirthdaysHeading, BirthdaysHighlight } from '../components/BirthdaysHighlight';
 import { ChurchMembersCard } from '../components/ChurchMembersCard';
 import { ConsolidationNotice } from '../components/ConsolidationNotice';
 import { DashboardShell } from '../components/DashboardShell';
@@ -22,6 +22,7 @@ export function GeneralAdminDashboard() {
             <GridArea $area="members">
               <ChurchMembersCard />
             </GridArea>
+            <BirthdaysHeading area="birthdays-title" />
             <GridArea $area="birthdays">
               <BirthdaysHighlight />
               <ConsolidationNotice />

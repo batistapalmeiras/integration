@@ -352,6 +352,7 @@ export function CoffeePage() {
           <OptionsMenuActions>
           <Button
             type="button"
+            variant="secondary"
             disabled={!canCreateEvent}
             title={
               canCreateEvent ? undefined : 'Encerre um café antes de criar outro — só é possível ter 2 ao mesmo tempo.'

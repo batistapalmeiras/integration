@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { Card, StatValue } from 'bp-kit';
 import styled from 'styled-components';
 
+const TWO_COLUMNS_FROM = '960px';
+
 export const Page = styled.div`
   container: dashboard / inline-size;
 `;
@@ -114,12 +116,13 @@ export const Detail = styled.span`
 export const GeneralAdminGrid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'members' 'birthdays' 'agenda-title' 'agenda' 'title' 'funnel';
+  grid-template-areas: 'members' 'birthdays-title' 'birthdays' 'agenda-title' 'agenda' 'title' 'funnel';
   gap: ${({ theme }) => theme.spacing.md};
 
-  @container dashboard (min-width: 720px) {
+  @container dashboard (min-width: ${TWO_COLUMNS_FROM}) {
     grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr);
     grid-template-areas:
+      'members birthdays-title'
       'members birthdays'
       'agenda-title title'
       'agenda funnel';
@@ -140,6 +143,15 @@ export const GridArea = styled.div<{ $area: string }>`
 
 export const AreaTitle = styled(PanelTitle)<{ $area: string }>`
   grid-area: ${({ $area }) => $area};
+  margin-top: ${({ theme }) => theme.spacing.sm};
+`;
+
+export const AreaHeading = styled.div<{ $area: string }>`
+  grid-area: ${({ $area }) => $area};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
   margin-top: ${({ theme }) => theme.spacing.sm};
 `;
 
@@ -169,6 +181,7 @@ export const ChurchCard = styled.section`
   border-radius: ${({ theme }) => theme.rounded.lg};
   background: ${({ theme }) => theme.gradients.primary};
   color: ${({ theme }) => theme.colors.onPrimary};
+
 `;
 
 export const ChurchCardIcon = styled.span`
@@ -182,16 +195,38 @@ export const ChurchCardIcon = styled.span`
   background: rgba(255, 255, 255, 0.2);
 `;
 
+export const ChurchCardRow = styled.div`
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
+  width: 100%;
+`;
+
+export const ChurchCardText = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
 export const ChurchCardLabel = styled.h2`
   margin: 0;
   font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
   font-weight: 600;
+
+  @container dashboard (min-width: ${TWO_COLUMNS_FROM}) {
+    font-size: ${({ theme }) => theme.typography.titleMd.fontSize};
+  }
 `;
 
 export const ChurchCardValue = styled.span`
   font-size: ${({ theme }) => theme.typography.displayXl.fontSize};
   font-weight: 700;
   line-height: 1.1;
+
+  @container dashboard (min-width: ${TWO_COLUMNS_FROM}) {
+    font-size: calc(${({ theme }) => theme.typography.displayXl.fontSize} * 1.5);
+  }
 `;
 
 export const ChurchActions = styled.div`
@@ -200,7 +235,7 @@ export const ChurchActions = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
   margin-top: auto;
 
-  @container dashboard (min-width: 720px) {
+  @container dashboard (min-width: ${TWO_COLUMNS_FROM}) {
     flex-wrap: nowrap;
   }
 `;
@@ -220,6 +255,14 @@ export const ChurchButton = styled(Link)`
 
   &:hover {
     background: ${({ theme }) => theme.colors.primarySoft};
+  }
+`;
+
+export const ViewAllButton = styled(ChurchButton)`
+  border: 1px solid ${({ theme }) => theme.colors.hairline};
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.surfaceSoft};
   }
 `;
 
@@ -246,18 +289,6 @@ export const CardLink = styled(Link)`
 
   &:hover {
     color: ${({ theme }) => theme.colors.luxe};
-  }
-`;
-
-export const BirthdayHeading = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.spacing.sm};
-
-  > a {
-    margin-top: 0;
   }
 `;
 

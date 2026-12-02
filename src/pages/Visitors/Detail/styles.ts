@@ -1,8 +1,14 @@
 // Libs
 import { Card, TabBar } from 'bp-kit';
 import styled from 'styled-components';
+// Components
+import { WideContent } from '../../../components/PageColumns';
 
 export { Form } from 'bp-kit';
+
+export const Content = styled(WideContent)`
+  gap: ${({ theme }) => theme.spacing.base};
+`;
 
 export const Hero = styled.div`
   display: flex;
@@ -184,8 +190,9 @@ export const StageStack = styled.div`
 `;
 
 export const StageSurface = styled(Card)`
-  background: ${({ theme }) => theme.colors.primarySoft};
-  border-color: ${({ theme }) => theme.colors.primaryDisabled};
+  background: ${({ theme }) => theme.colors.surfaceSoft};
+  border-color: ${({ theme }) => theme.colors.hairline};
+  border-radius: ${({ theme }) => theme.rounded.md};
 `;
 
 export const Eyebrow = styled.span`
@@ -230,7 +237,7 @@ export const StageNote = styled.div`
   align-items: flex-start;
   gap: ${({ theme }) => theme.spacing.sm};
   padding-top: ${({ theme }) => theme.spacing.md};
-  border-top: 1px solid ${({ theme }) => theme.colors.primaryDisabled};
+  border-top: 1px solid ${({ theme }) => theme.colors.hairline};
   color: ${({ theme }) => theme.colors.muted};
 
   & > svg {

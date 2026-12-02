@@ -1,5 +1,7 @@
 // Libs
 import styled from 'styled-components';
+// Components
+import { Badge } from '../../components/CountBadge/styles';
 
 export const Stack = styled.div`
   display: flex;
@@ -65,4 +67,10 @@ export const NameWithIcon = styled.span`
   align-items: center;
   gap: ${({ theme }) => theme.spacing.md};
   min-width: 0;
+`;
+
+export const HeaderCounts = styled.div`
+  ${Badge} {
+    margin: ${({ theme }) => theme.spacing.xs} 0 0;
+  }
 `;

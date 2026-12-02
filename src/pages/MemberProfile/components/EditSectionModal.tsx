@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, Form, ModalActions, ModalTitle, Typography, useToast } from 'bp-kit';
-import { Check, Save } from 'lucide-react';
+import { Button, Form, ModalActions, ModalTitle, useToast, YesNoPrompt } from 'bp-kit';
+import { Save } from 'lucide-react';
 // Components
 import { FilterGroup } from '../../../components/FiltersSheet';
 import { SectionDivider } from '../../../components/FormLayout';
@@ -102,26 +102,18 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
     return (
       <>
         <ModalTitle onClose={close}>Sinalização salva</ModalTitle>
-        <Typography type="p">
-          {adding
-            ? `Deseja marcar ${spouse.name} também como ${flagNames}?`
-            : `${spouse.name} também está como ${flagNames}. Deseja desmarcar?`}
-        </Typography>
-        <ModalActions>
-          <Button type="button" variant="primary" disabled={sharing} onClick={() => applyToSpouse(spouseOffer)}>
-            {sharing ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Check size={16} />
-                {adding ? 'Sim, marcar' : 'Sim, desmarcar'} {firstNameOf(spouse.name)}
-              </>
-            )}
-          </Button>
-          <Button type="button" variant="secondary" disabled={sharing} onClick={close}>
-            Não
-          </Button>
-        </ModalActions>
+        <YesNoPrompt
+          label={
+            adding
+              ? `Marcar também como ${flagNames}?`
+              : `Também está como ${flagNames}. Desmarcar?`
+          }
+          subject={spouse.name}
+          disabled={sharing}
+          yesLabel={`${adding ? 'Sim, marcar' : 'Sim, desmarcar'} ${firstNameOf(spouse.name)}`}
+          noLabel="Não"
+          onChange={(apply) => (apply ? applyToSpouse(spouseOffer) : close())}
+        />
         {toast}
       </>
     );

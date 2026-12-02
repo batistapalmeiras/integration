@@ -1,5 +1,6 @@
 // Libs
 import { Skeleton, text } from 'bp-kit';
+import { ChevronRight } from 'lucide-react';
 // Components
 import { DateBadge } from '../../../components/DateBadge';
 import {
@@ -18,12 +19,12 @@ import {
   AgendaItem,
   AgendaList,
   AgendaTitle,
-  BirthdayHeading,
-  CardLink,
+  AreaHeading,
+  PanelTitle,
   Detail,
   Panel,
   PanelText,
-  PanelTitle,
+  ViewAllButton,
 } from '../styles';
 
 const UPCOMING_BIRTHDAYS_LIMIT = 5;
@@ -36,6 +37,28 @@ function birthdayDetail(birthday: MemberBirthday, today: string): string {
   return age ? `${day} · ${age.toLowerCase()}` : day;
 }
 
+function birthdaysTitle(today: string): string {
+  return `Aniversariantes de ${monthName(birthdayMonth(today)).toLowerCase()}`;
+}
+
+export function BirthdaysHeading({ area }: { area: string }) {
+  const { data } = useMemberBirthdays();
+  const today = todayKey();
+  const monthTotal = birthdaysInMonth(data ?? [], birthdayMonth(today)).length;
+
+  return (
+    <AreaHeading $area={area}>
+      <PanelTitle id="birthdays-title">{birthdaysTitle(today)}</PanelTitle>
+      {monthTotal > 0 && (
+        <ViewAllButton to={NAV_ITEMS.birthdays.path}>
+          Ver todos
+          <ChevronRight size={16} aria-hidden="true" />
+        </ViewAllButton>
+      )}
+    </AreaHeading>
+  );
+}
+
 export function BirthdaysHighlight() {
   const { data, loading, error } = useMemberBirthdays();
   const today = todayKey();
@@ -45,11 +68,7 @@ export function BirthdaysHighlight() {
   const shown = upcoming.slice(0, UPCOMING_BIRTHDAYS_LIMIT);
 
   return (
-    <Panel aria-labelledby="birthdays">
-      <BirthdayHeading>
-        <PanelTitle id="birthdays">Aniversariantes de {month}</PanelTitle>
-        {monthTotal > 0 && <CardLink to={NAV_ITEMS.birthdays.path}>Ver todos os {monthTotal}</CardLink>}
-      </BirthdayHeading>
+    <Panel aria-labelledby="birthdays-title">
       {loading && <Skeleton $h="120px" />}
       {!loading && !!error && <PanelText>{text.feedback.loadError}</PanelText>}
       {!loading && !error && monthTotal === 0 && <PanelText>Nenhum membro faz aniversário em {month}.</PanelText>}
