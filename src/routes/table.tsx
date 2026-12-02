@@ -29,6 +29,8 @@ import {
   ConsolidationHistoryPage,
   ConsolidationPage,
   DashboardPage,
+  FormPublicPage,
+  FormsRoutes,
   IntegrationSignupPage,
   MakeupAttendancePage,
   MemberProfilePage,
@@ -75,6 +77,7 @@ export const PUBLIC_ROUTES: RouteDefinition[] = [
   { path: `${AppRoute.MakeupAttendance}/:token`, element: <MakeupAttendancePage /> },
   { path: AppRoute.MembershipInterest, element: <MembershipInterestPage /> },
   { path: AppRoute.MembershipSignup, element: <MembershipSignupPage /> },
+  { path: `${AppRoute.PublicForm}/:slug`, element: <FormPublicPage /> },
 ];
 
 export const PRIVATE_ROUTES: RouteDefinition[] = [
@@ -143,6 +146,7 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   },
   { path: AppRoute.Volunteers, module: CHURCH, element: <VolunteersPage />, roles: LEADERSHIP_ROLES },
   { path: `${AppRoute.Store}/*`, module: CHURCH, element: <StoreRoutes />, roles: GENERAL_ADMIN },
+  { path: `${AppRoute.Forms}/*`, element: <FormsRoutes />, roles: GENERAL_ADMIN },
 
   { path: AppRoute.Reports, element: <ReportsPage />, roles: LEADERSHIP_ROLES },
   { path: `${AppRoute.Reports}/cafes`, element: <CoffeeHistoryPage />, roles: INTEGRATION_TEAM_ROLES },

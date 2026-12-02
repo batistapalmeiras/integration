@@ -26,6 +26,11 @@ export enum AppRoute {
   SmallGroups = '/comunidade/pgs',
   Store = '/loja',
   NewStoreItem = '/loja/novo',
+  Forms = '/formularios',
+  NewForm = '/formularios/novo',
+  FormTypes = '/formularios/tipos',
+  NewFormType = '/formularios/tipos/novo',
+  PublicForm = '/formulario',
 }
 
 export const profilePath = (profileId: string) => `${AppRoute.Profile}/${profileId}`;
@@ -37,6 +42,13 @@ export const profileAccessPath = (profileId: string) => sectionPath(profilePath(
 export const memberPath = (personId: string, section?: string) => sectionPath(`${AppRoute.Members}/${personId}`, section);
 
 export const confirmMemberPath = (personId: string) => `${AppRoute.Membership}/${personId}/confirmar`;
+
+export const formPath = (slug: string, section?: string) => sectionPath(`${AppRoute.Forms}/${slug}`, section);
+
+export const formTypePath = (typeId: string) => `${AppRoute.FormTypes}/${typeId}`;
+
+
+export const publicFormPath = (slug: string) => `${AppRoute.PublicForm}/${slug}`;
 
 export const COUNCILS_PATH = `${AppRoute.Reports}/conselhos-administrativos`;
 

@@ -76,3 +76,6 @@ export const CohortRosterPage = lazyPage(
 );
 
 export const StoreRoutes = lazyPage(() => import('../pages/Store/routes'), 'StoreRoutes');
+
+export const FormsRoutes = lazyPage(() => import('../pages/Forms/routes'), 'FormsRoutes');
+export const FormPublicPage = lazyPage(() => import('../pages/Forms/Public'), 'FormPublicPage');
