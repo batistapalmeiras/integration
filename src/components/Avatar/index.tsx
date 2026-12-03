@@ -1,3 +1,5 @@
+// React
+import { ReactNode } from 'react';
 // Libs
 import styled from 'styled-components';
 // Local
@@ -12,7 +14,7 @@ const Circle = styled.span<{ $size: number; $muted?: boolean }>`
   align-items: center;
   justify-content: center;
   font-family: ${({ theme }) => theme.typography.fontFamily};
-  font-size: ${({ $size }) => Math.round($size * 0.35)}px;
+  font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
   font-weight: 700;
   background: ${({ theme, $muted }) => ($muted ? theme.colors.surfaceStrong : theme.colors.primarySoft)};
   color: ${({ theme, $muted }) => ($muted ? theme.colors.body : theme.colors.luxe)};
@@ -25,17 +27,21 @@ const Photo = styled.img`
   object-fit: cover;
 `;
 
+export const LIST_AVATAR_SIZE = 40;
+
 interface Props {
   name: string;
   size?: number;
   muted?: boolean;
   photoUrl?: string | null;
+  minLetters?: number;
+  icon?: ReactNode;
 }
 
-export function Avatar({ name, size = 40, muted, photoUrl }: Props) {
+export function Avatar({ name, size = 40, muted, photoUrl, minLetters, icon }: Props) {
   return (
     <Circle aria-hidden="true" $size={size} $muted={muted}>
-      {photoUrl ? <Photo src={photoUrl} alt="" /> : initialsOf(name)}
+      {photoUrl ? <Photo src={photoUrl} alt="" /> : (icon ?? initialsOf(name, minLetters))}
     </Circle>
   );
 }

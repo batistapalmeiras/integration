@@ -1,11 +1,9 @@
 // React
 import { ReactNode } from 'react';
 // Components
-import { IconBadge } from '../../../components/MenuOptions';
 // Local
 import { ConsolidationKind } from '../../../domain/consolidation';
-import { initialsOf } from '../../../domain/text';
-import { ministryTile } from '../../CommunityGroups/ministryTile';
+import { ministryTile, smallGroupTile } from '../../CommunityGroups/groupTile';
 import { GroupCard, GroupHeader, GroupList, GroupTitle } from '../styles';
 
 interface Row {
@@ -20,7 +18,7 @@ interface Props<T extends Row> {
 }
 
 function tileOf(kind: ConsolidationKind, name: string): ReactNode {
-  if (kind === 'small_group') return initialsOf(name, 2);
+  if (kind === 'small_group') return smallGroupTile(name);
   return ministryTile(name);
 }
 
@@ -34,7 +32,7 @@ export function GroupCards<T extends Row>({ kind, rows, renderRow }: Props<T>) {
         return (
           <GroupCard key={name} aria-label={name}>
             <GroupHeader>
-              <IconBadge>{tileOf(kind, name)}</IconBadge>
+              {tileOf(kind, name)}
               <GroupTitle>{name}</GroupTitle>
             </GroupHeader>
             <GroupList>{members.map((row) => renderRow(row))}</GroupList>

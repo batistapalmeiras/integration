@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 // Libs
 import styled from 'styled-components';
 // Local
-import { Avatar } from '../Avatar';
+import { Avatar, LIST_AVATAR_SIZE } from '../Avatar';
 
 const Wrap = styled.span`
   display: flex;
@@ -13,8 +13,8 @@ const Wrap = styled.span`
   max-width: 100%;
 `;
 
-const AvatarSlot = styled.span`
-  display: none;
+const AvatarSlot = styled.span<{ $hideBelowTablet?: boolean }>`
+  display: ${({ $hideBelowTablet }) => ($hideBelowTablet ? 'none' : 'inline-flex')};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     display: inline-flex;
@@ -38,14 +38,16 @@ const Name = styled.span`
 
 interface Props {
   name: string;
+  avatar?: ReactNode;
+  hideAvatarBelowTablet?: boolean;
   children?: ReactNode;
 }
 
-export function NameWithAvatar({ name, children }: Props) {
+export function NameWithAvatar({ name, avatar, hideAvatarBelowTablet, children }: Props) {
   return (
     <Wrap>
-      <AvatarSlot>
-        <Avatar name={name} size={32} />
+      <AvatarSlot $hideBelowTablet={hideAvatarBelowTablet}>
+        {avatar ?? <Avatar name={name} size={LIST_AVATAR_SIZE} />}
       </AvatarSlot>
       <Text>
         <Name>{name}</Name>

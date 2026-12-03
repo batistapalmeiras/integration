@@ -15,6 +15,7 @@ import {
 import { OwnProfileRedirect } from '../pages/Profile/OwnProfileRedirect';
 import { ProfileShell } from '../pages/Profile/components/ProfileShell';
 import { LogoutSection } from '../pages/Profile/components/LogoutSection';
+import { LEGACY_CLASSES_PATH, LegacyClassesRedirect } from './LegacyClassesRedirect';
 import {
   BirthdaysPage,
   ClassesPage,
@@ -75,6 +76,7 @@ const MEMBERS_LIST: RouteTarget = { element: <MembersPage />, roles: GENERAL_ADM
 export const PUBLIC_ROUTES: RouteDefinition[] = [
   { path: AppRoute.IntegrationSignup, element: <IntegrationSignupPage /> },
   { path: `${AppRoute.MakeupAttendance}/:token`, element: <MakeupAttendancePage /> },
+  { path: `${LEGACY_CLASSES_PATH}/*`, element: <LegacyClassesRedirect /> },
   { path: AppRoute.MembershipInterest, element: <MembershipInterestPage /> },
   { path: AppRoute.MembershipSignup, element: <MembershipSignupPage /> },
   { path: `${AppRoute.PublicForm}/:slug`, element: <FormPublicPage /> },

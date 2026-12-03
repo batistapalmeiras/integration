@@ -1,7 +1,5 @@
 // Libs
 import styled from 'styled-components';
-// Local
-import { ListGrow } from '../../components/List';
 
 export { Form } from 'bp-kit';
 
@@ -54,17 +52,5 @@ export const StudentText = styled.button`
     align-items: center;
     justify-content: space-between;
     gap: ${({ theme }) => theme.spacing.md};
-  }
-`;
-
-export const NameHeading = styled(ListGrow)`
-  display: flex;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.spacing.md};
-`;
-
-export const PresenceHeading = styled.span`
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    display: none;
   }
 `;

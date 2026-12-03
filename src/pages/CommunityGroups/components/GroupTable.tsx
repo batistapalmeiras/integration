@@ -4,14 +4,26 @@ import { ReactNode } from 'react';
 import { Button, Empty, Skeleton, text, theme, useMediaQuery, useModal } from 'bp-kit';
 import { Plus } from 'lucide-react';
 // Components
-import { IconBadge } from '../../../components/MenuOptions';
+import {
+  List,
+  ListChevron,
+  ListGrow,
+  ListHeader,
+  ListItem,
+  ListRowButton,
+  ListRowText,
+  ListSlot,
+  ListStatusCell,
+} from '../../../components/List';
+import { NameWithAvatar } from '../../../components/NameWithAvatar';
 import { PageHeader } from '../../../components/PageHeader';
 // Local
-import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
 import { GroupInput, WEEK_DAY_LABELS, WeekDay } from '../../../domain/communityGroups';
 import { GroupRow } from '../hooks/useCommunityGroupsList';
-import { CountPill, DaySuffix, HeaderCounts, NameWithIcon } from '../styles';
+import { CountPill, DaySuffix, HeaderCounts } from '../styles';
 import { GroupModal } from './GroupModal';
+
+const PEOPLE_COLUMN_WIDTH = 72;
 
 interface Props {
   title: string;
@@ -66,28 +78,30 @@ export function GroupTable({ title, fieldLabel, rows, loading, error, smallGroup
       )}
 
       {!loading && !error && rows.length > 0 && (
-        <TableWrapper>
-          <Table>
-            <thead>
-              <tr>
-                <Th>Nome</Th>
-                {smallGroup && <Th>Dia</Th>}
-                <Th>Pessoas</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <Tr key={row.id} $clickable onClick={() => onRowClick(row.id)}>
-                  <Td data-label="Nome">{tileFor ? <RowName name={row.name} tile={tileFor(row.name)} /> : row.name}</Td>
-                  {smallGroup && <Td data-label="Dia">{row.meetingDay ? <DayName day={row.meetingDay} /> : '—'}</Td>}
-                  <Td data-label="Pessoas">
-                    <CountPill>{row.peopleCount}</CountPill>
-                  </Td>
-                </Tr>
-              ))}
-            </tbody>
-          </Table>
-        </TableWrapper>
+        <List>
+          <ListHeader aria-hidden="true">
+            <ListGrow>Nome</ListGrow>
+            {smallGroup && <ListStatusCell>Dia</ListStatusCell>}
+            <ListSlot $width={PEOPLE_COLUMN_WIDTH}>Pessoas</ListSlot>
+            <ListSlot $width={16} />
+          </ListHeader>
+          {rows.map((row) => (
+            <ListItem key={row.id}>
+              <ListRowButton type="button" onClick={() => onRowClick(row.id)}>
+                <ListRowText>
+                  {tileFor ? <NameWithAvatar name={row.name} avatar={tileFor(row.name)} /> : row.name}
+                </ListRowText>
+                {smallGroup && (
+                  <ListStatusCell>{row.meetingDay ? <DayName day={row.meetingDay} /> : '—'}</ListStatusCell>
+                )}
+                <ListSlot $width={PEOPLE_COLUMN_WIDTH}>
+                  <CountPill>{row.peopleCount}</CountPill>
+                </ListSlot>
+                <ListChevron />
+              </ListRowButton>
+            </ListItem>
+          ))}
+        </List>
       )}
 
       {modal}
@@ -105,14 +119,5 @@ function DayName({ day }: { day: WeekDay }) {
       {label.slice(0, -WEEKDAY_SUFFIX.length)}
       <DaySuffix>{WEEKDAY_SUFFIX}</DaySuffix>
     </>
-  );
-}
-
-function RowName({ name, tile }: { name: string; tile: ReactNode }) {
-  return (
-    <NameWithIcon>
-      <IconBadge>{tile}</IconBadge>
-      {name}
-    </NameWithIcon>
   );
 }

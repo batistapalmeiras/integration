@@ -1,16 +1,25 @@
 // React
-import { ReactNode, useState } from 'react';
+import { ReactNode, useState } from "react";
 // Libs
-import { Checkbox, text, Typography } from 'bp-kit';
+import { Checkbox, text, Typography } from "bp-kit";
 // Local
-import { LessonProgressPill } from '../../../components/LessonProgressPill';
-import { List, ListChevron, ListHeader, ListItem, ListItemRow, ListSlot, ListStatusCell } from '../../../components/List';
-import { NameWithAvatar } from '../../../components/NameWithAvatar';
-import { StatusPill } from '../../../components/StatusPill';
-import { currentLesson } from '../../../domain/cohortSchedule';
-import { formatDate, todayKey } from '../../../domain/dates';
-import { EnrollmentRow, Lesson } from '../types';
-import { LessonTab, LessonTabs, NameHeading, PresenceHeading, StudentText } from '../styles';
+import { LessonProgressPill } from "../../../components/LessonProgressPill";
+import {
+  List,
+  ListChevron,
+  ListGrow,
+  ListHeader,
+  ListItem,
+  ListItemRow,
+  ListSlot,
+  ListStatusCell,
+} from "../../../components/List";
+import { NameWithAvatar } from "../../../components/NameWithAvatar";
+import { StatusPill } from "../../../components/StatusPill";
+import { currentLesson } from "../../../domain/cohortSchedule";
+import { formatDate, todayKey } from "../../../domain/dates";
+import { EnrollmentRow, Lesson } from "../types";
+import { LessonTab, LessonTabs, StudentText } from "../styles";
 
 interface Props {
   lessons: Lesson[];
@@ -21,8 +30,17 @@ interface Props {
   empty: ReactNode;
 }
 
-export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary, empty }: Props) {
-  const [lessonId, setLessonId] = useState(() => currentLesson(lessons, todayKey())?.id);
+export function LessonAttendanceList({
+  lessons,
+  rows,
+  onToggle,
+  onOpen,
+  summary,
+  empty,
+}: Props) {
+  const [lessonId, setLessonId] = useState(
+    () => currentLesson(lessons, todayKey())?.id,
+  );
   const today = todayKey();
   const lesson = lessons.find((l) => l.id === lessonId) ?? lessons[0];
   if (!lesson) return null;
@@ -43,7 +61,7 @@ export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary,
               Aula {l.number}
             </Typography>
             <Typography type="caption" as="span">
-              {l.date === today ? 'Hoje' : formatDate(l.date).slice(0, 5)}
+              {l.date === today ? "Hoje" : formatDate(l.date).slice(0, 5)}
             </Typography>
           </LessonTab>
         ))}
@@ -57,10 +75,7 @@ export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary,
         <List>
           <ListHeader aria-hidden="true">
             <ListSlot $width={20} />
-            <NameHeading>
-              <span>{text.fields.name}</span>
-              <PresenceHeading>Presenças</PresenceHeading>
-            </NameHeading>
+            <ListGrow>{text.fields.name}</ListGrow>
             <ListStatusCell>Situação</ListStatusCell>
             <ListSlot $width={16} />
           </ListHeader>
@@ -72,11 +87,22 @@ export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary,
                   <Checkbox
                     aria-label={`Presença de ${row.person.name} na aula ${lesson.number}`}
                     checked={checked}
-                    onChange={(e) => onToggle(row.id, lesson.id, e.target.checked)}
+                    onChange={(e) =>
+                      onToggle(row.id, lesson.id, e.target.checked)
+                    }
                   />
-                  <StudentText type="button" onClick={() => onOpen(row.person.id)}>
-                    <NameWithAvatar name={row.person.name}>
-                      <LessonProgressPill attended={row.attendedCount} total={lessons.length}>
+                  <StudentText
+                    type="button"
+                    onClick={() => onOpen(row.person.id)}
+                  >
+                    <NameWithAvatar
+                      name={row.person.name}
+                      hideAvatarBelowTablet
+                    >
+                      <LessonProgressPill
+                        attended={row.attendedCount}
+                        total={lessons.length}
+                      >
                         {row.attendedCount} de {lessons.length} aulas
                       </LessonProgressPill>
                     </NameWithAvatar>
@@ -84,7 +110,10 @@ export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary,
                   <ListStatusCell>
                     <StatusPill person={row.person} compact />
                   </ListStatusCell>
-                  <ListChevron label={`Abrir perfil de ${row.person.name}`} onClick={() => onOpen(row.person.id)} />
+                  <ListChevron
+                    label={`Abrir perfil de ${row.person.name}`}
+                    onClick={() => onOpen(row.person.id)}
+                  />
                 </ListItemRow>
               </ListItem>
             );

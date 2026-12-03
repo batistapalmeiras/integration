@@ -6,14 +6,14 @@ export enum AppRoute {
   Visitors = '/visitantes',
   ArchivedVisitors = '/visitantes/arquivado',
   Coffee = '/cafe-de-boas-vindas',
-  Classes = '/turma',
+  Classes = '/turmas',
   Volunteers = '/controle-de-acesso',
   Reports = '/relatorios',
   Profile = '/perfil',
   ChangePassword = '/perfil/senha',
   ProfileView = '/perfil/visao',
   IntegrationSignup = '/integracao/inscricao',
-  MakeupAttendance = '/turma/reposicao',
+  MakeupAttendance = '/turmas/reposicao',
   MembershipInterest = '/integracao/ficha-de-interesse',
   MembershipSignup = '/cadastro-do-conselho',
   Members = '/membros',
@@ -46,7 +46,6 @@ export const confirmMemberPath = (personId: string) => `${AppRoute.Membership}/$
 export const formPath = (slug: string, section?: string) => sectionPath(`${AppRoute.Forms}/${slug}`, section);
 
 export const formTypePath = (typeId: string) => `${AppRoute.FormTypes}/${typeId}`;
-
 
 export const publicFormPath = (slug: string) => `${AppRoute.PublicForm}/${slug}`;
 

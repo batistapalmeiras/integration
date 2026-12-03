@@ -7,7 +7,7 @@ import { BadgeRow, CountBadge, TextBadge } from '../../../components/CountBadge'
 import { percentOf } from '../../../domain/communityGroups';
 import { AppRoute } from '../../../routes/paths';
 import { GroupTable } from '../components/GroupTable';
-import { ministryTile } from '../ministryTile';
+import { ministryTile } from '../groupTile';
 import { useMemberTotal, useMinistriesList, useMinistryVolunteerCount } from '../hooks/useCommunityGroupsList';
 
 export function MinistriesPage() {

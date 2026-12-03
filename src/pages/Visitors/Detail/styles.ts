@@ -212,18 +212,6 @@ export const StageSummary = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
 `;
 
-export const StageIconTile = styled.span`
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: ${({ theme }) => theme.rounded.md};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: ${({ theme }) => theme.colors.primaryDisabled};
-  color: ${({ theme }) => theme.colors.primaryActive};
-`;
-
 export const StageSummaryTitle = styled.span`
   display: block;
   font-family: ${({ theme }) => theme.typography.fontFamily};

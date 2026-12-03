@@ -62,13 +62,6 @@ export const DaySuffix = styled.span`
   }
 `;
 
-export const NameWithIcon = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.md};
-  min-width: 0;
-`;
-
 export const HeaderCounts = styled.div`
   ${Badge} {
     margin: ${({ theme }) => theme.spacing.xs} 0 0;

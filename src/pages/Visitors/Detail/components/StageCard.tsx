@@ -3,9 +3,10 @@ import { ReactNode } from 'react';
 // Libs
 import { LucideIcon } from 'lucide-react';
 // Components
+import { IconBadge } from '../../../../components/MenuOptions';
 import { PanelTitle } from '../../../../components/Panel';
 // Local
-import { Eyebrow, Hint, StageIconTile, StageStack, StageSummary, StageSummaryTitle, StageSurface } from '../styles';
+import { Eyebrow, Hint, StageStack, StageSummary, StageSummaryTitle, StageSurface } from '../styles';
 
 interface Summary {
   icon: LucideIcon;
@@ -30,9 +31,9 @@ export function StageCard({ title, summary, children }: Props) {
           <PanelTitle>{title}</PanelTitle>
         </div>
         <StageSummary>
-          <StageIconTile>
-            <Icon size={24} aria-hidden="true" />
-          </StageIconTile>
+          <IconBadge>
+            <Icon size={20} aria-hidden="true" />
+          </IconBadge>
           <div>
             <StageSummaryTitle>{summary.title}</StageSummaryTitle>
             <Hint>{summary.text}</Hint>
