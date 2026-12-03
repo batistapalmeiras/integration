@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { text } from 'bp-kit';
 // Local
 import { MARITAL_STATUS_LABELS, MaritalStatus } from '../../../domain/memberRecords';
-import { baptismAnswer, maritalStatusAnswer } from '../../../domain/signupAnswers';
+import { BAPTISM_CHURCH, baptismAnswer, maritalStatusAnswer } from '../../../domain/signupAnswers';
 import { YES_NO_LABELS, YesNo } from '../../../domain/text';
 import { IntegrationSignupAnswers } from '../../../repositories/publicForms';
 import { choice } from '../../../lib/validation';
@@ -37,7 +37,7 @@ export const signupFormSchema = z
     maritalStatusStory: z.string(),
   })
   .refine((values) => values.baptized !== 'yes' || filled(values.baptismChurch), {
-    message: text.validation.required('a igreja onde você foi batizado(a)'),
+    message: text.validation.required(BAPTISM_CHURCH),
     path: ['baptismChurch'],
     when: () => true,
   })

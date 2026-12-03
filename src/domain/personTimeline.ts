@@ -1,6 +1,7 @@
 // Local
 import { MemberEvent, VisitorEvent } from '../types/events';
 import { STATUS_LABELS } from '../types/person';
+import { COUNCIL_APPROVAL_LABEL } from './councils';
 import { isDirectSignup } from './origin';
 import { formatDate, timestampDateKey } from './dates';
 import { isFamilyRelation, relationLabel } from './family';
@@ -193,7 +194,7 @@ function eventLabel(event: MemberEvent, fieldLabel: (column: string) => string):
       return `Situação alterada de ${membershipStatusName(event.from)} para ${membershipStatusName(event.to)}`;
     case 'council_changed':
       return event.to
-        ? `${event.from ? 'Conselho alterado para' : 'Aprovado no Conselho Administrativo de'} ${formatDate(event.to)}`
+        ? `${event.from ? 'Conselho alterado para' : COUNCIL_APPROVAL_LABEL} ${formatDate(event.to)}`
         : 'Conselho Administrativo removido';
     case 'small_group_joined':
       return `Entrou no Pequeno Grupo ${name}`;

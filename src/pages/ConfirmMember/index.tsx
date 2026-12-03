@@ -13,7 +13,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { PersonPhoto } from '../../components/PersonPhoto';
 import { PanelTitle } from '../../components/Panel';
 // Local
-import { Council } from '../../domain/councils';
+import { Council, COUNCIL_APPROVAL_LABEL } from '../../domain/councils';
 import { formatDate } from '../../domain/dates';
 import { communityDeclines } from '../../domain/membership';
 import { PersonSensitive } from '../../domain/personSensitive';
@@ -120,7 +120,7 @@ function ConfirmMemberForm({ person, smallGroupIds, family, sensitive, councils,
             <Section aria-label="Conselho Administrativo">
               <PanelTitle>Conselho Administrativo</PanelTitle>
               {hasCouncil ? (
-                <Select label="Aprovado no Conselho Administrativo de" control={councilForm.control} name="councilId">
+                <Select label={COUNCIL_APPROVAL_LABEL} control={councilForm.control} name="councilId">
                   <option value="">Nenhum por enquanto</option>
                   {councils.map((council) => (
                     <option key={council.id} value={council.id}>

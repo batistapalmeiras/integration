@@ -4,7 +4,8 @@ import { z } from 'zod';
 // Local
 import { todayKey } from '../../domain/dates';
 import { MaritalStatus } from '../../domain/memberRecords';
-import { choice } from '../../lib/validation';
+import { BAPTISM_CHURCH } from '../../domain/signupAnswers';
+import { choice, isEmail } from '../../lib/validation';
 import { Address } from '../../types/address';
 import { ChosenPhoto } from '../memberPhoto';
 
@@ -87,7 +88,7 @@ const contactSchema = (optionalPhone: boolean) =>
           optionalPhone ? text.validation.phoneIncomplete : text.validation.required('um WhatsApp válido'),
         ),
       email: required('seu e-mail').refine(
-        whenFilled((value) => z.string().email().safeParse(value.trim()).success),
+        whenFilled(isEmail),
         text.validation.emailInvalid,
       ),
       zip: required('o CEP').refine(
@@ -128,7 +129,7 @@ const journeySchema = z
     lastChurch: required('o nome da igreja'),
   })
   .refine((values) => values.entryType === 'baptism' || values.baptismChurch.trim() !== '', {
-    message: text.validation.required('a igreja onde você foi batizado(a)'),
+    message: text.validation.required(BAPTISM_CHURCH),
     path: ['baptismChurch'],
     when: () => true,
   });

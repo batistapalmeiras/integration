@@ -1,7 +1,7 @@
 // Libs
 import { maskCEP, text } from 'bp-kit';
 // Local
-import { CouncilDate } from '../../domain/councils';
+import { COUNCIL_APPROVAL_LABEL, CouncilDate } from '../../domain/councils';
 import { formatDate } from '../../domain/dates';
 import {
   GENDER_LABELS,
@@ -94,7 +94,7 @@ export const MEMBER_RECORD_SECTIONS: RecordSection[] = [
         emptyLabel: 'Não informado',
       },
       { name: 'originChurch', label: MEMBERSHIP_ANSWER_LABELS.originChurch, kind: 'text', wide: true },
-      { name: 'councilId', label: 'Aprovado no Conselho Administrativo de', kind: 'council' },
+      { name: 'councilId', label: COUNCIL_APPROVAL_LABEL, kind: 'council' },
     ],
   },
   {

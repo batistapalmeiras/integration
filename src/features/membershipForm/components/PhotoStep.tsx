@@ -8,7 +8,7 @@ import { ImagePlus, RefreshCw } from 'lucide-react';
 import { MemberPhoto } from '../../../components/MemberPhoto';
 // Local
 import { errorMessage } from '../../../lib/queryCache';
-import { choosePhoto, PhotoCropper } from '../../memberPhoto';
+import { choosePhoto, PHOTO_READ_ERROR, PhotoCropper } from '../../memberPhoto';
 import { MembershipFormValues } from '../schema';
 import { Hint } from '../../../components/FormLayout';
 import { PhotoActions, PhotoError, PhotoInput, PhotoPreview } from '../styles';
@@ -36,7 +36,7 @@ export function PhotoStep({ control }: Props) {
     try {
       field.onChange(await choosePhoto(file));
     } catch (e) {
-      setFailure(errorMessage(e) ?? 'Não foi possível ler essa foto.');
+      setFailure(errorMessage(e) ?? PHOTO_READ_ERROR);
     } finally {
       setReading(false);
     }

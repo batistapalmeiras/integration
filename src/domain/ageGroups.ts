@@ -1,9 +1,10 @@
-export const AGE_GROUPS = ['children', 'teens', 'youth', 'adults', 'seniors'] as const;
+export const AGE_GROUPS = ['children', 'preteens', 'teens', 'youth', 'adults', 'seniors'] as const;
 
 export type AgeGroup = (typeof AGE_GROUPS)[number];
 
 export const AGE_GROUP_NAMES: Record<AgeGroup, string> = {
   children: 'Crianças',
+  preteens: 'Pré-adolescentes',
   teens: 'Adolescentes',
   youth: 'Jovens',
   adults: 'Adultos',
@@ -12,7 +13,8 @@ export const AGE_GROUP_NAMES: Record<AgeGroup, string> = {
 
 const AGE_GROUP_FLOORS: Record<AgeGroup, number> = {
   children: 0,
-  teens: 12,
+  preteens: 10,
+  teens: 13,
   youth: 18,
   adults: 30,
   seniors: 60,

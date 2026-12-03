@@ -1,6 +1,8 @@
 // Local
 import { EntryType } from '../types/church';
 
+export const COUNCIL_APPROVAL_LABEL = 'Aprovado no Conselho Administrativo de';
+
 interface CouncilMember {
   personId: string;
   name: string;

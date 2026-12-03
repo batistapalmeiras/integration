@@ -3,6 +3,7 @@ import { isCompletePhone, isValidCpf, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
 import { MemberRecord } from '../../domain/memberRecords';
+import { optionalEmail } from '../../lib/validation';
 
 const optional = z.string();
 
@@ -16,7 +17,7 @@ export const memberRecordSchema = (optionalPhone: boolean) =>
           (value) => (optionalPhone && value === '') || isCompletePhone(value),
           optionalPhone ? text.validation.phoneIncomplete : text.validation.required('o celular'),
         ),
-      email: z.union([z.string().email(text.validation.emailInvalid), z.literal('')]),
+      email: optionalEmail,
       membershipStatus: z.enum(['active', 'transferred', 'removed', 'deceased']),
       birthDate: optional,
       gender: z.enum(['male', 'female', '']),

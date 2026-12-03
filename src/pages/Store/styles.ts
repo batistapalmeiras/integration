@@ -23,16 +23,3 @@ export const HeaderActions = styled.div`
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
 `;
-
-export const StatusPill = styled.span<{ $active: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  padding: 2px ${({ theme }) => theme.spacing.sm};
-  border-radius: ${({ theme }) => theme.rounded.full};
-  font-family: ${({ theme }) => theme.typography.fontFamily};
-  font-size: ${({ theme }) => theme.typography.captionSm.fontSize};
-  font-weight: 600;
-  background: ${({ theme, $active }) => ($active ? theme.colors.successSurface : theme.colors.surfaceStrong)};
-  color: ${({ theme, $active }) => ($active ? theme.colors.success : theme.colors.muted)};
-`;

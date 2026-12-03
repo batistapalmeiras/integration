@@ -4,10 +4,10 @@ import {
   countIntegrationPeopleByStatus,
   countIntegrationPeopleCreatedSince,
 } from '../../../repositories/integrationPeople';
-import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { UpcomingCoffee } from '../components/AgendaPanel';
 import { FunnelCounts } from '../components/FunnelSection';
+import { useOverview } from './useOverview';
 
 const NEW_PEOPLE_WINDOW_DAYS = 7;
 
@@ -27,7 +27,4 @@ async function loadOverview(): Promise<Overview> {
   return { funnel, newThisWeek, coffee };
 }
 
-export function useIntegrationTeamDashboard() {
-  const query = useQuery(queryKeys.integrationTeamDashboard, loadOverview);
-  return { overview: query.data ?? null, loading: query.loading, error: query.error };
-}
+export const useIntegrationTeamDashboard = () => useOverview(queryKeys.integrationTeamDashboard, loadOverview);

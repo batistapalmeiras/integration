@@ -4,6 +4,7 @@ import { MoreHorizontal } from 'lucide-react';
 import { RoundButton } from './styles';
 
 export { OptionsMenuActions } from './styles';
+export { ScheduleMenu } from './ScheduleMenu';
 
 interface Props {
   label: string;

@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
 import {
-  BottomSheet,
   Button,
   Empty,
   ModalTitle,
@@ -14,7 +13,7 @@ import {
   useModal,
   useToast,
 } from 'bp-kit';
-import { Archive, Check, Eraser, History, Pencil, Plus, X, XCircle } from 'lucide-react';
+import { Archive, Check, Eraser, Pencil, Plus, X, XCircle } from 'lucide-react';
 // Components
 import { PageHeader } from '../../components/PageHeader';
 // Local
@@ -35,7 +34,7 @@ import {
   ListStatusCell,
 } from '../../components/List';
 import { NameWithAvatar } from '../../components/NameWithAvatar';
-import { OptionsMenuActions, OptionsMenuButton } from '../../components/OptionsMenu';
+import { OptionsMenuButton, ScheduleMenu } from '../../components/OptionsMenu';
 import { StatusPill } from '../../components/StatusPill';
 import { canMarkCoffeeAttendance } from '../../domain/cafeSchedule';
 import { listEnrollableCoffeePeople } from '../../repositories/cafeSchedule';
@@ -339,42 +338,16 @@ export function CoffeePage() {
       )}
 
       {menuOpen && (
-        <BottomSheet title="Café de Boas-vindas" height="half" onClose={() => setMenuOpen(false)}>
-          <OptionsMenuActions>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={!canCreateEvent}
-            title={
-              canCreateEvent ? undefined : 'Encerre um café antes de criar outro — só é possível ter 2 ao mesmo tempo.'
-            }
-            onClick={() => {
-              setMenuOpen(false);
-              openCreateModal();
-            }}
-          >
-            <Plus size={16} />
-            Café
-          </Button>
-          {event && (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => {
-                setMenuOpen(false);
-                openEditModal();
-              }}
-            >
-              <Pencil size={16} />
-              Editar
-            </Button>
-          )}
-          <Button type="button" variant="secondary" onClick={() => navigate(`${AppRoute.Reports}/cafes`)}>
-            <History size={16} />
-            Histórico
-          </Button>
-          </OptionsMenuActions>
-        </BottomSheet>
+        <ScheduleMenu
+          title="Café de Boas-vindas"
+          createLabel="Café"
+          createBlockedHint="Encerre um café antes de criar outro — só é possível ter 2 ao mesmo tempo."
+          canCreate={canCreateEvent}
+          historyPath={`${AppRoute.Reports}/cafes`}
+          onCreate={openCreateModal}
+          onEdit={event ? openEditModal : undefined}
+          onClose={() => setMenuOpen(false)}
+        />
       )}
       {modal}
       {toast}

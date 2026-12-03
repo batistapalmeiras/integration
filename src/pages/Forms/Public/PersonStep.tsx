@@ -3,6 +3,7 @@ import { useState } from 'react';
 // Libs
 import { Button, formatCPF, isCompletePhone, isValidCpf, maskPhone, text, Typography } from 'bp-kit';
 // Local
+import { isEmail } from '../../../lib/validation';
 import { TextField } from '../components/TextField';
 import { Notice, PublicActions, PublicStack } from '../styles';
 import { FormPerson } from '../types';
@@ -16,14 +17,12 @@ interface Props {
 
 type PersonErrors = Partial<Record<keyof FormPerson, string>>;
 
-const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
-
 function validatePerson(person: FormPerson): PersonErrors {
   const errors: PersonErrors = {};
   if (person.name.trim() === '') errors.name = text.validation.required('seu nome');
   if (!isCompletePhone(person.phone)) errors.phone = text.validation.phoneIncomplete;
   if (!isValidCpf(person.cpf)) errors.cpf = text.validation.cpfInvalid;
-  if (person.email.trim() !== '' && !EMAIL_PATTERN.test(person.email.trim())) errors.email = text.validation.emailInvalid;
+  if (person.email.trim() !== '' && !isEmail(person.email)) errors.email = text.validation.emailInvalid;
   return errors;
 }
 

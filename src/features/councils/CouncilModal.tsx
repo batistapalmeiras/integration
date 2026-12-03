@@ -12,6 +12,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Council } from '../../domain/councils';
 import { formatDate, todayKey } from '../../domain/dates';
 import { errorMessage, invalidateQueries } from '../../lib/queryCache';
+import { useAsyncAction } from '../../lib/useAsyncAction';
 import { queryKeys } from '../../lib/queryKeys';
 import { createCouncil, deleteCouncil, updateCouncil } from '../../repositories/councils';
 
@@ -33,7 +34,10 @@ const refreshCouncils = () =>
 export function CouncilModal({ council, close, onDeleted }: Props) {
   const { show: showToast, toast } = useToast();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
-  const [deleting, setDeleting] = useState(false);
+  const { run: runDelete, running: deleting } = useAsyncAction(
+    showToast,
+    'Não foi possível excluir o Conselho Administrativo.',
+  );
   const {
     control,
     handleSubmit,
@@ -54,19 +58,14 @@ export function CouncilModal({ council, close, onDeleted }: Props) {
     }
   });
 
-  const remove = async () => {
-    if (!council) return;
-    setDeleting(true);
-    try {
+  const remove = () =>
+    runDelete(async () => {
+      if (!council) return;
       await deleteCouncil(council.id);
       await refreshCouncils();
       close();
       onDeleted?.();
-    } catch (e) {
-      setDeleting(false);
-      showToast(errorMessage(e) ?? 'Não foi possível excluir o Conselho Administrativo.');
-    }
-  };
+    });
 
   if (council && confirmingDelete) {
     const approved = council.memberCount;

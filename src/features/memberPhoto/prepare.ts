@@ -34,12 +34,14 @@ export interface ChosenPhoto {
   frame: PhotoFrame;
 }
 
+export const PHOTO_READ_ERROR = 'Não foi possível ler essa foto.';
+
 const dataUrlOf = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () =>
-      typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Não foi possível ler essa foto.'));
-    reader.onerror = () => reject(new Error('Não foi possível ler essa foto.'));
+      typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error(PHOTO_READ_ERROR));
+    reader.onerror = () => reject(new Error(PHOTO_READ_ERROR));
     reader.readAsDataURL(blob);
   });
 

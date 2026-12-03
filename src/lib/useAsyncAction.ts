@@ -6,7 +6,7 @@ import { useLatest } from './useLatest';
 
 const FALLBACK_ERROR = 'Não foi possível salvar.';
 
-export function useAsyncAction(onError?: (message: string) => void) {
+export function useAsyncAction(onError?: (message: string) => void, fallbackError = FALLBACK_ERROR) {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const latestOnError = useLatest(onError);
@@ -17,14 +17,14 @@ export function useAsyncAction(onError?: (message: string) => void) {
     try {
       return await action();
     } catch (e) {
-      const message = errorMessage(e) ?? FALLBACK_ERROR;
+      const message = errorMessage(e) ?? fallbackError;
       setError(message);
       latestOnError.current?.(message);
       return undefined;
     } finally {
       setRunning(false);
     }
-  }, [latestOnError]);
+  }, [latestOnError, fallbackError]);
 
   return { run, running, error };
 }

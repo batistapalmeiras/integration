@@ -8,9 +8,11 @@ describe('age groups', () => {
   });
 
   it('puts each age in its group, edges included', () => {
-    expect([0, 11, 12, 17, 18, 29, 30, 59, 60, 95].map(ageGroupOf)).toEqual([
+    expect([0, 9, 10, 12, 13, 17, 18, 29, 30, 59, 60, 95].map(ageGroupOf)).toEqual([
       'children',
       'children',
+      'preteens',
+      'preteens',
       'teens',
       'teens',
       'youth',
@@ -23,7 +25,9 @@ describe('age groups', () => {
   });
 
   it('names each group with its ages', () => {
-    expect(ageGroupLabel('children')).toBe('Crianças (até 11)');
+    expect(ageGroupLabel('children')).toBe('Crianças (até 9)');
+    expect(ageGroupLabel('preteens')).toBe('Pré-adolescentes (10 a 12)');
+    expect(ageGroupLabel('teens')).toBe('Adolescentes (13 a 17)');
     expect(ageGroupLabel('youth')).toBe('Jovens (18 a 29)');
     expect(ageGroupLabel('seniors')).toBe('Idosos (60 ou mais)');
   });

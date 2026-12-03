@@ -9,6 +9,7 @@ import { MemberPhoto } from '../../../components/MemberPhoto';
 // Local
 import {
   openPhoto,
+  PHOTO_READ_ERROR,
   PhotoCropper,
   PickedPhoto as SharedPickedPhoto,
   preparePhotoFiles,
@@ -93,7 +94,7 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
       setPicked({ ...(await openPhoto(url)), isNew: true });
     } catch (e) {
       URL.revokeObjectURL(url);
-      showToast(errorMessage(e) ?? 'Não foi possível ler essa foto.');
+      showToast(errorMessage(e) ?? PHOTO_READ_ERROR);
     }
   };
 

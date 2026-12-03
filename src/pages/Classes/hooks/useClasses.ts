@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { CohortBoard, CohortWithLessons, EnrollablePerson } from '../../../domain/classesRoster';
+import { CohortBoard, EnrollablePerson } from '../../../domain/classesRoster';
 import {
   closeCohort as closeCohortRow,
   createCohort as createCohortWithLessons,
@@ -17,16 +17,12 @@ import { fetchQuery, setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useUpcomingCoffeeEventDate } from '../../../queries/reference';
 import { comparePeopleByPipeline } from '../../../types/person';
-import { firstLessonDate } from '../../../domain/cohortSchedule';
+import { byFirstLesson } from '../../../domain/cohortSchedule';
 import { formatDate } from '../../../domain/dates';
 import { weeklyLessonDates } from '../domain';
 import { Cohort, EnrollmentRow, Lesson, LessonAttendance } from '../types';
 
 const MAX_COHORTS = 2;
-
-function sortByFirstLesson(list: CohortWithLessons[]): CohortWithLessons[] {
-  return [...list].sort((a, b) => (firstLessonDate(a.lessons) ?? '').localeCompare(firstLessonDate(b.lessons) ?? ''));
-}
 
 function buildEnrollments(board: CohortBoard, cohortId: string): EnrollmentRow[] {
   return board.enrollments
@@ -53,7 +49,7 @@ export function useClasses() {
 
   const refreshBoard = () => fetchQuery(queryKeys.cohortBoard, fetchCohortBoard);
 
-  const cohorts = useMemo(() => (board ? sortByFirstLesson(board.cohorts) : []), [board]);
+  const cohorts = useMemo(() => (board ? [...board.cohorts].sort(byFirstLesson) : []), [board]);
   const selected = cohorts.find((c) => c.cohort.id === selectedCohortIdState) ?? cohorts.at(-1) ?? null;
   const selectedCohortId = selected?.cohort.id ?? null;
   const cohort = (selected?.cohort as Cohort | undefined) ?? null;

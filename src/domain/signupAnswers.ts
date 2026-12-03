@@ -2,6 +2,8 @@
 import { MARITAL_STATUS_LABELS, MaritalStatus } from './memberRecords';
 import { YES_NO_LABELS, YesNo } from './text';
 
+export const BAPTISM_CHURCH = 'a igreja onde você foi batizado(a)';
+
 const DETAIL_SEPARATOR = ' — ';
 
 function withDetail(label: string, detail: string): string {

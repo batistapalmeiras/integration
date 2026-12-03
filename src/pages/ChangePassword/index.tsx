@@ -1,8 +1,5 @@
-// React
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
 // Libs
-import { Button, Form, PasswordFields, PasswordFormValues, passwordSchema, useAuthCtx, useToast } from 'bp-kit';
+import { Button, Form, PasswordFields, useAuthCtx, usePasswordForm } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
 import { PageHeader } from '../../components/PageHeader';
@@ -15,30 +12,13 @@ interface Props {
 }
 
 export function ForcedChangePasswordPage({ onDone }: Props) {
-  const { user, updatePassword } = useAuthCtx();
-  const { toast } = useToast();
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { isSubmitting },
-  } = useForm<PasswordFormValues>({
-    resolver: zodResolver(passwordSchema),
-    defaultValues: { password: '', confirmPassword: '' },
-  });
-
-  const submit = handleSubmit(async (values) => {
-    const err = await updatePassword(values.password);
-    if (err) {
-      setError('password', { message: err });
-      return;
-    }
+  const { user } = useAuthCtx();
+  const { control, submit, isSubmitting } = usePasswordForm(async () => {
     if (user) {
       try {
         await clearMustChangePassword(user.id);
       } catch {
-        setError('password', { message: 'Senha alterada, mas não foi possível concluir. Tente novamente.' });
-        return;
+        return 'Senha alterada, mas não foi possível concluir. Tente novamente.';
       }
     }
     onDone();
@@ -54,7 +34,6 @@ export function ForcedChangePasswordPage({ onDone }: Props) {
           Salvar e continuar
         </Button>
       </Form>
-      {toast}
     </FormContent>
   );
 }

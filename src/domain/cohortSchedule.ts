@@ -31,7 +31,7 @@ export function hasFirstLessonStarted(date: string, now: Date = new Date()): boo
   return now.getTime() >= firstLessonStart(date).getTime();
 }
 
-function byFirstLesson(a: CohortLike, b: CohortLike): number {
+export function byFirstLesson(a: CohortLike, b: CohortLike): number {
   return (firstLessonDate(a.lessons) ?? '').localeCompare(firstLessonDate(b.lessons) ?? '');
 }
 

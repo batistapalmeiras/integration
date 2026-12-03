@@ -1,9 +1,6 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
+import { useOverview } from './useOverview';
 import { loadIntegrationOverview } from './integrationOverview';
 
-export function useGeneralAdminDashboard() {
-  const query = useQuery(queryKeys.generalAdminDashboard, loadIntegrationOverview);
-  return { overview: query.data ?? null, loading: query.loading, error: query.error };
-}
+export const useGeneralAdminDashboard = () => useOverview(queryKeys.generalAdminDashboard, loadIntegrationOverview);

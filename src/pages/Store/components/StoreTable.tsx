@@ -4,11 +4,12 @@ import { Button, Empty, IconButton } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Components
 import { PageHeader } from '../../../components/PageHeader';
+import { TonePill } from '../../../components/StatusPill';
 // Local
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
 import { formatDate } from '../../../domain/dates';
 import { AppRoute } from '../../../routes/paths';
-import { ActionsRow, HeaderActions, StatusPill } from '../styles';
+import { ActionsRow, HeaderActions } from '../styles';
 import { StoreItem } from '../types';
 
 interface Props {
@@ -52,7 +53,7 @@ export function StoreTable({ items }: Props) {
                     {item.name}
                   </Td>
                   <Td $shrink>
-                    <StatusPill $active={item.active}>{item.active ? 'Ativo' : 'Inativo'}</StatusPill>
+                    <TonePill $tone={item.active ? 'success' : 'neutral'}>{item.active ? 'Ativo' : 'Inativo'}</TonePill>
                   </Td>
                   <Td $hideOnMobile>{item.deadline ? formatDate(item.deadline) : '—'}</Td>
                   <Td $shrink>

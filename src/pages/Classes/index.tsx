@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { BottomSheet, Button, Empty, Skeleton, text, useModal } from 'bp-kit';
-import { History, Pencil, Plus } from 'lucide-react';
+import { Empty, Skeleton, text, useModal } from 'bp-kit';
+import { Plus } from 'lucide-react';
 // Components
 import { PageHeader } from '../../components/PageHeader';
 // Local
@@ -11,7 +11,7 @@ import { useRole } from '../../features/access/useRole';
 import { AddButton } from '../../components/AddButton';
 import { ArrowSwitcher, SwitcherActionRow } from '../../components/ArrowSwitcher';
 import { EnrollPersonModal } from '../../components/EnrollPersonModal';
-import { OptionsMenuActions, OptionsMenuButton } from '../../components/OptionsMenu';
+import { OptionsMenuButton, ScheduleMenu } from '../../components/OptionsMenu';
 import { PeopleCount } from '../../components/PeopleCount';
 import { listEnrollablePeople } from '../../repositories/classesRoster';
 import { lastLessonDate } from '../../domain/cohortSchedule';
@@ -134,44 +134,16 @@ export function ClassesPage() {
       )}
 
       {menuOpen && (
-        <BottomSheet title="Turma de Integração" height="half" onClose={() => setMenuOpen(false)}>
-          <OptionsMenuActions>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={!canCreateCohort}
-            title={
-              canCreateCohort
-                ? undefined
-                : 'Encerre uma turma antes de abrir outra — só é possível ter 2 ao mesmo tempo.'
-            }
-            onClick={() => {
-              setMenuOpen(false);
-              openCreateModal();
-            }}
-          >
-            <Plus size={16} />
-            Turma
-          </Button>
-          {cohort && (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => {
-                setMenuOpen(false);
-                openEditModal();
-              }}
-            >
-              <Pencil size={16} />
-              Editar
-            </Button>
-          )}
-          <Button type="button" variant="secondary" onClick={() => navigate(`${AppRoute.Reports}/turmas`)}>
-            <History size={16} />
-            Histórico
-          </Button>
-          </OptionsMenuActions>
-        </BottomSheet>
+        <ScheduleMenu
+          title="Turma de Integração"
+          createLabel="Turma"
+          createBlockedHint="Encerre uma turma antes de abrir outra — só é possível ter 2 ao mesmo tempo."
+          canCreate={canCreateCohort}
+          historyPath={`${AppRoute.Reports}/turmas`}
+          onCreate={openCreateModal}
+          onEdit={cohort ? openEditModal : undefined}
+          onClose={() => setMenuOpen(false)}
+        />
       )}
       {modal}
     </div>
