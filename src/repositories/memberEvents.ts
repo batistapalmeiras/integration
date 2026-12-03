@@ -1,26 +1,7 @@
 // Local
+import { asDetail } from '../lib/detail';
 import { supabase } from '../lib/supabase';
-
-export interface MemberEvent {
-  event: string;
-  at: string;
-  authorName: string | null;
-  name: string | null;
-  role: string | null;
-  relation: string | null;
-  gender: string | null;
-  from: string | null;
-  to: string | null;
-  flag: string | null;
-  fields: string[];
-}
-
-interface Detail {
-  [key: string]: unknown;
-}
-
-const asDetail = (value: unknown): Detail =>
-  typeof value === 'object' && value !== null && !Array.isArray(value) ? { ...value } : {};
+import { MemberEvent } from '../types/events';
 
 const text = (value: unknown): string | null => (typeof value === 'string' ? value : null);
 

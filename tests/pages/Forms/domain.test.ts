@@ -8,7 +8,6 @@ import {
   moveItem,
   newField,
   placementFor,
-  slugify,
   uniqueSlug,
   validateForm,
   validateType,
@@ -139,10 +138,6 @@ describe('emptyForm with courses', () => {
 });
 
 describe('slugs', () => {
-  it('removes accents and symbols', () => {
-    expect(slugify('Café da Família 2026!')).toBe('cafe-da-familia-2026');
-  });
-
   it('avoids the slugs already taken', () => {
     expect(uniqueSlug('Batismo', ['batismo', 'batismo-2'])).toBe('batismo-3');
   });

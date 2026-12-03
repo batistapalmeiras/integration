@@ -6,7 +6,7 @@ import { MemberPhotoFiles, uploadSubmittedPhoto } from '../../repositories/membe
 const PHOTO_SIZE = 400;
 const THUMB_SIZE = 112;
 const ORIGINAL_MAX_SIDE = 1080;
-export const CROP_VIEWPORT = 280;
+const CROP_VIEWPORT = 280;
 
 export interface PickedPhoto {
   url: string;

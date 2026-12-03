@@ -1,4 +1,5 @@
 // Local
+import { MemberEvent, VisitorEvent } from '../types/events';
 import { STATUS_LABELS } from '../types/person';
 import { isDirectSignup } from './origin';
 import { formatDate, timestampDateKey } from './dates';
@@ -15,19 +16,10 @@ interface StatusChangeSource {
   authorName: string | null;
 }
 
-interface VisitorEventSource {
-  event: string;
-  at: string;
-  authorName: string | null;
-  fields: string[];
-  lesson: number | null;
-  cohort: string | null;
-}
-
 export interface TimelineSource {
   visitedOn: string | null;
   changes: StatusChangeSource[];
-  events: VisitorEventSource[];
+  events: VisitorEvent[];
   upcomingCoffeeDate: string | null;
   cohortName: string | null;
   membershipInterestSentAt: string | null;
@@ -57,7 +49,7 @@ const VISITOR_FIELD_LABELS: Record<string, string> = {
   email: 'E-mail',
 };
 
-function visitorEventEntry(event: VisitorEventSource): TimelineEntry {
+function visitorEventEntry(event: VisitorEvent): TimelineEntry {
   const base = { date: timestampDateKey(event.at), at: event.at, actor: actorName(event.authorName) };
   switch (event.event) {
     case 'whatsapp_opened':
@@ -157,27 +149,13 @@ export function visitTimeline(source: TimelineSource): TimelineEntry[] {
   return sortTimeline(entries);
 }
 
-interface MemberEventSource {
-  event: string;
-  at: string;
-  authorName: string | null;
-  name: string | null;
-  role: string | null;
-  relation: string | null;
-  gender: string | null;
-  from: string | null;
-  to: string | null;
-  flag: string | null;
-  fields: string[];
-}
-
 export interface MembershipSource {
   origin: string;
   createdAt: string;
   membershipInterestSentAt: string | null;
   councilDate: string | null;
   changes: StatusChangeSource[];
-  events: MemberEventSource[];
+  events: MemberEvent[];
   communityJoins: { kind: 'small_group' | 'ministry'; name: string; joinedAt: string }[];
   fieldLabel: (column: string) => string;
 }
@@ -201,7 +179,7 @@ const membershipStatusName = (status: string | null) =>
 
 const toGender = (value: string | null) => (value === 'male' || value === 'female' ? value : null);
 
-function familyRelation(event: MemberEventSource): string {
+function familyRelation(event: MemberEvent): string {
   return event.relation && isFamilyRelation(event.relation)
     ? relationLabel(event.relation, toGender(event.gender))
     : 'familiar';
@@ -210,7 +188,7 @@ function familyRelation(event: MemberEventSource): string {
 const flagName = (flag: string | null) =>
   (flag && isMemberFlag(flag) ? MEMBER_FLAG_LABELS[flag] : 'sinalização').toLowerCase();
 
-function eventLabel(event: MemberEventSource, fieldLabel: (column: string) => string): string {
+function eventLabel(event: MemberEvent, fieldLabel: (column: string) => string): string {
   const name = event.name ?? 'grupo removido';
   switch (event.event) {
     case 'membership_status_changed':

@@ -2,9 +2,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, isCompletePhone, maskPhone, text, Typography } from 'bp-kit';
+import { isCompletePhone, maskPhone, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
+import { MembershipIntro, MembershipStartButton } from '../../../features/membershipForm';
 import { Form } from '../../../components/PublicPage/styles';
 import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
 import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
@@ -34,11 +35,7 @@ export function IdentificationStep({ onFound }: Props) {
 
   return (
     <Form onSubmit={onSubmit}>
-      <Typography type="p">
-        Louvamos a Deus por seu interesse em se tornar membro da Batista Palmeiras. Esta ficha existe para que você
-        demonstre seu desejo de fazer parte da nossa família. Ela será analisada e aprovada pelo nosso Conselho
-        Administrativo.
-      </Typography>
+      <MembershipIntro />
       <VisitorPhoneField
         control={control}
         known={known}
@@ -46,9 +43,7 @@ export function IdentificationStep({ onFound }: Props) {
         knownPrompt="Que bom ter você de volta! Toque em Começar para preencher sua ficha."
       />
       {error && <TeamContactError message={error} stage="class" />}
-      <Button type="submit" variant="primary" size="lg" fullWidth disabled={checking}>
-        {checking ? 'Verificando...' : 'Começar'}
-      </Button>
+      <MembershipStartButton checking={checking} />
       {known && (
         <NotYouLink
           onClick={() => {

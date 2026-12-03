@@ -5,7 +5,7 @@ import { MEMBER_PHOTO_SIZE, SQUARE_PHOTO_RADIUS } from '../../components/MemberP
 import { WideContent } from '../../components/PageColumns';
 import { Fields } from '../../components/Panel';
 
-export const StatusRow = styled.div`
+const StatusRow = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};

@@ -1,5 +1,5 @@
 // Local
-import { STATUS_META } from '../types/person';
+import { PersonStatus, STATUS_META } from '../types/person';
 
 export interface CoffeeEventRef {
   id: string;
@@ -35,7 +35,7 @@ export interface EnrollableCoffeePerson {
 
 export type CoffeePresence = 'came' | 'missed' | null;
 
-export const STATUS_AFTER_PRESENCE: Record<'came' | 'missed' | 'none', string> = {
+export const STATUS_AFTER_PRESENCE: Record<'came' | 'missed' | 'none', PersonStatus> = {
   came: 'pending_signup',
   missed: 'retry_contact',
   none: 'welcome_coffee',

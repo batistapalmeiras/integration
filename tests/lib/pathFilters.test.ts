@@ -20,6 +20,7 @@ describe('slugify', () => {
     expect(slugify('Carta de Transferência')).toBe('carta-de-transferencia');
     expect(slugify('Café de Boas-vindas')).toBe('cafe-de-boas-vindas');
     expect(slugify('Turma 15/11/2026')).toBe('turma-15-11-2026');
+    expect(slugify('Café da Família 2026!')).toBe('cafe-da-familia-2026');
   });
 });
 

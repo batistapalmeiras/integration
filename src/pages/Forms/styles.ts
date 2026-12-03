@@ -159,7 +159,7 @@ export const TileGrid = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
 `;
 
-export const Tile = styled.button<{ $selected?: boolean }>`
+export const Tile = styled.button`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -168,8 +168,8 @@ export const Tile = styled.button<{ $selected?: boolean }>`
   text-align: left;
   font-family: ${({ theme }) => theme.typography.fontFamily};
   color: ${({ theme }) => theme.colors.ink};
-  background: ${({ theme, $selected }) => ($selected ? theme.colors.primarySoft : theme.colors.canvas)};
-  border: 2px solid ${({ theme, $selected }) => ($selected ? theme.colors.primary : theme.colors.hairline)};
+  background: ${({ theme }) => theme.colors.canvas};
+  border: 2px solid ${({ theme }) => theme.colors.hairline};
   border-radius: ${({ theme }) => theme.rounded.md};
   cursor: pointer;
   transition:

@@ -1,54 +1,15 @@
-// React
-import { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
 // Libs
-import { useMediaQuery } from 'bp-kit';
-import { ArrowLeft } from 'lucide-react';
+import { PageHeader as BaseHeader, PageHeaderProps, useMediaQuery } from 'bp-kit';
 // Local
 import { useIsNavDestination } from '../Layout/navDestination';
 import { useModuleBarTitle } from '../Layout/moduleBarTitle';
 import { useHasProfileSlot } from '../Layout/profileSlot';
-import { ActionRow, Back, Heading, ReserveProfile, Row, StickyBar, Subtitle, Title, Titles, Wrapper } from './styles';
+import { ActionRow, ReserveProfile, StickyBar } from './styles';
 import { useStuck } from './useStuck';
 
-interface Props {
-  title: string;
-  subtitle?: ReactNode;
-  icon?: ReactNode;
-  back?: boolean;
-  action?: ReactNode;
-  actionAlign?: 'center' | 'end';
-  compact?: boolean;
+interface Props extends PageHeaderProps {
   sticky?: boolean;
   stackAction?: boolean;
-}
-
-interface HeaderProps extends Omit<Props, 'sticky' | 'stackAction'> {
-  compact: boolean;
-}
-
-function HeaderContent({ title, subtitle, icon, back, action, actionAlign = 'center', compact }: HeaderProps) {
-  const navigate = useNavigate();
-
-  return (
-    <Wrapper $compact={compact}>
-      {back && (
-        <Back type="button" $compact={compact} onClick={() => navigate(-1)} aria-label="Voltar">
-          <ArrowLeft size={20} />
-        </Back>
-      )}
-      <Row $actionAlign={actionAlign}>
-        <Heading>
-          {icon}
-          <Titles>
-            <Title $compact={compact}>{title}</Title>
-            {subtitle && <Subtitle $compact={compact}>{subtitle}</Subtitle>}
-          </Titles>
-        </Heading>
-        {action && <div>{action}</div>}
-      </Row>
-    </Wrapper>
-  );
 }
 
 export function PageHeader({ back, sticky = false, stackAction = false, action, actionAlign, compact, ...rest }: Props) {
@@ -62,7 +23,7 @@ export function PageHeader({ back, sticky = false, stackAction = false, action, 
   const { barRef, stuck, spare } = useStuck(fixed);
   const header = (
     <ReserveProfile $profileSlot={profileSlot}>
-      <HeaderContent
+      <BaseHeader
         back={back && !isNavDestination}
         compact={compact ?? (fixed && stuck)}
         action={actionBelow ? undefined : action}

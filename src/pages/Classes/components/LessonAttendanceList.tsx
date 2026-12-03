@@ -3,14 +3,14 @@ import { ReactNode, useState } from 'react';
 // Libs
 import { Checkbox, text, Typography } from 'bp-kit';
 // Local
+import { LessonProgressPill } from '../../../components/LessonProgressPill';
 import { List, ListChevron, ListHeader, ListItem, ListItemRow, ListSlot, ListStatusCell } from '../../../components/List';
 import { NameWithAvatar } from '../../../components/NameWithAvatar';
 import { StatusPill } from '../../../components/StatusPill';
 import { currentLesson } from '../../../domain/cohortSchedule';
-import { hasCompletedLessons } from '../../../domain/membership';
 import { formatDate, todayKey } from '../../../domain/dates';
 import { EnrollmentRow, Lesson } from '../types';
-import { CountBadge, LessonTab, LessonTabs, NameHeading, PresenceHeading, StudentText } from '../styles';
+import { LessonTab, LessonTabs, NameHeading, PresenceHeading, StudentText } from '../styles';
 
 interface Props {
   lessons: Lesson[];
@@ -76,9 +76,9 @@ export function LessonAttendanceList({ lessons, rows, onToggle, onOpen, summary,
                   />
                   <StudentText type="button" onClick={() => onOpen(row.person.id)}>
                     <NameWithAvatar name={row.person.name}>
-                      <CountBadge $eligible={hasCompletedLessons(row.attendedCount, lessons.length)}>
+                      <LessonProgressPill attended={row.attendedCount} total={lessons.length}>
                         {row.attendedCount} de {lessons.length} aulas
-                      </CountBadge>
+                      </LessonProgressPill>
                     </NameWithAvatar>
                   </StudentText>
                   <ListStatusCell>

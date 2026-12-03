@@ -6,12 +6,12 @@ import { Lock } from 'lucide-react';
 // Components
 import { PageHeader } from '../../../components/PageHeader';
 // Local
+import { LessonProgressPill } from '../../../components/LessonProgressPill';
 import { StatusPill } from '../../../components/StatusPill';
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
-import { hasCompletedLessons } from '../../../domain/membership';
 import { AppRoute } from '../../../routes/paths';
 import { useCohortRoster } from '../hooks';
-import { CountBadge, NameCell, NamePrimary, NameSubtitle } from '../styles';
+import { NameCell, NamePrimary, NameSubtitle } from '../styles';
 
 export function CohortRosterPage() {
   const { id } = useParams<{ id: string }>();
@@ -64,9 +64,9 @@ export function CohortRosterPage() {
                     <StatusPill person={row} compact />
                   </Td>
                   <Td $hideOnMobile $shrink>
-                    <CountBadge $eligible={hasCompletedLessons(row.lessonsAttended, row.totalLessons)}>
+                    <LessonProgressPill attended={row.lessonsAttended} total={row.totalLessons}>
                       {row.lessonsAttended}/{row.totalLessons}
-                    </CountBadge>
+                    </LessonProgressPill>
                   </Td>
                 </Tr>
               ))}

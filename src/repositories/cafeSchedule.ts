@@ -11,7 +11,9 @@ import {
 } from '../domain/cafeSchedule';
 import { supabase } from '../lib/supabase';
 import { todayKey } from '../domain/dates';
+import { PersonStatus } from '../types/person';
 import { fromIntegration } from './integrationPeople';
+import { insertContactAttempt, insertStatusHistory, updatePersonStatus } from './people';
 
 async function listCoffeeEvents(): Promise<CoffeeEventRef[]> {
   const { data, error } = await supabase
@@ -131,17 +133,12 @@ export async function markCoffeeAttended(attendanceId: string, personId: string,
 }
 
 export async function markCoffeeCanceled(personId: string, actorId?: string): Promise<void> {
-  const { error: statusError } = await supabase
-    .from('people')
-    .update({ status: 'archived', updated_at: new Date().toISOString() })
-    .eq('id', personId);
-  if (statusError) throw statusError;
-
-  await supabase.from('status_history').insert({
-    person_id: personId,
-    from_status: 'welcome_coffee',
-    to_status: 'archived',
-    changed_by: actorId,
+  await updatePersonStatus(personId, 'archived');
+  await insertStatusHistory({
+    personId,
+    fromStatus: 'welcome_coffee',
+    toStatus: 'archived',
+    changedBy: actorId,
     note: 'Cancelou a presença no café antes da data',
   });
 }
@@ -150,7 +147,7 @@ export async function markCoffeeNotAttended(
   personId: string,
   actorId?: string,
   attendanceId?: string,
-  fromStatus = 'welcome_coffee',
+  fromStatus: PersonStatus = 'welcome_coffee',
 ): Promise<void> {
   if (attendanceId) {
     const { error: attendanceError } = await supabase
@@ -160,22 +157,12 @@ export async function markCoffeeNotAttended(
     if (attendanceError) throw attendanceError;
   }
 
-  const { error: statusError } = await supabase
-    .from('people')
-    .update({
-      status: 'retry_contact',
-      coffee_retry_used: true,
-      whatsapp_opened_at: null,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', personId);
-  if (statusError) throw statusError;
-
-  await supabase.from('status_history').insert({
-    person_id: personId,
-    from_status: fromStatus,
-    to_status: 'retry_contact',
-    changed_by: actorId,
+  await updatePersonStatus(personId, 'retry_contact', { coffee_retry_used: true, whatsapp_opened_at: null });
+  await insertStatusHistory({
+    personId,
+    fromStatus,
+    toStatus: 'retry_contact',
+    changedBy: actorId,
     note: 'Confirmou presença mas não compareceu ao café — retomando contato para o próximo café',
   });
 }
@@ -185,11 +172,7 @@ export async function markCoffeeAttendedAfterMiss(
   personId: string,
   actorId?: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('people')
-    .update({ status: 'welcome_coffee', coffee_retry_used: false, updated_at: new Date().toISOString() })
-    .eq('id', personId);
-  if (error) throw error;
+  await updatePersonStatus(personId, 'welcome_coffee', { coffee_retry_used: false });
 
   try {
     await markCoffeeAttended(attendanceId, personId, actorId);
@@ -205,7 +188,7 @@ export async function markCoffeeAttendedAfterMiss(
 export async function unmarkCoffeePresence(
   attendanceId: string,
   personId: string,
-  fromStatus: string,
+  fromStatus: PersonStatus,
   actorId?: string,
 ): Promise<void> {
   const { error: attendanceError } = await supabase
@@ -214,51 +197,28 @@ export async function unmarkCoffeePresence(
     .eq('id', attendanceId);
   if (attendanceError) throw attendanceError;
 
-  const { error: statusError } = await supabase
-    .from('people')
-    .update({ status: 'welcome_coffee', coffee_retry_used: false, updated_at: new Date().toISOString() })
-    .eq('id', personId);
-  if (statusError) throw statusError;
-
-  await supabase.from('status_history').insert({
-    person_id: personId,
-    from_status: fromStatus,
-    to_status: 'welcome_coffee',
-    changed_by: actorId,
+  await updatePersonStatus(personId, 'welcome_coffee', { coffee_retry_used: false });
+  await insertStatusHistory({
+    personId,
+    fromStatus,
+    toStatus: 'welcome_coffee',
+    changedBy: actorId,
     note: 'Marcação de presença no café desfeita',
   });
 }
 
 export async function markClassInviteNoResponse(personId: string, actorId?: string): Promise<void> {
-  const { error } = await supabase.from('contact_attempts').insert({
-    person_id: personId,
-    channel: 'text',
-    result: 'no_response',
-    made_by: actorId,
-  });
-  if (error) throw error;
+  await insertContactAttempt(personId, 'no_response', actorId);
 }
 
 export async function markClassInviteDeclined(personId: string, actorId?: string): Promise<void> {
-  const { error: attemptError } = await supabase.from('contact_attempts').insert({
-    person_id: personId,
-    channel: 'text',
-    result: 'declined',
-    made_by: actorId,
-  });
-  if (attemptError) throw attemptError;
-
-  const { error: statusError } = await supabase
-    .from('people')
-    .update({ status: 'archived', updated_at: new Date().toISOString() })
-    .eq('id', personId);
-  if (statusError) throw statusError;
-
-  await supabase.from('status_history').insert({
-    person_id: personId,
-    from_status: 'pending_signup',
-    to_status: 'archived',
-    changed_by: actorId,
+  await insertContactAttempt(personId, 'declined', actorId);
+  await updatePersonStatus(personId, 'archived');
+  await insertStatusHistory({
+    personId,
+    fromStatus: 'pending_signup',
+    toStatus: 'archived',
+    changedBy: actorId,
     note: 'Recusou o convite para as aulas de Integração',
   });
 }

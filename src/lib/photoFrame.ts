@@ -20,7 +20,7 @@ export const frameScale = (frame: PhotoFrame) => coverScale(frame) * frame.zoom;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export function clampFrame(frame: PhotoFrame): PhotoFrame {
+function clampFrame(frame: PhotoFrame): PhotoFrame {
   const scale = frameScale(frame);
   return {
     ...frame,

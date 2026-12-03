@@ -100,10 +100,7 @@ export const SideNavAreaToggle = styled.button<{ $open: boolean }>`
 
 export const SIDEMENU_OFFSET = `${SIDEMENU_WIDTH}px`;
 
-export const SideNavLink = styled(Link)<{
-  $active: boolean;
-  $nested?: boolean;
-}>`
+export const SideNavLink = styled(Link)<{ $active: boolean }>`
   flex-shrink: 0;
   display: flex;
   align-items: center;

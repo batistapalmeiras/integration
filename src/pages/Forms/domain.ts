@@ -1,6 +1,7 @@
 // Libs
 import { onlyDigits, text } from 'bp-kit';
 // Local
+import { slugify } from '../../lib/pathFilters';
 import {
   AnswerValue,
   ContactKind,
@@ -249,15 +250,6 @@ export function moveItem<T>(list: T[], index: number, direction: -1 | 1): T[] {
   const next = [...list];
   [next[index], next[target]] = [next[target], next[index]];
   return next;
-}
-
-export function slugify(title: string): string {
-  return title
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 }
 
 export function uniqueSlug(title: string, taken: string[]): string {

@@ -2,26 +2,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, Form, text, TextInput, useAuthCtx, useToast } from 'bp-kit';
+import { Button, Form, PasswordFormValues, passwordSchema, TextInput, useAuthCtx, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
-import { z } from 'zod';
 // Components
 import { PageHeader } from '../../components/PageHeader';
 // Local
 import { FormContent } from '../../components/FormLayout';
 import { clearMustChangePassword } from '../../repositories/profiles';
-
-const schema = z
-  .object({
-    password: z.string().min(6, text.validation.passwordMin),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: text.validation.passwordMismatch,
-    path: ['confirmPassword'],
-  });
-
-type FormValues = z.infer<typeof schema>;
 
 interface Props {
   onDone: () => void;
@@ -35,8 +22,8 @@ export function ForcedChangePasswordPage({ onDone }: Props) {
     handleSubmit,
     setError,
     formState: { isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+  } = useForm<PasswordFormValues>({
+    resolver: zodResolver(passwordSchema),
     defaultValues: { password: '', confirmPassword: '' },
   });
 

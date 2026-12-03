@@ -10,13 +10,13 @@ export const List = styled.ul`
   overflow: hidden;
 `;
 
-export const ListItem = styled.li<{ $selected?: boolean }>`
+export const ListItem = styled.li`
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: ${({ theme }) => theme.spacing.sm};
   padding: ${({ theme }) => theme.spacing.md};
-  background: ${({ theme, $selected }) => ($selected ? theme.colors.primarySoft : theme.colors.canvas)};
+  background: ${({ theme }) => theme.colors.canvas};
 
   & + & {
     border-top: 1px solid ${({ theme }) => theme.colors.hairlineSoft};

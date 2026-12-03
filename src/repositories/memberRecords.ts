@@ -117,7 +117,7 @@ interface CommunityJoin {
   joinedAt: string;
 }
 
-export interface MemberCommunity {
+interface MemberCommunity {
   smallGroupIds: string[];
   smallGroupNames: string[];
   ministryIds: string[];
