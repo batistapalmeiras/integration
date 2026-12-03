@@ -79,15 +79,9 @@ export function StoreItemForm({ item, onSubmit }: Props) {
       <Switch label="Item ativo" checked={active} onChange={(e) => setActive(e.target.checked)} />
 
       <FormActions>
-        <Button type="submit" variant="primary" disabled={isSubmitting || unchanged}>
-          {isSubmitting ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Save size={16} />
-              Salvar
-            </>
-          )}
+        <Button type="submit" variant="primary" loading={isSubmitting} disabled={unchanged}>
+          <Save size={16} />
+          Salvar
         </Button>
       </FormActions>
     </Form>

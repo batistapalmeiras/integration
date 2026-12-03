@@ -45,15 +45,9 @@ export function FamilyModal({ personId, family, close }: Props) {
         />
         {!picking && (
           <ModalActions>
-            <Button type="submit" variant="primary" disabled={isSubmitting || !isDirty}>
-              {isSubmitting ? (
-                'Salvando...'
-              ) : (
-                <>
-                  <Save size={16} />
-                  Salvar
-                </>
-              )}
+            <Button type="submit" variant="primary" loading={isSubmitting} disabled={!isDirty}>
+              <Save size={16} />
+              Salvar
             </Button>
           </ModalActions>
         )}

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 // Local
 import { errorMessage } from '../../../lib/queryCache';
+import { useAsyncAction } from '../../../lib/useAsyncAction';
 import {
   getMakeupAttendanceContext,
   MakeupAttendanceContext,
@@ -12,8 +13,7 @@ export function useMakeupAttendance(token: string) {
   const [context, setContext] = useState<MakeupAttendanceContext | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const { run, running: submitting, error: submitError } = useAsyncAction();
   const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
@@ -24,16 +24,10 @@ export function useMakeupAttendance(token: string) {
   }, [token]);
 
   const submit = async (notes: string | undefined) => {
-    setSubmitting(true);
-    setSubmitError(null);
-    try {
+    await run(async () => {
       await submitMakeupAttendance(token, notes ?? null);
       setConfirmed(true);
-    } catch (e) {
-      setSubmitError(errorMessage(e));
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return { context, loadError, loading, submit, submitting, submitError, confirmed };

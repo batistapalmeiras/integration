@@ -34,7 +34,7 @@ export const TriggerName = styled.span`
   text-overflow: ellipsis;
   white-space: nowrap;
 
-  @media (min-width: 745px) {
+  @media ${({ theme }) => theme.media.aboveMobile} {
     display: inline-block;
   }
 `;

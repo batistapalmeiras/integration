@@ -109,15 +109,9 @@ export function MakeupAttendancePage() {
 
             {submitError && <ErrorMsg>{submitError}</ErrorMsg>}
 
-            <Button type="submit" variant="primary" size="lg" fullWidth disabled={submitting}>
-              {submitting ? (
-                'Enviando...'
-              ) : (
-                <>
-                  <Check size={16} />
-                  Confirmar presença
-                </>
-              )}
+            <Button type="submit" variant="primary" size="lg" fullWidth loading={submitting} loadingText="Enviando...">
+              <Check size={16} />
+              Confirmar presença
             </Button>
 
             <Button

@@ -40,7 +40,7 @@ export const ActionRow = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
   margin-bottom: ${({ theme }) => theme.spacing.md};
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     & > button:not([aria-label]) {
       width: 100%;
     }

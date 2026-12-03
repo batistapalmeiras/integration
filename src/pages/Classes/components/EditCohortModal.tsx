@@ -55,15 +55,9 @@ export function EditCohortModal({ lessons, close, onSave, onCloseCohort }: Props
         <DatePicker label="Aula 4" control={control} name="date4" calendar />
 
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting || !isDirty}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} disabled={!isDirty}>
+            <Save size={16} />
+            Salvar
           </Button>
         </ModalActions>
 

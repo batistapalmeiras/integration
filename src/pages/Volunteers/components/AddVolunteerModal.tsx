@@ -72,15 +72,9 @@ export function AddVolunteerModal({ close, onAdd, allowedRoles }: Props) {
           </Select>
 
           <ModalActions>
-            <Button type="submit" variant="primary" disabled={isSubmitting || (!!chosen && !chosen.email)}>
-              {isSubmitting ? (
-                'Salvando...'
-              ) : (
-                <>
-                  <UserPlus size={16} />
-                  Adicionar
-                </>
-              )}
+            <Button type="submit" variant="primary" loading={isSubmitting} disabled={(!!chosen && !chosen.email)}>
+              <UserPlus size={16} />
+              Adicionar
             </Button>
           </ModalActions>
         </Form>

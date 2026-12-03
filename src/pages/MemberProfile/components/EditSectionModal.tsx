@@ -165,15 +165,9 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
           </SectionDivider>
         )}
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting || (!isDirty && !flagsChanged)}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} disabled={(!isDirty && !flagsChanged)}>
+            <Save size={16} />
+            Salvar
           </Button>
         </ModalActions>
       </Form>

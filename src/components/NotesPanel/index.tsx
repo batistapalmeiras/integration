@@ -20,6 +20,7 @@ import { formatTimestampDate } from '../../domain/dates';
 import { PersonNote } from '../../domain/personNotes';
 import { invalidateQueries } from '../../lib/queryCache';
 import { queryKeys } from '../../lib/queryKeys';
+import { useAsyncAction } from '../../lib/useAsyncAction';
 import { addPersonNote, deletePersonNote } from '../../repositories/personNotes';
 import { UserRole } from '../../types/enums';
 import { ItemPicker, ItemRow, ItemRows, Panel, PanelHeader, PanelTitle } from '../Panel';
@@ -41,23 +42,18 @@ export function NotesPanel({ personId, notes }: Props) {
   const { open, close, modal } = useModal('drawer');
   const [writing, setWriting] = useState(false);
   const [draft, setDraft] = useState('');
-  const [saving, setSaving] = useState(false);
+  const { run, running: saving } = useAsyncAction(showToast);
 
   const refresh = () => invalidateQueries(queryKeys.personNotes(personId));
 
   const save = async () => {
     if (!user || draft.trim() === '') return;
-    setSaving(true);
-    try {
+    await run(async () => {
       await addPersonNote(personId, draft, user.id);
       await refresh();
       setDraft('');
       setWriting(false);
-    } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
-    } finally {
-      setSaving(false);
-    }
+    });
   };
 
   const openEdit = (note: PersonNote) => open(<EditNoteModal note={note} onSaved={refresh} close={close} />);
@@ -158,9 +154,9 @@ export function NotesPanel({ personId, notes }: Props) {
               Só você verá esta anotação.
             </PrivateHint>
           )}
-          <Button type="button" variant="primary" disabled={saving || draft.trim() === ''} onClick={save}>
+          <Button type="button" variant="primary" loading={saving} disabled={draft.trim() === ''} onClick={save}>
             <Save size={16} />
-            {saving ? 'Salvando...' : 'Salvar anotação'}
+            Salvar anotação
           </Button>
           <LinkButton
             type="button"

@@ -13,8 +13,8 @@ export function MembershipIntro() {
 
 export function MembershipStartButton({ checking }: { checking: boolean }) {
   return (
-    <Button type="submit" variant="primary" size="lg" fullWidth disabled={checking}>
-      {checking ? 'Verificando...' : 'Começar'}
+    <Button type="submit" variant="primary" size="lg" fullWidth loading={checking} loadingText="Verificando...">
+      Começar
     </Button>
   );
 }

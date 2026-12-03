@@ -1,5 +1,4 @@
 // React
-import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
@@ -9,7 +8,7 @@ import { z } from 'zod';
 import { MembershipIntro, MembershipStartButton } from '../../../features/membershipForm';
 import { Form } from '../../../components/PublicPage/styles';
 import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
-import { errorMessage } from '../../../lib/queryCache';
+import { useAsyncAction } from '../../../lib/useAsyncAction';
 import { checkMembershipSignupCpf } from '../../../repositories/publicForms';
 
 const cpfSchema = z.object({
@@ -22,24 +21,18 @@ interface Props {
 }
 
 export function CpfStep({ initialCpf, onAvailable }: Props) {
-  const [checking, setChecking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { run, running: checking, error } = useAsyncAction();
   const { control, handleSubmit } = useForm<z.infer<typeof cpfSchema>>({
     resolver: zodResolver(cpfSchema),
     defaultValues: { cpf: initialCpf },
   });
 
   const onSubmit = handleSubmit(async ({ cpf }) => {
-    setChecking(true);
-    setError(null);
-    try {
+    const available = await run(async () => {
       await checkMembershipSignupCpf(cpf);
-      onAvailable(cpf);
-    } catch (e) {
-      setError(errorMessage(e));
-    } finally {
-      setChecking(false);
-    }
+      return true;
+    });
+    if (available) onAvailable(cpf);
   });
 
   return (

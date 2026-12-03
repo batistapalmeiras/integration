@@ -78,15 +78,9 @@ export function CouncilModal({ council, close, onDeleted }: Props) {
           Essa ação não pode ser desfeita.
         </Typography>
         <ModalActions>
-          <Button type="button" variant="danger" onClick={remove} disabled={deleting}>
-            {deleting ? (
-              'Excluindo...'
-            ) : (
-              <>
-                <Trash2 size={16} />
-                Excluir Conselho Administrativo
-              </>
-            )}
+          <Button type="button" variant="danger" onClick={remove} loading={deleting} loadingText="Excluindo...">
+            <Trash2 size={16} />
+            Excluir Conselho Administrativo
           </Button>
           <Button type="button" variant="secondary" onClick={() => setConfirmingDelete(false)}>
             Voltar
@@ -103,15 +97,9 @@ export function CouncilModal({ council, close, onDeleted }: Props) {
       <Form onSubmit={submit}>
         <DatePicker label="Data da reunião" control={control} name="meetingDate" />
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting || (!!council && !isDirty)}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                {council ? 'Salvar' : 'Criar'}
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} disabled={!!council && !isDirty}>
+            <Save size={16} />
+            {council ? 'Salvar' : 'Criar'}
           </Button>
         </ModalActions>
 

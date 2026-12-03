@@ -62,15 +62,9 @@ export function ForcedChangePasswordPage({ onDone }: Props) {
           type="password"
           placeholder="Repita a nova senha"
         />
-        <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting}>
-          {isSubmitting ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Save size={16} />
-              Salvar e continuar
-            </>
-          )}
+        <Button type="submit" variant="primary" size="lg" fullWidth loading={isSubmitting}>
+          <Save size={16} />
+          Salvar e continuar
         </Button>
       </Form>
       {toast}

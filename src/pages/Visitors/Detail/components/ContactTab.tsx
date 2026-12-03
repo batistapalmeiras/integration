@@ -46,15 +46,9 @@ export function ContactTab({ onSubmit, onBack }: Props) {
       />
 
       <FormActions>
-        <Button type="submit" variant="primary" disabled={isSubmitting}>
-          {isSubmitting ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Check size={16} />
-              Registrar
-            </>
-          )}
+        <Button type="submit" variant="primary" loading={isSubmitting}>
+          <Check size={16} />
+          Registrar
         </Button>
         <Button type="button" variant="secondary" onClick={onBack} disabled={isSubmitting}>
           Voltar

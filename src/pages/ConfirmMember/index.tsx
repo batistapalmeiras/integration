@@ -168,17 +168,10 @@ function ConfirmMemberForm({ person, smallGroupIds, family, sensitive, councils,
               <Button
                 type="submit"
                 variant="primary"
-                fullWidth
-                disabled={community.formState.isSubmitting}
+                fullWidth loading={community.formState.isSubmitting} loadingText="Confirmando..."
               >
-                {community.formState.isSubmitting ? (
-                  'Confirmando...'
-                ) : (
-                  <>
-                    <Check size={16} />
-                    Confirmar como membro
-                  </>
-                )}
+                <Check size={16} />
+                Confirmar como membro
               </Button>
             </Actions>
           </Sections>

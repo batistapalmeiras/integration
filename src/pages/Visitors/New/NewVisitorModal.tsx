@@ -95,15 +95,9 @@ export function NewVisitorModal({ close }: Props) {
 
       <VisitorForm control={control} onSubmit={submit}>
         <VisitorFormActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting}>
+            <Save size={16} />
+            Salvar
           </Button>
         </VisitorFormActions>
       </VisitorForm>

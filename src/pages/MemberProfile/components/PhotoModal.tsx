@@ -193,15 +193,9 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
           onChange={(frame) => setPicked((current) => current && { ...current, frame })}
         />
         <ModalActions>
-          <Button type="button" variant="primary" disabled={saving} onClick={() => save(picked)}>
-            {saving ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar foto
-              </>
-            )}
+          <Button type="button" variant="primary" loading={saving} onClick={() => save(picked)}>
+            <Save size={16} />
+            Salvar foto
           </Button>
           <Button type="button" variant="secondary" disabled={saving} onClick={() => setPicked(null)}>
             Voltar
@@ -221,7 +215,8 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
           <Button
             type="button"
             variant="danger"
-            disabled={saving}
+            loading={saving}
+            loadingText="Removendo..."
             onClick={() =>
               run(
                 () => removeMemberPhoto({ personId, folder: currentPhoto?.folder ?? personId }),
@@ -229,14 +224,8 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
               )
             }
           >
-            {saving ? (
-              'Removendo...'
-            ) : (
-              <>
-                <Trash2 size={16} />
-                Remover foto
-              </>
-            )}
+            <Trash2 size={16} />
+            Remover foto
           </Button>
           <Button type="button" variant="secondary" onClick={() => setConfirmingRemove(false)}>
             Voltar

@@ -9,8 +9,8 @@ import { MembershipIntro, MembershipStartButton } from '../../../features/member
 import { Form } from '../../../components/PublicPage/styles';
 import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
 import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
-import { MembershipInterestCheck } from '../../../repositories/publicForms';
-import { useCheckPhone } from '../hooks/useCheckPhone';
+import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { checkMembershipInterestPhone, MembershipInterestCheck } from '../../../repositories/publicForms';
 
 const identificationSchema = z.object({
   phone: z.string().refine(isCompletePhone, text.validation.required('um WhatsApp válido')),
@@ -26,10 +26,10 @@ export function IdentificationStep({ onFound }: Props) {
     resolver: zodResolver(identificationSchema),
     defaultValues: { phone: known ? maskPhone(known.phone) : '' },
   });
-  const { check, checking, error } = useCheckPhone();
+  const { run, running: checking, error } = useAsyncAction();
 
   const onSubmit = handleSubmit(async ({ phone }) => {
-    const result = await check(phone);
+    const result = await run(() => checkMembershipInterestPhone(phone));
     if (result) onFound(phone, result);
   });
 

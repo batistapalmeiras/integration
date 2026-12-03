@@ -137,15 +137,9 @@ function ManageAccess({ volunteerId, onRemoved }: ManageProps) {
 
         {canManage && (
           <>
-            <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting || !isDirty}>
-              {isSubmitting ? (
-                'Salvando...'
-              ) : (
-                <>
-                  <Save size={16} />
-                  Salvar
-                </>
-              )}
+            <Button type="submit" variant="primary" size="lg" fullWidth loading={isSubmitting} disabled={!isDirty}>
+              <Save size={16} />
+              Salvar
             </Button>
             <Button type="button" variant="danger" fullWidth onClick={confirmRemove}>
               <Trash2 size={16} />
@@ -194,15 +188,9 @@ function GrantAccess({ personId }: { personId: string }) {
           <RoleOptions roles={assignableRoles(role)} />
         </Select>
 
-        <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting}>
-          {isSubmitting ? (
-            'Liberando...'
-          ) : (
-            <>
-              <UserPlus size={16} />
-              Dar acesso
-            </>
-          )}
+        <Button type="submit" variant="primary" size="lg" fullWidth loading={isSubmitting} loadingText="Liberando...">
+          <UserPlus size={16} />
+          Dar acesso
         </Button>
       </Form>
 

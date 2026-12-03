@@ -51,15 +51,14 @@ export function EditVisitorForm({ person, onSave, onBack }: Props) {
     <VisitorForm control={control} onSubmit={handleSubmit(onSave)} disabled={!canEditFields}>
       <VisitorFormActions>
         {canEditFields && (
-          <Button type="submit" variant="primary" disabled={isSubmitting || !isDirty || person.status === 'archived'}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar alterações
-              </>
-            )}
+          <Button
+            type="submit"
+            variant="primary"
+            loading={isSubmitting}
+            disabled={!isDirty || person.status === 'archived'}
+          >
+            <Save size={16} />
+            Salvar alterações
           </Button>
         )}
         <Button type="button" variant="secondary" onClick={onBack} disabled={isSubmitting}>

@@ -5,10 +5,11 @@ import { useForm } from 'react-hook-form';
 import { Button, maskPhone } from 'bp-kit';
 import { ArrowLeft } from 'lucide-react';
 // Local
-import { useCheckPhone } from '../hooks/useCheckPhone';
 import { ActionBar, Form } from '../../../components/PublicPage/styles';
 import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
 import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
+import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { checkWelcomeCoffeePhone } from '../../../repositories/publicForms';
 import { PhoneStepFormValues, phoneStepSchema } from '../validators/schema';
 
 interface Props {
@@ -22,10 +23,10 @@ export function PhoneStep({ onFound, onBack }: Props) {
     resolver: zodResolver(phoneStepSchema),
     defaultValues: { phone: known ? maskPhone(known.phone) : '' },
   });
-  const { check, checking, error } = useCheckPhone();
+  const { run, running: checking, error } = useAsyncAction();
 
   const onSubmit = handleSubmit(async ({ phone }) => {
-    const name = await check(phone);
+    const name = await run(() => checkWelcomeCoffeePhone(phone));
     if (name) onFound(phone, name);
   });
 
@@ -45,8 +46,8 @@ export function PhoneStep({ onFound, onBack }: Props) {
           <ArrowLeft size={16} />
           Voltar
         </Button>
-        <Button type="submit" variant="primary" size="lg" disabled={checking}>
-          {checking ? 'Verificando...' : 'Continuar'}
+        <Button type="submit" variant="primary" size="lg" loading={checking} loadingText="Verificando...">
+          Continuar
         </Button>
       </ActionBar>
       {known && (

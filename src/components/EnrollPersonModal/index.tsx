@@ -67,15 +67,9 @@ export function EnrollPersonModal<T extends Candidate>({ title, loadCandidates, 
         {loadError && <InfoBox variant="warning">{loadError}</InfoBox>}
 
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
-            {isSubmitting ? (
-              'Adicionando...'
-            ) : (
-              <>
-                <UserPlus size={16} />
-                Adicionar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} loadingText="Adicionando...">
+            <UserPlus size={16} />
+            Adicionar
           </Button>
         </ModalActions>
       </Form>

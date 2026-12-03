@@ -36,9 +36,15 @@ export function EditNoteModal({ note, onSaved, close }: Props) {
       <ModalTitle onClose={close}>Editar anotação</ModalTitle>
       <RawTextarea label="Anotação" rows={4} value={draft} autoFocus onChange={(event) => setDraft(event.target.value)} />
       <ModalActions>
-        <Button type="button" variant="primary" disabled={saving || unchanged || draft.trim() === ''} onClick={save}>
+        <Button
+          type="button"
+          variant="primary"
+          loading={saving}
+          disabled={unchanged || draft.trim() === ''}
+          onClick={save}
+        >
           <Save size={16} />
-          {saving ? 'Salvando...' : 'Salvar'}
+          Salvar
         </Button>
       </ModalActions>
       {toast}

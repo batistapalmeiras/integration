@@ -83,15 +83,9 @@ export function GroupChecklistModal({ title, emptyText, searchPlaceholder, group
         </>
       )}
       <ModalActions>
-        <Button type="button" variant="primary" disabled={saving || sameItems(checked, selected)} onClick={save}>
-          {saving ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Save size={16} />
-              Salvar
-            </>
-          )}
+        <Button type="button" variant="primary" loading={saving} disabled={sameItems(checked, selected)} onClick={save}>
+          <Save size={16} />
+          Salvar
         </Button>
       </ModalActions>
       {toast}

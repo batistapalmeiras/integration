@@ -94,7 +94,7 @@ export const TopBar = styled.div<{ $scrolled: boolean }>`
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 ${({ theme, $scrolled }) => ($scrolled ? theme.colors.hairline : 'transparent')};
 
-  @media (min-width: 745px) {
+  @media ${({ theme }) => theme.media.aboveMobile} {
     margin-top: calc(-1 * ${({ theme }) => theme.spacing.xl});
     padding-top: ${({ theme }) => theme.spacing.sm};
   }

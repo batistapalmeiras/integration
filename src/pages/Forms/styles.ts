@@ -405,7 +405,7 @@ export const HeaderTags = styled.span`
 `;
 
 export const DetailSummary = styled.div`
-  @media (min-width: 1128px) {
+  @media ${({ theme }) => theme.media.aboveTablet} {
     display: flex;
     align-items: flex-start;
     justify-content: flex-end;
@@ -470,7 +470,7 @@ export const SummaryGrid = styled.div`
 `;
 
 export const DetailBody = styled.div<{ $withSummary: boolean }>`
-  @media (min-width: 1128px) {
+  @media ${({ theme }) => theme.media.aboveTablet} {
     display: grid;
     grid-template-columns: ${({ $withSummary }) => ($withSummary ? 'minmax(0, 1fr) 360px' : 'minmax(0, 1fr)')};
     align-items: start;

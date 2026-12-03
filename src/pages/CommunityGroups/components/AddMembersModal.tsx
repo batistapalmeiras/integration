@@ -49,9 +49,15 @@ export function AddMembersModal({ title, currentIds, close, onAdd }: Props) {
           placeholder="Buscar pelo membro…"
         />
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={saving || selected.length === 0}>
+          <Button
+            type="submit"
+            variant="primary"
+            loading={saving}
+            loadingText="Adicionando..."
+            disabled={selected.length === 0}
+          >
             <UserPlus size={16} />
-            {saving ? 'Adicionando...' : 'Adicionar'}
+            Adicionar
           </Button>
         </ModalActions>
       </Form>

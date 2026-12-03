@@ -37,7 +37,7 @@ interface Props<T extends Row> {
 }
 
 export function ConsolidationRows<T extends Row>({ kind, rows, statusLabel, renderStatus, photoOf, onOpen }: Props<T>) {
-  const wide = useMediaQuery(`(min-width: ${theme.breakpoints.tablet})`);
+  const wide = useMediaQuery(theme.media.aboveTablet);
 
   const renderRow = (row: T) => (
     <ListItem key={row.id}>

@@ -29,7 +29,7 @@ export const SummaryStrip = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
   margin-bottom: ${({ theme }) => theme.spacing.lg};
 
-  @media (max-width: 743px) {
+  @media ${({ theme }) => theme.media.mobile} {
     flex-wrap: wrap;
   }
 `;

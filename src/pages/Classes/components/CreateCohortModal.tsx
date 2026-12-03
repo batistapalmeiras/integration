@@ -58,15 +58,9 @@ export function CreateCohortModal({ close, onCreate, minDate }: Props) {
         />
 
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Plus size={16} />
-                Criar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting}>
+            <Plus size={16} />
+            Criar
           </Button>
         </ModalActions>
       </Form>

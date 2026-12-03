@@ -156,15 +156,9 @@ export function MembershipFormFlow({
           <ReviewStep values={getValues()} smallGroups={smallGroups} onEdit={edit} />
           {submitError}
           <ActionBar>
-            <Button type="submit" variant="primary" size="lg" disabled={submitting}>
-              {submitting ? (
-                'Enviando...'
-              ) : (
-                <>
-                  <Send size={16} />
-                  Enviar ficha
-                </>
-              )}
+            <Button type="submit" variant="primary" size="lg" loading={submitting} loadingText="Enviando...">
+              <Send size={16} />
+              Enviar ficha
             </Button>
           </ActionBar>
         </Form>

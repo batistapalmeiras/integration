@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { Button, Empty, BottomSheet, Pagination, SearchInput, Skeleton, Switch, text, useMediaQuery, useModal } from 'bp-kit';
+import { Button, Empty, BottomSheet, Pagination, SearchInput, Skeleton, Switch, text, theme, useMediaQuery, useModal } from 'bp-kit';
 import { ArrowUpDown, SlidersHorizontal, Users } from 'lucide-react';
 // Components
 import { CountBadge } from '../../components/CountBadge';
@@ -40,7 +40,7 @@ export function MembersPage() {
   const role = useRole();
   const { open, close, modal } = useModal('drawer');
   const [sorting, setSorting] = useState(false);
-  const mobile = useMediaQuery('(max-width: 744px)');
+  const mobile = useMediaQuery(theme.media.mobile);
   const withTopBar = useMediaQuery('(max-width: 1024px)');
   const [searchRowRef, searchRowVisible] = useInView<HTMLDivElement>(TOP_BAR_HEIGHT);
   useHideModuleBar(mobile);

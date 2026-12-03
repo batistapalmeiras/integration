@@ -91,15 +91,9 @@ export function SignupFormStep({
           <ArrowLeft size={16} />
           Voltar
         </Button>
-        <Button type="submit" variant="primary" size="lg" disabled={submitting}>
-          {submitting ? (
-            'Enviando...'
-          ) : (
-            <>
-              <Check size={16} />
-              Confirmar
-            </>
-          )}
+        <Button type="submit" variant="primary" size="lg" loading={submitting} loadingText="Enviando...">
+          <Check size={16} />
+          Confirmar
         </Button>
       </ActionBar>
     </Form>

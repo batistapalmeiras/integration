@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { Button, RawTextarea, SegmentedControl, Switch, useMediaQuery } from 'bp-kit';
+import { Button, RawTextarea, SegmentedControl, Switch, theme, useMediaQuery } from 'bp-kit';
 // Components
 import { Panel, PanelTitle } from '../../../components/Panel';
 // Local
@@ -39,7 +39,7 @@ interface Props {
 export function FormEditor({ initial }: Props) {
   const navigate = useNavigate();
   const { types, responses, saveForm } = useForms();
-  const wide = useMediaQuery('(min-width: 1128px)');
+  const wide = useMediaQuery(theme.media.aboveTablet);
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState<FormErrors>({ fields: {} });
   const [view, setView] = useState<View>('edit');

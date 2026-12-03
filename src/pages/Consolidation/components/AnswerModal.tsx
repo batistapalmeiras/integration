@@ -57,15 +57,15 @@ export function AnswerModal({ item, close }: Props) {
           adicioná-la de novo.
         </Typography>
         <ModalActions>
-          <Button type="button" variant="danger" disabled={busy} onClick={() => answer('not_consolidated')}>
-            {busy ? (
-              'Removendo...'
-            ) : (
-              <>
-                <UserMinus size={16} />
-                Remover do grupo
-              </>
-            )}
+          <Button
+            type="button"
+            variant="danger"
+            loading={busy}
+            loadingText="Removendo..."
+            onClick={() => answer('not_consolidated')}
+          >
+            <UserMinus size={16} />
+            Remover do grupo
           </Button>
           <Button type="button" variant="secondary" disabled={busy} onClick={() => setStep('choose')}>
             Voltar
@@ -100,15 +100,16 @@ export function AnswerModal({ item, close }: Props) {
           })}
         </TargetList>
         <ModalActions>
-          <Button type="button" variant="primary" disabled={busy || !targetId} onClick={redirect}>
-            {busy ? (
-              'Redirecionando...'
-            ) : (
-              <>
-                <ArrowRightLeft size={16} />
-                Redirecionar
-              </>
-            )}
+          <Button
+            type="button"
+            variant="primary"
+            loading={busy}
+            loadingText="Redirecionando..."
+            disabled={!targetId}
+            onClick={redirect}
+          >
+            <ArrowRightLeft size={16} />
+            Redirecionar
           </Button>
           <Button type="button" variant="secondary" disabled={busy} onClick={() => setStep('choose')}>
             Voltar
@@ -127,15 +128,9 @@ export function AnswerModal({ item, close }: Props) {
         {item.overdue ? 'venceu' : 'vence'} em {formatTimestampDate(item.dueAt)}.
       </Typography>
       <ModalActions>
-        <Button type="button" variant="primary" disabled={busy} onClick={() => answer('consolidated')}>
-          {busy ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Check size={16} />
-              Consolidou
-            </>
-          )}
+        <Button type="button" variant="primary" loading={busy} onClick={() => answer('consolidated')}>
+          <Check size={16} />
+          Consolidou
         </Button>
         <Button type="button" variant="secondary" disabled={busy} onClick={() => setStep('redirect')}>
           <ArrowRightLeft size={16} />

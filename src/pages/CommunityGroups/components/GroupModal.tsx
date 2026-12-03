@@ -114,15 +114,9 @@ export function GroupModal({
         )}
 
         <ModalActions>
-          <Button type="submit" variant="primary" disabled={isSubmitting || unchanged}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} disabled={unchanged}>
+            <Save size={16} />
+            Salvar
           </Button>
         </ModalActions>
       </Form>

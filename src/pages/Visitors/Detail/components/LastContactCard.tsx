@@ -37,15 +37,9 @@ function CorrectionForm({ result, onSave, onClose }: FormProps) {
         onChange={(next) => setValue(next as ContactResult)}
       />
       <FormActions>
-        <Button type="button" variant="primary" onClick={save} disabled={saving || value === result}>
-          {saving ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Save size={16} />
-              Salvar correção
-            </>
-          )}
+        <Button type="button" variant="primary" onClick={save} loading={saving} disabled={value === result}>
+          <Save size={16} />
+          Salvar correção
         </Button>
         <Button type="button" variant="secondary" onClick={onClose} disabled={saving}>
           Voltar

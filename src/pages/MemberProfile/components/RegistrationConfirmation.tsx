@@ -1,5 +1,3 @@
-// React
-import { useState } from 'react';
 // Libs
 import { Button, LinkButton, useToast } from 'bp-kit';
 import { Check } from 'lucide-react';
@@ -7,8 +5,9 @@ import { Check } from 'lucide-react';
 import { TonePill } from '../../../components/StatusPill';
 // Local
 import { formatTimestampDate } from '../../../domain/dates';
-import { errorMessage, invalidateQueries } from '../../../lib/queryCache';
+import { invalidateQueries } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
+import { useAsyncAction } from '../../../lib/useAsyncAction';
 import { setRegistrationConfirmed } from '../../../repositories/memberRecords';
 import { ConfirmationGroup } from '../styles';
 
@@ -19,18 +18,13 @@ interface Props {
 
 export function RegistrationConfirmation({ personId, confirmedAt }: Props) {
   const { show: showToast, toast } = useToast();
-  const [saving, setSaving] = useState(false);
+  const { run, running: saving } = useAsyncAction(showToast);
 
   const change = async (confirmed: boolean) => {
-    setSaving(true);
-    try {
+    await run(async () => {
       await setRegistrationConfirmed(personId, confirmed);
       await Promise.all([invalidateQueries(queryKeys.memberPage(personId)), invalidateQueries(queryKeys.members)]);
-    } catch (error) {
-      showToast(errorMessage(error) ?? 'Não foi possível salvar.');
-    } finally {
-      setSaving(false);
-    }
+    });
   };
 
   return (

@@ -104,7 +104,7 @@ export function VolunteersPage() {
   const { volunteers, loading, error, addVolunteer, changeRole } = useVolunteers();
   const { open, close, modal } = useModal('drawer');
   const { show: showToast, toast } = useToast();
-  const inlineAction = useMediaQuery(`(min-width: ${theme.breakpoints.tablet})`);
+  const inlineAction = useMediaQuery(theme.media.aboveTablet);
   const [savedModule, setSavedModule] = useState(() => accessModule.load());
   const [openRoles, setOpenRoles] = useState<UserRole[]>(() => MODULE_GROUPS.map((group) => group.roles[0]));
 

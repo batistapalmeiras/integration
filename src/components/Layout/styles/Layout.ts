@@ -1,11 +1,11 @@
 // React
 import { Link } from 'react-router-dom';
 // Libs
-import { fadeUp } from 'bp-kit';
+import { fadeUp, theme } from 'bp-kit';
 import styled, { css } from 'styled-components';
 
 const SIDEMENU_WIDTH = 248;
-export const SIDEMENU_MEDIA = '(min-width: 745px)';
+export const SIDEMENU_MEDIA = theme.media.aboveMobile;
 
 export const SideMenu = styled.aside`
   display: none;
@@ -132,7 +132,7 @@ export const SideNavLink = styled(Link)<{ $active: boolean }>`
 export const BottomBar = styled.nav<{ $hidden: boolean }>`
   display: none;
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     display: flex;
     justify-content: center;
     position: fixed;
@@ -229,7 +229,7 @@ export const Main = styled.main<{
   flex-direction: column;
   background: ${({ theme }) => theme.colors.canvas};
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     --sticky-top: ${({ $hasModuleBar }) => ($hasModuleBar ? MODULE_BAR_HEIGHT : '0px')};
     padding-bottom: ${({ $hasBottomBar }) => ($hasBottomBar ? 'calc(56px + env(safe-area-inset-bottom))' : '0')};
   }
@@ -242,7 +242,7 @@ export const Main = styled.main<{
 export const ModuleBar = styled.div<{ $scrolled: boolean }>`
   display: none;
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     position: sticky;
     top: 0;
     z-index: 50;
@@ -306,7 +306,7 @@ export const MainInner = styled.div<{ $profileSlot: boolean }>`
   padding: ${({ theme }) => theme.spacing.base} var(--page-gutter) ${({ theme }) => theme.spacing.xl};
   animation: ${fadeUp} 0.25s ease;
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     &:has([data-top-bar]) {
       --profile-top: calc(8px - ${({ theme }) => theme.spacing.lg} - env(safe-area-inset-top) / 2);
     }

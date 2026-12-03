@@ -67,9 +67,15 @@ export function PhotoStep({ control }: Props) {
             <MemberPhoto url={null} size={PLACEHOLDER_SIZE} />
           </PhotoPreview>
           <PhotoActions>
-            <Button type="button" variant="secondary" disabled={reading} onClick={() => inputRef.current?.click()}>
+            <Button
+              type="button"
+              variant="secondary"
+              loading={reading}
+              loadingText="Abrindo..."
+              onClick={() => inputRef.current?.click()}
+            >
               <ImagePlus size={16} />
-              {reading ? 'Abrindo...' : 'Escolher foto'}
+              Escolher foto
             </Button>
           </PhotoActions>
         </>

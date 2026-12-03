@@ -1,5 +1,5 @@
 // Libs
-import { PageHeader as BaseHeader, PageHeaderProps, useMediaQuery } from 'bp-kit';
+import { PageHeader as BaseHeader, PageHeaderProps, theme, useMediaQuery } from 'bp-kit';
 // Local
 import { useIsNavDestination } from '../Layout/navDestination';
 import { useModuleBarTitle } from '../Layout/moduleBarTitle';
@@ -16,7 +16,7 @@ export function PageHeader({ back, sticky = false, stackAction = false, action, 
   const profileSlot = useHasProfileSlot();
   const moduleBarTitle = useModuleBarTitle();
   const isNavDestination = useIsNavDestination();
-  const mobile = useMediaQuery('(max-width: 744px)');
+  const mobile = useMediaQuery(theme.media.mobile);
   const fixed = sticky && mobile;
   const titledByModuleBar = mobile && moduleBarTitle !== null && !rest.subtitle;
   const actionBelow = profileSlot || titledByModuleBar || (stackAction && mobile);

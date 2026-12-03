@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 // Libs
-import { Button, Empty, IconButton, StatCard, StatLabel, StatsGrid, StatValue, Tab, TabBadge, TabBar, useMediaQuery, useModal } from 'bp-kit';
+import { Button, Empty, IconButton, StatCard, StatLabel, StatsGrid, StatValue, Tab, TabBadge, TabBar, theme, useMediaQuery, useModal } from 'bp-kit';
 import { Link2, Pencil, Trash2 } from 'lucide-react';
 // Components
 import { PageHeader } from '../../../components/PageHeader';
@@ -37,7 +37,7 @@ export function FormDetailPage() {
   const { types, forms, responses: allResponses, removeResponse, removeForm } = useForms();
   const { copyLink, toast } = useCopyLink();
   const { open, close, modal } = useModal('drawer');
-  const wide = useMediaQuery('(min-width: 1128px)');
+  const wide = useMediaQuery(theme.media.aboveTablet);
   const [tab, setTab] = useState<TabKey>('responses');
 
   const form = forms.find((item) => item.slug === slug);

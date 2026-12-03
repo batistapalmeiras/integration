@@ -50,15 +50,9 @@ export function CreateEventModal({ close, onCreate, onDelete, initialDate }: Pro
           desfeita.
         </Typography>
         <ModalActions>
-          <Button type="button" variant="danger" onClick={confirmDelete} disabled={deleting}>
-            {deleting ? (
-              'Cancelando...'
-            ) : (
-              <>
-                <Trash2 size={16} />
-                Cancelar
-              </>
-            )}
+          <Button type="button" variant="danger" onClick={confirmDelete} loading={deleting} loadingText="Cancelando...">
+            <Trash2 size={16} />
+            Cancelar
           </Button>
           <Button type="button" variant="secondary" onClick={() => setConfirmingDelete(false)}>
             Voltar
@@ -81,15 +75,9 @@ export function CreateEventModal({ close, onCreate, onDelete, initialDate }: Pro
         />
 
         <FormButtons>
-          <Button type="submit" variant="primary" disabled={isSubmitting || (!!initialDate && !isDirty)}>
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                {initialDate ? 'Salvar' : 'Criar'}
-              </>
-            )}
+          <Button type="submit" variant="primary" loading={isSubmitting} disabled={(!!initialDate && !isDirty)}>
+            <Save size={16} />
+            {initialDate ? 'Salvar' : 'Criar'}
           </Button>
           {onDelete && (
             <Button type="button" variant="danger" onClick={() => setConfirmingDelete(true)}>
