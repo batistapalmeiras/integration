@@ -3,8 +3,20 @@ import { matchRoutes } from 'react-router-dom';
 // Local
 import { resolveRole } from '../../src/domain/access';
 import { areaItems, navAreasFor } from '../../src/routes/navigation';
-import { AppRoute, memberPath, profileAccessPath, profilePath } from '../../src/routes/paths';
-import { canAccess, isStandalone, moduleOf, PRIVATE_ROUTES } from '../../src/routes/table';
+import {
+  AppRoute,
+  coffeeRosterPath,
+  cohortRosterPath,
+  confirmMemberPath,
+  COUNCILS_PATH,
+  councilPath,
+  formPath,
+  formTypePath,
+  memberPath,
+  profileAccessPath,
+  profilePath,
+} from '../../src/routes/paths';
+import { canAccess, hasBackShell, isStandalone, moduleOf, PRIVATE_ROUTES } from '../../src/routes/table';
 import { EffectiveRole, SystemModule, UserRole } from '../../src/types/enums';
 
 const VIEWS: EffectiveRole[] = [UserRole.GeneralAdmin, UserRole.Admin, UserRole.IntegrationTeam, UserRole.Teacher];
@@ -83,6 +95,65 @@ describe('standalone screens', () => {
     }
     for (const path of [AppRoute.Dashboard, AppRoute.Visitors, AppRoute.Members, AppRoute.Volunteers]) {
       expect([path, isStandalone(path)]).toEqual([path, false]);
+    }
+  });
+});
+
+describe('back-shell screens', () => {
+  const FORM_SLUG = 'culto-de-natal';
+
+  it('opens the screens that are not in the menu with the back bar and no side menu', () => {
+    const screens = [
+      AppRoute.ArchivedVisitors,
+      `${AppRoute.Visitors}/${ID}`,
+      `${AppRoute.Visitors}/${ID}/detalhes`,
+      AppRoute.CoffeeHistory,
+      coffeeRosterPath(ID),
+      AppRoute.ClassesHistory,
+      cohortRosterPath(ID),
+      confirmMemberPath(ID),
+      AppRoute.ConsolidationHistory,
+      `${AppRoute.CommunityGroups}/pgs/${ID}`,
+      COUNCILS_PATH,
+      councilPath(ID),
+      AppRoute.Store,
+      AppRoute.NewStoreItem,
+      `${AppRoute.Store}/${ID}/editar`,
+      AppRoute.NewForm,
+      AppRoute.NewFormType,
+      formTypePath(ID),
+      formPath(FORM_SLUG),
+      formPath(FORM_SLUG, 'editar'),
+    ];
+    for (const path of screens) {
+      expect([path, hasBackShell(path), isStandalone(path)]).toEqual([path, true, true]);
+    }
+  });
+
+  it('keeps the menu screens, and the lists that share their path with a detail, inside the layout', () => {
+    const screens = [
+      AppRoute.Dashboard,
+      AppRoute.Visitors,
+      `${AppRoute.Visitors}/coffee`,
+      AppRoute.Coffee,
+      AppRoute.Classes,
+      AppRoute.Membership,
+      AppRoute.Consolidation,
+      AppRoute.SmallGroups,
+      AppRoute.Ministries,
+      AppRoute.Forms,
+      AppRoute.FormTypes,
+      AppRoute.Volunteers,
+      AppRoute.Reports,
+    ];
+    for (const path of screens) {
+      expect([path, hasBackShell(path)]).toEqual([path, false]);
+    }
+  });
+
+  it('keeps the profile and member screens on their own shells', () => {
+    for (const path of [profilePath(ID), memberPath(ID)]) {
+      expect([path, isStandalone(path), hasBackShell(path)]).toEqual([path, true, false]);
     }
   });
 });

@@ -5,6 +5,7 @@ import { useMediaQuery } from 'bp-kit';
 import { ChevronDown, ChevronLeft } from 'lucide-react';
 // Components
 import logo from '../../assets/palmeiras-horizontal-verde.png';
+import { BackShell } from '../BackShell';
 import { ProfileMenu } from '../ProfileMenu';
 import {
   activeNavPath,
@@ -15,7 +16,7 @@ import {
   NavItem,
 } from '../../routes/navigation';
 import { useNavAreas } from '../../features/access/useRole';
-import { isStandalone } from '../../routes/table';
+import { hasBackShell, isStandalone } from '../../routes/table';
 import { homeRouteFor } from '../../routes/HomeRedirect';
 import { AppRoute } from '../../routes/paths';
 import { useHideOnScroll } from '../../lib/useHideOnScroll';
@@ -24,7 +25,7 @@ import { useWindowScrolled } from '../../lib/useScrolled';
 import { FlowContext } from './flow';
 import { useLayout } from './hooks';
 import { ModuleBarContext } from './moduleBar';
-import { NavDestinationContext } from './navDestination';
+import { BackArrowHiddenContext } from './backArrow';
 import { ModuleBarTitleContext } from './moduleBarTitle';
 import { ProfileSlotContext } from './profileSlot';
 import { closedSideNavKeys } from './persistence';
@@ -115,7 +116,13 @@ export function Layout({ children }: ILayoutProps) {
   const activeTab = bottomTabs.find((item) => isTabPath(pathname, item.path));
   const moduleBarTitle = showModuleBar && activeTab ? activeTab.label : null;
 
-  if (standalone) return <FlowContext.Provider value={flowPath}>{children}</FlowContext.Provider>;
+  if (standalone) {
+    return (
+      <FlowContext.Provider value={flowPath}>
+        {hasBackShell(pathname) ? <BackShell>{children}</BackShell> : children}
+      </FlowContext.Provider>
+    );
+  }
 
   return (
     <>
@@ -165,11 +172,11 @@ export function Layout({ children }: ILayoutProps) {
             </ProfileSlot>
           )}
           <ModuleBarContext.Provider value={setModuleBarHidden}>
-            <NavDestinationContext.Provider value={isNavDestination}>
+            <BackArrowHiddenContext.Provider value={isNavDestination}>
               <ProfileSlotContext.Provider value={showProfileSlot}>
                 <ModuleBarTitleContext.Provider value={moduleBarTitle}>{children}</ModuleBarTitleContext.Provider>
               </ProfileSlotContext.Provider>
-            </NavDestinationContext.Provider>
+            </BackArrowHiddenContext.Provider>
           </ModuleBarContext.Provider>
         </MainInner>
       </Main>

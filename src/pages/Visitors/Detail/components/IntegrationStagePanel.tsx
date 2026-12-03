@@ -6,7 +6,7 @@ import { formatDate, todayKey } from '../../../../domain/dates';
 import { hasCompletedLessons } from '../../../../domain/membership';
 import { makeupLessonMessage, membershipInterestMessage } from '../../../../domain/whatsapp';
 import { Person } from '../../../../features/visitors';
-import { LessonList, LessonMakeupAction, LessonRow } from '../styles';
+import { LessonList, LessonRow } from '../styles';
 import { StageCard } from './StageCard';
 import { WhatsAppMessageBox } from './WhatsAppMessageBox';
 
@@ -22,7 +22,6 @@ interface Props {
   loading: boolean;
   canRecordAttendance: boolean;
   onToggle: (lessonId: string, attended: boolean) => Promise<void>;
-  onGetMakeupLink: (lessonId: string) => Promise<string>;
   onMembershipInterestSent: () => Promise<void>;
 }
 
@@ -32,7 +31,6 @@ export function IntegrationStagePanel({
   loading,
   canRecordAttendance,
   onToggle,
-  onGetMakeupLink,
   onMembershipInterestSent,
 }: Props) {
   const { open, close, modal } = useModal('drawer');
@@ -43,15 +41,16 @@ export function IntegrationStagePanel({
   const lastLesson = lessons[lessons.length - 1];
   const makeupUnlocked = !!lastLesson && lastLesson.date < todayKey();
   const eligible = hasCompletedLessons(attendedCount, lessons.length);
+  const missedNumbers = lessons.filter((lesson) => !attendanceByLesson[lesson.id]?.attended).map((lesson) => lesson.number);
+  const needsMakeup = canRecordAttendance && makeupUnlocked && missedNumbers.length > 0;
 
-  const openMakeupMessage = async (lessonId: string, lessonNumber: number) => {
-    const link = await onGetMakeupLink(lessonId);
+  const openMakeupMessage = () => {
     open(
       <>
-        <ModalTitle onClose={close}>Reposição da Aula {lessonNumber}</ModalTitle>
+        <ModalTitle onClose={close}>Reposição de aula</ModalTitle>
         <WhatsAppMessageBox
           person={person}
-          defaultMessage={makeupLessonMessage(person.name, lessonNumber, link)}
+          defaultMessage={makeupLessonMessage(person.name, missedNumbers)}
           buttonLabel="Enviar pelo WhatsApp"
           rows={16}
           bare
@@ -73,7 +72,6 @@ export function IntegrationStagePanel({
       <LessonList>
         {lessons.map((lesson) => {
           const attended = attendanceByLesson[lesson.id]?.attended ?? false;
-          const needsMakeup = !attended && canRecordAttendance && makeupUnlocked;
           return (
             <LessonRow key={lesson.id}>
               <Checkbox
@@ -82,18 +80,17 @@ export function IntegrationStagePanel({
                 disabled={!canRecordAttendance}
                 onChange={(e) => onToggle(lesson.id, e.target.checked)}
               />
-              {needsMakeup && (
-                <LessonMakeupAction>
-                  <LinkButton type="button" onClick={() => openMakeupMessage(lesson.id, lesson.number)}>
-                    <Send size={14} />
-                    Link de reposição
-                  </LinkButton>
-                </LessonMakeupAction>
-              )}
             </LessonRow>
           );
         })}
       </LessonList>
+
+      {needsMakeup && (
+        <LinkButton type="button" onClick={openMakeupMessage}>
+          <Send size={14} />
+          Enviar link de reposição
+        </LinkButton>
+      )}
 
       {canRecordAttendance && (
         <WhatsAppMessageBox

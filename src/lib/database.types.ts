@@ -4,6 +4,7 @@ import type { Database as GeneratedDatabase } from './database.generated';
 type GeneratedFunctions = GeneratedDatabase['public']['Functions'];
 
 interface NullableFunctionArgs {
+  confirm_makeup_lesson: 'p_notes';
   submit_integration_signup: 'p_attending_since';
   submit_makeup_attendance: 'p_notes';
   submit_membership_form: 'p_small_group_id';

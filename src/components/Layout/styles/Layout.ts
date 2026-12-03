@@ -218,7 +218,10 @@ export const SideNavCount = styled.span`
   text-align: center;
 `;
 
-const MODULE_BAR_HEIGHT = 'calc(48px + env(safe-area-inset-top))';
+export const PROFILE_ROW_HEIGHT = '64px';
+export const PROFILE_ROW_TOP_GAP = '16px';
+
+const MODULE_BAR_HEIGHT = `calc(${PROFILE_ROW_HEIGHT} + ${PROFILE_ROW_TOP_GAP} + env(safe-area-inset-top))`;
 
 export const Main = styled.main<{
   $hasBottomBar: boolean;
@@ -252,7 +255,7 @@ export const ModuleBar = styled.div<{ $scrolled: boolean }>`
     gap: ${({ theme }) => theme.spacing.xs};
     box-sizing: border-box;
     height: ${MODULE_BAR_HEIGHT};
-    padding: env(safe-area-inset-top) ${({ theme }) => theme.spacing.base} 0;
+    padding: calc(env(safe-area-inset-top) + ${PROFILE_ROW_TOP_GAP}) ${({ theme }) => theme.spacing.base} 0;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -279,9 +282,9 @@ export const ProfileSlot = styled.div`
 
 export const ProfileAnchor = styled.div`
   position: absolute;
-  top: var(--profile-top, 0px);
+  top: 0;
   right: 0;
-  height: 48px;
+  height: ${PROFILE_ROW_HEIGHT};
   display: flex;
   align-items: center;
 `;
@@ -307,13 +310,9 @@ export const MainInner = styled.div<{ $profileSlot: boolean }>`
   animation: ${fadeUp} 0.25s ease;
 
   @media ${({ theme }) => theme.media.mobile} {
-    &:has([data-top-bar]) {
-      --profile-top: calc(8px - ${({ theme }) => theme.spacing.lg} - env(safe-area-inset-top) / 2);
-    }
-
     --page-gutter: ${({ theme }) => theme.spacing.base};
-    padding: calc(${({ theme }) => theme.spacing.lg} + env(safe-area-inset-top)) ${({ theme }) => theme.spacing.base}
-      ${({ theme }) => theme.spacing.lg};
+    padding: ${({ theme, $profileSlot }) => ($profileSlot ? 'calc(env(safe-area-inset-top) + ' + PROFILE_ROW_TOP_GAP + ')' : theme.spacing.lg)}
+      ${({ theme }) => theme.spacing.base} ${({ theme }) => theme.spacing.lg};
   }
 
   @media ${SIDEMENU_MEDIA} {

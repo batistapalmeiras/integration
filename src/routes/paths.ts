@@ -6,7 +6,9 @@ export enum AppRoute {
   Visitors = '/visitantes',
   ArchivedVisitors = '/visitantes/arquivado',
   Coffee = '/cafe-de-boas-vindas',
+  CoffeeHistory = '/cafe-de-boas-vindas/historico',
   Classes = '/turmas',
+  ClassesHistory = '/turmas/historico',
   Volunteers = '/controle-de-acesso',
   Reports = '/relatorios',
   Profile = '/perfil',
@@ -48,6 +50,10 @@ export const formPath = (slug: string, section?: string) => sectionPath(`${AppRo
 export const formTypePath = (typeId: string) => `${AppRoute.FormTypes}/${typeId}`;
 
 export const publicFormPath = (slug: string) => `${AppRoute.PublicForm}/${slug}`;
+
+export const coffeeRosterPath = (eventId: string) => `${AppRoute.CoffeeHistory}/${eventId}`;
+
+export const cohortRosterPath = (cohortId: string) => `${AppRoute.ClassesHistory}/${cohortId}`;
 
 export const COUNCILS_PATH = `${AppRoute.Reports}/conselhos-administrativos`;
 

@@ -3,6 +3,7 @@ import styled, { css, keyframes } from 'styled-components';
 
 export const Wrap = styled.div`
   position: relative;
+  display: flex;
 `;
 
 export const Trigger = styled.button`

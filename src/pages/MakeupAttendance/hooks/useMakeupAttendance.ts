@@ -1,34 +1,33 @@
 // React
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
 import { useAsyncAction } from '../../../lib/useAsyncAction';
-import {
-  getMakeupAttendanceContext,
-  MakeupAttendanceContext,
-  submitMakeupAttendance,
-} from '../../../repositories/publicForms';
+import { confirmMakeupLesson, MakeupLessons } from '../../../repositories/publicForms';
 
-export function useMakeupAttendance(token: string) {
-  const [context, setContext] = useState<MakeupAttendanceContext | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+export function useMakeupAttendance() {
+  const [phone, setPhone] = useState('');
+  const [lessons, setLessons] = useState<MakeupLessons | null>(null);
+  const [lastConfirmed, setLastConfirmed] = useState<number | null>(null);
   const { run, running: submitting, error: submitError } = useAsyncAction();
-  const [confirmed, setConfirmed] = useState(false);
 
-  useEffect(() => {
-    getMakeupAttendanceContext(token)
-      .then(setContext)
-      .catch((e) => setLoadError(errorMessage(e)))
-      .finally(() => setLoading(false));
-  }, [token]);
-
-  const submit = async (notes: string | undefined) => {
-    await run(async () => {
-      await submitMakeupAttendance(token, notes ?? null);
-      setConfirmed(true);
-    });
+  const identify = (identifiedPhone: string, found: MakeupLessons) => {
+    setPhone(identifiedPhone);
+    setLessons(found);
+    setLastConfirmed(null);
   };
 
-  return { context, loadError, loading, submit, submitting, submitError, confirmed };
+  const confirm = async (lessonNumber: number, notes: string | undefined): Promise<boolean> => {
+    const saved = await run(async () => {
+      await confirmMakeupLesson(phone, lessonNumber, notes?.trim() || null);
+      return true;
+    });
+    if (!saved) return false;
+    setLessons((current) =>
+      current && { ...current, lessonNumbers: current.lessonNumbers.filter((number) => number !== lessonNumber) },
+    );
+    setLastConfirmed(lessonNumber);
+    return true;
+  };
+
+  return { lessons, identify, confirm, submitting, submitError, lastConfirmed };
 }

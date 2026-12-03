@@ -7,7 +7,6 @@ import {
   PersonIntegrationClass,
   toCohortStatus,
 } from '../domain/classesRoster';
-import { AppRoute } from '../routes/paths';
 import { selectUpcomingCohort } from '../domain/cohortSchedule';
 import { supabase } from '../lib/supabase';
 import { toPersonStatus } from '../types/person';
@@ -97,29 +96,6 @@ export async function listEnrollablePeople(cohortId: string): Promise<Enrollable
 export async function enrollPerson(personId: string, cohortId: string): Promise<void> {
   const { error } = await supabase.from('enrollments').insert({ person_id: personId, cohort_id: cohortId });
   if (error) throw error;
-}
-
-export async function getMakeupLink(enrollmentId: string, lessonId: string): Promise<string> {
-  const { data: existing, error: selectError } = await supabase
-    .from('lesson_attendance')
-    .select('id')
-    .eq('enrollment_id', enrollmentId)
-    .eq('lesson_id', lessonId)
-    .maybeSingle();
-  if (selectError) throw selectError;
-
-  let id = existing?.id as string | undefined;
-  if (!id) {
-    const { data: created, error: insertError } = await supabase
-      .from('lesson_attendance')
-      .insert({ enrollment_id: enrollmentId, lesson_id: lessonId, attended: false })
-      .select('id')
-      .single();
-    if (insertError) throw insertError;
-    id = created.id;
-  }
-
-  return `${window.location.origin}${AppRoute.MakeupAttendance}/${id}`;
 }
 
 export async function fetchCohortBoard(): Promise<CohortBoard> {

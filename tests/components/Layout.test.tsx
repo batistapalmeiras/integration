@@ -41,8 +41,8 @@ describe('side menu by role', () => {
       expect([item, hasLink(item)]).toEqual([item, false]);
     }
     expect(linksTo(AppRoute.Classes)).toBe(false);
-    expect(linksTo(`${AppRoute.Reports}/cafes`)).toBe(true);
-    expect(linksTo(`${AppRoute.Reports}/turmas`)).toBe(false);
+    expect(linksTo(AppRoute.CoffeeHistory)).toBe(true);
+    expect(linksTo(AppRoute.ClassesHistory)).toBe(false);
     expect(hasLink('Histórico')).toBe(true);
     expect(hasLink('Mais')).toBe(false);
   });
@@ -63,6 +63,20 @@ describe('side menu by role', () => {
     expect(screen.getByText('conteúdo')).toBeInTheDocument();
     expect(hasLink('Membros')).toBe(false);
     expect(hasLink('Controle de acesso')).toBe(false);
+  });
+
+  it('opens a screen outside the menu with the back bar and no side menu', () => {
+    renderScreen(
+      <Layout>
+        <PageHeader title="Histórico de cafés" back />
+      </Layout>,
+      { role: UserRole.IntegrationTeam, route: AppRoute.CoffeeHistory },
+    );
+
+    expect(screen.getByRole('button', { name: 'Voltar' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Voltar' })).toHaveLength(1);
+    expect(screen.getByText('Histórico de cafés')).toBeInTheDocument();
+    expect(hasLink('Visitantes')).toBe(false);
   });
 
   it('keeps the member list inside the layout, filters included', () => {

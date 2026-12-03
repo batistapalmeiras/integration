@@ -1,6 +1,6 @@
 // React
 import { ReactNode } from 'react';
-import { matchRoutes } from 'react-router-dom';
+import { matchRoutes, Navigate } from 'react-router-dom';
 // Libs
 import { ChangePasswordPage } from 'bp-kit';
 // Local
@@ -58,6 +58,7 @@ export interface RouteTarget {
   element: ReactNode;
   roles?: UserRole[];
   standalone?: boolean;
+  backShell?: boolean | ((pathname: string) => boolean);
 }
 
 export interface RouteDefinition extends RouteTarget {
@@ -71,11 +72,15 @@ const GENERAL_ADMIN = [UserRole.GeneralAdmin];
 const VISITORS_LIST: RouteTarget = { element: <VisitorsPage />, roles: INTEGRATION_TEAM_ROLES };
 const CHURCH = SystemModule.Church;
 
+const FORMS_TAB_PATHS: string[] = [AppRoute.Forms, AppRoute.FormTypes];
+const isFormsDetail = (pathname: string) => !FORMS_TAB_PATHS.includes(pathname.replace(/\/$/, ''));
+
 const MEMBERS_LIST: RouteTarget = { element: <MembersPage />, roles: GENERAL_ADMIN };
 
 export const PUBLIC_ROUTES: RouteDefinition[] = [
   { path: AppRoute.IntegrationSignup, element: <IntegrationSignupPage /> },
-  { path: `${AppRoute.MakeupAttendance}/:token`, element: <MakeupAttendancePage /> },
+  { path: AppRoute.MakeupAttendance, element: <MakeupAttendancePage /> },
+  { path: `${AppRoute.MakeupAttendance}/:token`, element: <Navigate to={AppRoute.MakeupAttendance} replace /> },
   { path: `${LEGACY_CLASSES_PATH}/*`, element: <LegacyClassesRedirect /> },
   { path: AppRoute.MembershipInterest, element: <MembershipInterestPage /> },
   { path: AppRoute.MembershipSignup, element: <MembershipSignupPage /> },
@@ -110,18 +115,34 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   },
 
   { path: `${AppRoute.Visitors}/*`, ...VISITORS_LIST },
-  { path: AppRoute.ArchivedVisitors, element: <ArchivedVisitorsPage />, roles: INTEGRATION_TEAM_ROLES },
-  { path: `${AppRoute.Visitors}/:id`, element: <VisitorDetailPage />, roles: STAFF_ROLES, list: VISITORS_LIST },
-  { path: `${AppRoute.Visitors}/:id/detalhes`, element: <VisitorInfoPage />, roles: STAFF_ROLES },
+  { path: AppRoute.ArchivedVisitors, element: <ArchivedVisitorsPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
+  {
+    path: `${AppRoute.Visitors}/:id`,
+    element: <VisitorDetailPage />,
+    roles: STAFF_ROLES,
+    list: VISITORS_LIST,
+    backShell: true,
+  },
+  { path: `${AppRoute.Visitors}/:id/detalhes`, element: <VisitorInfoPage />, roles: STAFF_ROLES, backShell: true },
   { path: `${AppRoute.Coffee}/*`, element: <CoffeePage />, roles: INTEGRATION_TEAM_ROLES },
+  { path: AppRoute.CoffeeHistory, element: <CoffeeHistoryPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
+  { path: `${AppRoute.CoffeeHistory}/:id`, element: <CoffeeRosterPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
   { path: AppRoute.Classes, element: <ClassesPage />, roles: TEACHING_ROLES },
+  { path: AppRoute.ClassesHistory, element: <CohortsListPage />, roles: LEADERSHIP_ROLES, backShell: true },
+  { path: `${AppRoute.ClassesHistory}/:id`, element: <CohortRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
   { path: AppRoute.Membership, element: <MembershipPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Membership}/:id/confirmar`, element: <ConfirmMemberPage />, roles: GENERAL_ADMIN },
+  { path: `${AppRoute.Membership}/:id/confirmar`, element: <ConfirmMemberPage />, roles: GENERAL_ADMIN, backShell: true },
 
   { path: `${AppRoute.Members}/*`, module: CHURCH, ...MEMBERS_LIST },
   { path: AppRoute.Birthdays, module: CHURCH, element: <BirthdaysPage />, roles: GENERAL_ADMIN },
   { path: AppRoute.Consolidation, module: CHURCH, element: <ConsolidationPage />, roles: GENERAL_ADMIN },
-  { path: AppRoute.ConsolidationHistory, module: CHURCH, element: <ConsolidationHistoryPage />, roles: GENERAL_ADMIN },
+  {
+    path: AppRoute.ConsolidationHistory,
+    module: CHURCH,
+    element: <ConsolidationHistoryPage />,
+    roles: GENERAL_ADMIN,
+    backShell: true,
+  },
   {
     path: `${AppRoute.Members}/:id`,
     module: CHURCH,
@@ -145,26 +166,31 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
     module: CHURCH,
     element: <CommunityGroupDetailPage />,
     roles: GENERAL_ADMIN,
+    backShell: true,
   },
   { path: AppRoute.Volunteers, module: CHURCH, element: <VolunteersPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Store}/*`, module: CHURCH, element: <StoreRoutes />, roles: GENERAL_ADMIN },
-  { path: `${AppRoute.Forms}/*`, element: <FormsRoutes />, roles: GENERAL_ADMIN },
+  { path: `${AppRoute.Store}/*`, module: CHURCH, element: <StoreRoutes />, roles: GENERAL_ADMIN, backShell: true },
+  { path: `${AppRoute.Forms}/*`, element: <FormsRoutes />, roles: GENERAL_ADMIN, backShell: isFormsDetail },
 
   { path: AppRoute.Reports, element: <ReportsPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Reports}/cafes`, element: <CoffeeHistoryPage />, roles: INTEGRATION_TEAM_ROLES },
-  { path: `${AppRoute.Reports}/cafes/:id`, element: <CoffeeRosterPage />, roles: INTEGRATION_TEAM_ROLES },
-  { path: `${AppRoute.Reports}/turmas`, element: <CohortsListPage />, roles: LEADERSHIP_ROLES },
-  { path: COUNCILS_PATH, element: <CouncilsPage />, roles: LEADERSHIP_ROLES },
-  { path: `${COUNCILS_PATH}/:id`, element: <CouncilRosterPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Reports}/turmas/:id`, element: <CohortRosterPage />, roles: LEADERSHIP_ROLES },
+  { path: COUNCILS_PATH, element: <CouncilsPage />, roles: LEADERSHIP_ROLES, backShell: true },
+  { path: `${COUNCILS_PATH}/:id`, element: <CouncilRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
 ];
 
-export function isStandalone(pathname: string): boolean {
+function targetOf(pathname: string): RouteTarget | undefined {
   const match = matchRoutes(PRIVATE_ROUTES, pathname)?.[0];
-  if (!match) return false;
+  if (!match) return undefined;
   const { route, params } = match;
-  const target = route.list && !isEntityId(params.id) ? route.list : route;
-  return !!target.standalone;
+  return route.list && !isEntityId(params.id) ? route.list : route;
+}
+
+export function hasBackShell(pathname: string): boolean {
+  const flag = targetOf(pathname)?.backShell;
+  return typeof flag === 'function' ? flag(pathname) : !!flag;
+}
+
+export function isStandalone(pathname: string): boolean {
+  return !!targetOf(pathname)?.standalone || hasBackShell(pathname);
 }
 
 export function moduleOf(pathname: string): SystemModule {
@@ -172,9 +198,7 @@ export function moduleOf(pathname: string): SystemModule {
 }
 
 export function canAccess(role: string | undefined, pathname: string): boolean {
-  const match = matchRoutes(PRIVATE_ROUTES, pathname)?.[0];
-  if (!match || !role) return false;
-  const { route, params } = match;
-  const target = route.list && !isEntityId(params.id) ? route.list : route;
+  const target = targetOf(pathname);
+  if (!target || !role) return false;
   return !target.roles || target.roles.some((allowed) => allowed === role);
 }

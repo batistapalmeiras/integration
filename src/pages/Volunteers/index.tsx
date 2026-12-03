@@ -107,7 +107,10 @@ export function VolunteersPage() {
   const { show: showToast, toast } = useToast();
   const inlineAction = useMediaQuery(theme.media.aboveTablet);
   const [savedModule, setSavedModule] = useState(() => accessModule.load());
-  const [openRoles, setOpenRoles] = useState<UserRole[]>(() => MODULE_GROUPS.map((group) => group.roles[0]));
+  const [openRoles, setOpenRoles] = useState<UserRole[]>(() => [
+    ...MODULE_GROUPS.map((group) => group.roles[0]),
+    UserRole.Developer,
+  ]);
 
   const allowedRoles = assignableRoles(role);
   const actor = { id: user?.id ?? '', role: role ?? '' };
@@ -167,7 +170,12 @@ export function VolunteersPage() {
   const visibleModules = selected === ALL_MODULES ? modules : modules.filter((group) => group.module === selected);
 
   const filterOptions: ModuleFilterOption[] = [
-    { value: ALL_MODULES, label: 'Todos', icon: LayoutGrid, count: volunteers.length },
+    {
+      value: ALL_MODULES,
+      label: 'Todos',
+      icon: LayoutGrid,
+      count: volunteers.length,
+    },
     ...modules.map((group) => ({
       value: group.module,
       label: group.label,
@@ -195,7 +203,10 @@ export function VolunteersPage() {
                 ref={ref}
                 type="button"
                 {...dragProps}
-                style={{ opacity: isDragging ? 0.4 : 1, touchAction: canDrag(volunteer) ? 'pan-y' : undefined }}
+                style={{
+                  opacity: isDragging ? 0.4 : 1,
+                  touchAction: canDrag(volunteer) ? 'pan-y' : undefined,
+                }}
                 onClick={() => navigate(profilePath(volunteer.id))}
               >
                 <Avatar name={volunteer.name} size={36} muted={volunteer.membershipStatus !== 'active'} />
@@ -211,11 +222,7 @@ export function VolunteersPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Controle de acesso"
-        back
-        action={showFilterRow && inlineAction ? undefined : addButton}
-      />
+      <PageHeader title="Controle de acesso" back action={showFilterRow && inlineAction ? undefined : addButton} />
 
       {loading && <Skeleton $h="240px" />}
       {!loading && error && <Empty title={text.feedback.loadError} description={error} />}

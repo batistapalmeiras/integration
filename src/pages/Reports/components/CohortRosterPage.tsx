@@ -6,6 +6,7 @@ import { Lock } from 'lucide-react';
 // Components
 import { PageHeader } from '../../../components/PageHeader';
 // Local
+import { CohortStatusPill } from '../../../components/CohortStatusPill';
 import { LessonProgressPill } from '../../../components/LessonProgressPill';
 import { StatusPill } from '../../../components/StatusPill';
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
@@ -25,7 +26,7 @@ export function CohortRosterPage() {
     <div>
       <PageHeader
         title={cohort.name}
-        subtitle={cohort.status === 'active' ? 'Turma ativa' : 'Turma encerrada'}
+        subtitle={<CohortStatusPill status={cohort.status} />}
         back
         action={
           cohort.status === 'active' ? (

@@ -10,7 +10,7 @@ import { PeopleCount } from '../../../components/PeopleCount';
 import { TonePill } from '../../../components/StatusPill';
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
 import { COFFEE_HISTORY_PRESENCE_LABELS, CoffeeHistoryPresence } from '../../../domain/cafeSchedule';
-import { formatDate, weekdayLabel } from '../../../domain/dates';
+import { formatDate } from '../../../domain/dates';
 import { AppRoute } from '../../../routes/paths';
 import { StatusTone } from '../../../types/person';
 import { useCoffeeHistory } from '../hooks';
@@ -36,7 +36,7 @@ export function CoffeeRosterPage() {
 
   return (
     <div>
-      <PageHeader title="Café de Boas-vindas" subtitle={`${weekdayLabel(event.eventDate)}, ${formatDate(event.eventDate)}`} back />
+      <PageHeader title="Café de Boas-vindas" subtitle={formatDate(event.eventDate)} back />
 
       <PeopleCount count={event.people.length} />
 

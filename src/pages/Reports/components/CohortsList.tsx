@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Empty, Skeleton, text } from 'bp-kit';
 // Local
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
-import { AppRoute } from '../../../routes/paths';
+import { cohortRosterPath } from '../../../routes/paths';
 import { useCohortsReport } from '../hooks';
 
 export function CohortsList() {
@@ -27,7 +27,7 @@ export function CohortsList() {
         </thead>
         <tbody>
           {cohorts.map((cohort) => (
-            <Tr key={cohort.id} $clickable onClick={() => navigate(`${AppRoute.Reports}/turmas/${cohort.id}`)}>
+            <Tr key={cohort.id} $clickable onClick={() => navigate(cohortRosterPath(cohort.id))}>
               <Td>{cohort.name}</Td>
               <Td>{cohort.status === 'active' ? 'Ativa' : 'Encerrada'}</Td>
               <Td>{cohort.enrollmentCount}</Td>

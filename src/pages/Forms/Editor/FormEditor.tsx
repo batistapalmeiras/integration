@@ -5,7 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button, RawTextarea, SegmentedControl, Switch, theme, useMediaQuery } from 'bp-kit';
 // Components
 import { Panel, PanelTitle } from '../../../components/Panel';
+import { HeaderAction } from '../../../components/SectionShell/headerAction';
 // Local
+import { useWindowScrolled } from '../../../lib/useScrolled';
 import { formPath } from '../../../routes/paths';
 import { FormPreview } from '../components/FormPreview';
 import { OfferingsEditor } from '../components/OfferingsEditor';
@@ -43,6 +45,7 @@ export function FormEditor({ initial }: Props) {
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState<FormErrors>({ fields: {} });
   const [view, setView] = useState<View>('edit');
+  const scrolled = useWindowScrolled();
 
   const type = typeOf(types, form.typeId);
 
@@ -68,6 +71,18 @@ export function FormEditor({ initial }: Props) {
 
   return (
     <EditorRoot>
+      {!wide && scrolled && (
+        <HeaderAction>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => setView(view === 'edit' ? 'preview' : 'edit')}
+          >
+            {view === 'edit' ? 'Pré-visualizar' : 'Editar'}
+          </Button>
+        </HeaderAction>
+      )}
       {!wide && <SegmentedControl value={view} onChange={setView} options={VIEW_OPTIONS} tone="primary" />}
       <EditorLayout>
         {showEditor && (
@@ -141,7 +156,8 @@ export function FormEditor({ initial }: Props) {
                 <SectionHeading>
                   <PanelTitle>Cursos</PanelTitle>
                   <SectionHint>
-                    Os cursos da igreja já vêm preenchidos. Marque os que aparecem no formulário. Cada curso tem as suas vagas, a sua lista de espera e o seu valor.
+                    Os cursos da igreja já vêm preenchidos. Marque os que aparecem no formulário. Cada curso tem as suas
+                    vagas, a sua lista de espera e o seu valor.
                   </SectionHint>
                 </SectionHeading>
                 <OfferingsEditor

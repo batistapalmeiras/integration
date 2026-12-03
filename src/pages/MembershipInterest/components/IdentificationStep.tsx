@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { isCompletePhone, maskPhone, text } from 'bp-kit';
+import { maskPhone } from 'bp-kit';
 import { z } from 'zod';
 // Local
 import { MembershipIntro, MembershipStartButton } from '../../../features/membershipForm';
@@ -10,11 +10,10 @@ import { Form } from '../../../components/PublicPage/styles';
 import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
 import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
 import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { completePhone } from '../../../lib/validation';
 import { checkMembershipInterestPhone, MembershipInterestCheck } from '../../../repositories/publicForms';
 
-const identificationSchema = z.object({
-  phone: z.string().refine(isCompletePhone, text.validation.required('um WhatsApp válido')),
-});
+const identificationSchema = z.object({ phone: completePhone });
 
 interface Props {
   onFound: (phone: string, check: MembershipInterestCheck) => void;

@@ -14,11 +14,10 @@ export interface IntegrationSignupAnswers {
   maritalStatusStory: string;
 }
 
-export interface MakeupAttendanceContext {
-  person_name: string;
-  lesson_number: number;
-  cohort_name: string;
-  already_confirmed: boolean;
+export interface MakeupLessons {
+  personName: string;
+  cohortName: string;
+  lessonNumbers: number[];
 }
 
 export interface MembershipEligibility {
@@ -129,14 +128,18 @@ export async function submitIntegrationSignup(
   return data;
 }
 
-export async function getMakeupAttendanceContext(token: string): Promise<MakeupAttendanceContext> {
-  const { data, error } = await supabase.rpc('get_makeup_attendance_context', { p_token: token }).single();
+export async function checkMakeupPhone(phone: string): Promise<MakeupLessons> {
+  const { data, error } = await supabase.rpc('check_makeup_phone', { p_phone: phone }).single();
   if (error) throw error;
-  return data;
+  return { personName: data.person_name, cohortName: data.cohort_name, lessonNumbers: data.lesson_numbers };
 }
 
-export async function submitMakeupAttendance(token: string, notes: string | null): Promise<void> {
-  const { error } = await supabase.rpc('submit_makeup_attendance', { p_token: token, p_notes: notes });
+export async function confirmMakeupLesson(phone: string, lessonNumber: number, notes: string | null): Promise<void> {
+  const { error } = await supabase.rpc('confirm_makeup_lesson', {
+    p_phone: phone,
+    p_lesson_number: lessonNumber,
+    p_notes: notes,
+  });
   if (error) throw error;
 }
 

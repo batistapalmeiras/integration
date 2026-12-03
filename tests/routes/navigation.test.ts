@@ -63,7 +63,7 @@ describe('menu areas', () => {
 
   it('keeps the report screens apart from the reports tab, so they open with a back arrow', () => {
     expect(isTabPath(AppRoute.Reports, AppRoute.Reports)).toBe(true);
-    expect(isTabPath(`${AppRoute.Reports}/turmas`, AppRoute.Reports)).toBe(false);
+    expect(isTabPath(COUNCILS_PATH, AppRoute.Reports)).toBe(false);
     expect(findNavArea(GENERAL_ADMIN_NAV_AREAS, COUNCILS_PATH)).toBeUndefined();
   });
 });

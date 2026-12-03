@@ -92,7 +92,6 @@ export function NextStep({ detail, onContactRegistered }: Props) {
           loading={detail.integrationLoading}
           canRecordAttendance={canRecordAttendance}
           onToggle={detail.toggleClassAttendance}
-          onGetMakeupLink={detail.getClassMakeupLink}
           onMembershipInterestSent={detail.markMembershipInterestSent}
         />
       )}

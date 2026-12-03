@@ -1,5 +1,7 @@
 // Libs
 import styled from 'styled-components';
+// Local
+import { PROFILE_ROW_HEIGHT, PROFILE_ROW_TOP_GAP } from '../../components/Layout/styles';
 
 export const MemberGrid = styled.div`
   display: grid;
@@ -93,6 +95,13 @@ export const TopBar = styled.div<{ $scrolled: boolean }>`
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 ${({ theme, $scrolled }) => ($scrolled ? theme.colors.hairline : 'transparent')};
+
+  @media ${({ theme }) => theme.media.mobile} {
+    margin-top: calc(-1 * (env(safe-area-inset-top) + ${PROFILE_ROW_TOP_GAP}));
+    min-height: calc(${PROFILE_ROW_HEIGHT} + ${PROFILE_ROW_TOP_GAP} + env(safe-area-inset-top));
+    padding-top: calc(env(safe-area-inset-top) + ${PROFILE_ROW_TOP_GAP});
+    padding-bottom: 0;
+  }
 
   @media ${({ theme }) => theme.media.aboveMobile} {
     margin-top: calc(-1 * ${({ theme }) => theme.spacing.xl});

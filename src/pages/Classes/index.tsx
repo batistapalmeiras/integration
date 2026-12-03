@@ -139,7 +139,7 @@ export function ClassesPage() {
           createLabel="Turma"
           createBlockedHint="Encerre uma turma antes de abrir outra — só é possível ter 2 ao mesmo tempo."
           canCreate={canCreateCohort}
-          historyPath={`${AppRoute.Reports}/turmas`}
+          historyPath={AppRoute.ClassesHistory}
           onCreate={openCreateModal}
           onEdit={cohort ? openEditModal : undefined}
           onClose={() => setMenuOpen(false)}

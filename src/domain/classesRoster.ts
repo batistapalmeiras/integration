@@ -3,6 +3,8 @@ import { PersonStatus } from '../types/person';
 
 export type CohortStatus = 'active' | 'closed';
 
+export const COHORT_STATUS_LABELS: Record<CohortStatus, string> = { active: 'Ativa', closed: 'Encerrada' };
+
 export const toCohortStatus = (value: string): CohortStatus => (value === 'closed' ? 'closed' : 'active');
 
 interface ActiveCohort {

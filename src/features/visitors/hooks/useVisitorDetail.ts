@@ -9,7 +9,7 @@ import {
   markCoffeeNotAttended,
 } from '../../../repositories/cafeSchedule';
 import { PersonIntegrationClass } from '../../../domain/classesRoster';
-import { getMakeupLink, getPersonIntegrationClass, toggleLessonAttendance } from '../../../repositories/classesRoster';
+import { getPersonIntegrationClass, toggleLessonAttendance } from '../../../repositories/classesRoster';
 import { setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useHasUpcomingCoffeeEvent, useHasUpcomingCohort } from '../../../queries/reference';
@@ -107,11 +107,6 @@ export function useVisitorDetail(id: string) {
     );
   };
 
-  const getClassMakeupLink = async (lessonId: string): Promise<string> => {
-    if (!integrationClass) throw new Error('Turma não carregada');
-    return getMakeupLink(integrationClass.enrollmentId, lessonId);
-  };
-
   return {
     ...profile,
     registerContactAttempt,
@@ -129,7 +124,6 @@ export function useVisitorDetail(id: string) {
     integrationClass,
     integrationLoading: integrationQuery.loading,
     toggleClassAttendance,
-    getClassMakeupLink,
     lastAttempt,
     editLastContactAttempt,
   };

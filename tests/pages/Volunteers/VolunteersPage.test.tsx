@@ -42,8 +42,7 @@ const renderPage = () =>
   );
 
 const filter = (name: RegExp) => screen.getByRole('button', { name });
-const groupLabels = () =>
-  screen.getAllByRole('heading', { level: 3 }).map((item) => item.textContent);
+const groupLabels = () => screen.getAllByRole('heading', { level: 3 }).map((item) => item.textContent);
 const groupToggle = (name: RegExp) => screen.getByRole('button', { name });
 
 describe('access control page', () => {
@@ -121,17 +120,17 @@ describe('access control page', () => {
     expect(screen.queryByText(/Gerencie quem acessa/)).not.toBeInTheDocument();
   });
 
-  it('opens only the first group of each module, and opens or closes the others on click', async () => {
+  it('opens the first group of each module and the developers, and closes or opens the others on click', async () => {
     renderPage();
     await screen.findByRole('heading', { name: 'Igreja', level: 2 });
 
     expect(groupToggle(/^Administradores Gerais/)).toHaveAttribute('aria-expanded', 'true');
-    expect(groupToggle(/^Desenvolvedores/)).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('button', { name: /Iago Santos/ })).not.toBeInTheDocument();
+    expect(groupToggle(/^Desenvolvedores/)).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: /Iago Santos/ })).toBeInTheDocument();
 
     await userEvent.click(groupToggle(/^Desenvolvedores/));
 
-    expect(groupToggle(/^Desenvolvedores/)).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('button', { name: /Iago Santos/ })).toBeInTheDocument();
+    expect(groupToggle(/^Desenvolvedores/)).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: /Iago Santos/ })).not.toBeInTheDocument();
   });
 });

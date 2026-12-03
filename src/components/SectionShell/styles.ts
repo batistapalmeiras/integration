@@ -14,7 +14,7 @@ export const Page = styled.div`
 
 const HEADER_HEIGHT = 64;
 
-export const Header = styled.header`
+export const Header = styled.header<{ $scrolled: boolean }>`
   position: sticky;
   top: 0;
   z-index: 30;
@@ -25,12 +25,18 @@ export const Header = styled.header`
   height: calc(${HEADER_HEIGHT}px + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) ${({ theme }) => theme.spacing.base} 0;
   background: ${({ theme }) => theme.colors.canvas};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.hairline};
+  border-bottom: 1px solid ${({ theme, $scrolled }) => ($scrolled ? theme.colors.hairline : 'transparent')};
 
   @media ${SIDEMENU_MEDIA} {
     padding-left: ${({ theme }) => theme.spacing.xl};
     padding-right: ${({ theme }) => theme.spacing.xl};
   }
+`;
+
+export const HeaderActionSlot = styled.div`
+  margin-left: auto;
+  display: flex;
+  align-items: center;
 `;
 
 export const BackButton = styled.button`
@@ -91,14 +97,14 @@ export const SwitcherLink = styled(Link)<{ $active: boolean }>`
     color 0.15s;
 `;
 
-export const Content = styled.div`
+export const Content = styled.div<{ $menu: boolean }>`
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
   padding: ${({ theme }) => theme.spacing.lg} ${({ theme }) => theme.spacing.base};
 
   @media ${SIDEMENU_MEDIA} {
-    margin-left: ${SIDEMENU_OFFSET};
+    ${({ $menu }) => ($menu ? `margin-left: ${SIDEMENU_OFFSET};` : 'width: 100%; max-width: 1280px; margin: 0 auto;')}
     padding: ${({ theme }) => theme.spacing.xl} 48px;
   }
 `;

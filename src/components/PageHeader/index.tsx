@@ -1,7 +1,7 @@
 // Libs
 import { PageHeader as BaseHeader, PageHeaderProps, theme, useMediaQuery } from 'bp-kit';
 // Local
-import { useIsNavDestination } from '../Layout/navDestination';
+import { useIsBackArrowHidden } from '../Layout/backArrow';
 import { useModuleBarTitle } from '../Layout/moduleBarTitle';
 import { useHasProfileSlot } from '../Layout/profileSlot';
 import { ActionRow, ReserveProfile, StickyBar } from './styles';
@@ -15,7 +15,7 @@ interface Props extends PageHeaderProps {
 export function PageHeader({ back, sticky = false, stackAction = false, action, actionAlign, compact, ...rest }: Props) {
   const profileSlot = useHasProfileSlot();
   const moduleBarTitle = useModuleBarTitle();
-  const isNavDestination = useIsNavDestination();
+  const backArrowHidden = useIsBackArrowHidden();
   const mobile = useMediaQuery(theme.media.mobile);
   const fixed = sticky && mobile;
   const titledByModuleBar = mobile && moduleBarTitle !== null && !rest.subtitle;
@@ -24,7 +24,7 @@ export function PageHeader({ back, sticky = false, stackAction = false, action, 
   const header = (
     <ReserveProfile $profileSlot={profileSlot}>
       <BaseHeader
-        back={back && !isNavDestination}
+        back={back && !backArrowHidden}
         compact={compact ?? (fixed && stuck)}
         action={actionBelow ? undefined : action}
         actionAlign={actionAlign}

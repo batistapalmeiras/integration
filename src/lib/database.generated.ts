@@ -1400,6 +1400,14 @@ export type Database = {
         Args: { p_new: Json; p_old: Json; p_skip: string[] }
         Returns: string[]
       }
+      check_makeup_phone: {
+        Args: { p_phone: string }
+        Returns: {
+          cohort_name: string
+          lesson_numbers: number[]
+          person_name: string
+        }[]
+      }
       check_membership_interest_phone: {
         Args: { p_phone: string }
         Returns: {
@@ -1444,6 +1452,10 @@ export type Database = {
       }
       close_consolidation: {
         Args: { p_consolidation_id: string; p_outcome: string }
+        Returns: undefined
+      }
+      confirm_makeup_lesson: {
+        Args: { p_lesson_number: number; p_notes: string; p_phone: string }
         Returns: undefined
       }
       count_integration_people_by_status: {
@@ -1604,6 +1616,17 @@ export type Database = {
       log_visitor_event: {
         Args: { p_detail: Json; p_event: string; p_person_id: string }
         Returns: undefined
+      }
+      makeup_context: {
+        Args: { p_phone: string }
+        Returns: {
+          cohort_name: string
+          enrollment_id: string
+          lesson_id: string
+          lesson_number: number
+          missing: boolean
+          person_name: string
+        }[]
       }
       mark_coffee_attended: {
         Args: {

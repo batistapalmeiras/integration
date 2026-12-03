@@ -6,8 +6,8 @@ import { Empty, Skeleton, text } from 'bp-kit';
 import { PageHeader } from '../../../components/PageHeader';
 // Local
 import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
-import { formatDate, weekdayLabel } from '../../../domain/dates';
-import { AppRoute } from '../../../routes/paths';
+import { formatDate } from '../../../domain/dates';
+import { coffeeRosterPath } from '../../../routes/paths';
 import { useCoffeeHistory } from '../hooks';
 
 export function CoffeeHistoryPage() {
@@ -41,10 +41,8 @@ export function CoffeeHistoryPage() {
             </thead>
             <tbody>
               {events.map((event) => (
-                <Tr key={event.id} $clickable onClick={() => navigate(`${AppRoute.Reports}/cafes/${event.id}`)}>
-                  <Td>
-                    {weekdayLabel(event.eventDate)}, {formatDate(event.eventDate)}
-                  </Td>
+                <Tr key={event.id} $clickable onClick={() => navigate(coffeeRosterPath(event.id))}>
+                  <Td>{formatDate(event.eventDate)}</Td>
                   <Td $shrink>{event.people.filter((person) => person.presence === 'came').length}</Td>
                   <Td $shrink>{event.people.filter((person) => person.presence === 'missed').length}</Td>
                   <Td $shrink $hideOnMobile>

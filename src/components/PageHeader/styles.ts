@@ -1,7 +1,7 @@
 // Libs
 import styled, { css } from 'styled-components';
-
-const PROFILE_ROW_HEIGHT = '48px';
+// Local
+import { PROFILE_ROW_HEIGHT } from '../Layout/styles';
 
 export const ReserveProfile = styled.div<{ $profileSlot: boolean }>`
   padding-right: var(--profile-reserve, 0px);

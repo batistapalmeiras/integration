@@ -38,7 +38,7 @@ import { OptionsMenuButton, ScheduleMenu } from '../../components/OptionsMenu';
 import { StatusPill } from '../../components/StatusPill';
 import { canMarkCoffeeAttendance } from '../../domain/cafeSchedule';
 import { listEnrollableCoffeePeople } from '../../repositories/cafeSchedule';
-import { formatDate, todayKey, weekdayLabel } from '../../domain/dates';
+import { formatDate, todayKey } from '../../domain/dates';
 import { AppRoute } from '../../routes/paths';
 import { hasRole, INTEGRATION_TEAM_ROLES, LEADERSHIP_ROLES } from '../../types/enums';
 import { PaginationWrap } from '../../components/ListLayout';
@@ -221,7 +221,7 @@ export function CoffeePage() {
       {!loading && !error && event && (
         <>
           <ArrowSwitcher
-            title={`${weekdayLabel(event.event_date)}, ${formatDate(event.event_date).slice(0, 5)}`}
+            title={formatDate(event.event_date).slice(0, 5)}
             caption={event.event_date === todayKey() ? 'Hoje' : undefined}
             previousLabel="Café anterior"
             nextLabel="Próximo café"
@@ -343,7 +343,7 @@ export function CoffeePage() {
           createLabel="Café"
           createBlockedHint="Encerre um café antes de criar outro — só é possível ter 2 ao mesmo tempo."
           canCreate={canCreateEvent}
-          historyPath={`${AppRoute.Reports}/cafes`}
+          historyPath={AppRoute.CoffeeHistory}
           onCreate={openCreateModal}
           onEdit={event ? openEditModal : undefined}
           onClose={() => setMenuOpen(false)}

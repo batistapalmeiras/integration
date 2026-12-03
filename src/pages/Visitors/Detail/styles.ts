@@ -97,10 +97,6 @@ export const LessonRow = styled.div`
   white-space: nowrap;
 `;
 
-export const LessonMakeupAction = styled.span`
-  margin-left: auto;
-`;
-
 export const SectionStack = styled.div`
   display: flex;
   flex-direction: column;

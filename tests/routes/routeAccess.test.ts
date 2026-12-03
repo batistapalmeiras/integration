@@ -32,8 +32,8 @@ describe('route access', () => {
   });
 
   it('matches the most specific route, so a report is not taken for a visitor id', () => {
-    expect(canAccess(UserRole.IntegrationTeam, `${AppRoute.Reports}/cafes`)).toBe(true);
-    expect(canAccess(UserRole.IntegrationTeam, `${AppRoute.Reports}/turmas`)).toBe(false);
+    expect(canAccess(UserRole.IntegrationTeam, AppRoute.CoffeeHistory)).toBe(true);
+    expect(canAccess(UserRole.IntegrationTeam, AppRoute.ClassesHistory)).toBe(false);
     expect(canAccess(UserRole.Teacher, `${AppRoute.Visitors}/${ID}`)).toBe(true);
   });
 

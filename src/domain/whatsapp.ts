@@ -41,16 +41,21 @@ export function membershipInterestMessage(name: string, completedClasses: boolea
   return `${opening} Preencha por este link: ${formUrl}`;
 }
 
-export function makeupLessonMessage(name: string, lessonNumber: number, link: string): string {
+export function makeupLessonMessage(name: string, lessonNumbers: number[]): string {
   const firstName = firstNameOf(name);
+  const missed =
+    lessonNumbers.length === 1
+      ? `da Aula ${lessonNumbers[0]}`
+      : `das Aulas ${lessonNumbers.slice(0, -1).join(', ')} e ${lessonNumbers[lessonNumbers.length - 1]}`;
+  const makeupUrl = `${window.location.origin}${AppRoute.MakeupAttendance}`;
   return [
     `Olá, ${firstName}!`,
     '',
-    `Notamos que você não pôde participar da Aula ${lessonNumber} da Integração.`,
+    `Notamos que você não pôde participar ${missed} da Integração.`,
     '',
-    'Para repor, é só assistir ao vídeo da aula e confirmar sua presença por este link:',
+    'Para repor, é só acessar o link abaixo, informar o seu WhatsApp, assistir ao vídeo da aula e confirmar sua presença:',
     '',
-    link,
+    makeupUrl,
     '',
     'A reposição é necessária para concluir o processo do Conselho.',
   ].join('\n');
