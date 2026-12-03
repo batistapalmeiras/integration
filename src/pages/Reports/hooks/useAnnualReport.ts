@@ -1,5 +1,5 @@
 // Local
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { AnnualCounts, listAnnualYears, loadAnnualCounts } from '../../../repositories/reports';
 
@@ -17,5 +17,5 @@ export function useAnnualYears() {
 
 export function useAnnualReport(year: number) {
   const query = useQuery(queryKeys.annualReport(year), () => loadAnnualCounts(year));
-  return { counts: query.data ?? EMPTY_COUNTS, loading: query.loading, error: errorMessage(query.error) };
+  return { counts: query.data ?? EMPTY_COUNTS, loading: query.loading, error: query.error };
 }

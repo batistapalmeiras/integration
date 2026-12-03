@@ -5,11 +5,11 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, IconButton, useModal } from 'bp-kit';
 import { Plus, Trash2 } from 'lucide-react';
 // Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { PageHeader } from '../../../components/PageHeader';
 import { TonePill } from '../../../components/StatusPill';
 // Local
 import { AppRoute, formTypePath } from '../../../routes/paths';
-import { ConfirmDialog } from '../components/ConfirmDialog';
 import { formsUsingType } from '../domain';
 import { useForms } from '../hooks/useForms';
 import { CardGrid, CardTitle, CardTop, ClickableCard, FooterRow, Metric } from '../styles';

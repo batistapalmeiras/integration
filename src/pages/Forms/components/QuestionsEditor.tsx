@@ -5,7 +5,7 @@ import { Plus } from 'lucide-react';
 import { moveItem, newField } from '../domain';
 import { FieldList } from '../styles';
 import { FormField } from '../types';
-import { ConfirmDialog } from './ConfirmDialog';
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { FieldEditor } from './FieldEditor';
 import { FieldTypePicker } from './FieldTypePicker';
 

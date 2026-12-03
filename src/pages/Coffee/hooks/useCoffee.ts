@@ -31,7 +31,7 @@ import {
   updateCoffeeEventDate,
 } from '../../../repositories/cafeSchedule';
 import { runPipelineMaintenance } from '../../../repositories/integrationPeople';
-import { errorMessage, fetchQuery, setQueryData, useQuery } from '../../../lib/queryCache';
+import { fetchQuery, setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { datePathFilter } from '../../../lib/pathFilters';
 import { useListParams } from '../../../lib/useListParams';
@@ -183,7 +183,7 @@ export function useCoffee() {
     attendees,
     totalCount: allAttendees.length,
     loading: boardQuery.loading,
-    error: errorMessage(boardQuery.error),
+    error: boardQuery.error,
     page,
     totalPages,
     setPage: list.setPage,

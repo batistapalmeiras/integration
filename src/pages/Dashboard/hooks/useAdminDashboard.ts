@@ -1,6 +1,6 @@
 // Local
 import { countActiveVolunteers } from '../../../repositories/volunteers';
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { IntegrationOverview, loadIntegrationOverview } from './integrationOverview';
 
@@ -15,5 +15,5 @@ async function loadOverview(): Promise<Overview> {
 
 export function useAdminDashboard() {
   const query = useQuery(queryKeys.adminDashboard, loadOverview);
-  return { overview: query.data ?? null, loading: query.loading, error: errorMessage(query.error) };
+  return { overview: query.data ?? null, loading: query.loading, error: query.error };
 }

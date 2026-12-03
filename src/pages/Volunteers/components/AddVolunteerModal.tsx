@@ -38,7 +38,7 @@ export function AddVolunteerModal({ close, onAdd, allowedRoles }: Props) {
       await onAdd(values.personId, values.role);
       close();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível adicionar o usuário.');
+      showToast(errorMessage(e) ?? 'Não foi possível adicionar o usuário.');
     }
   });
 
@@ -46,7 +46,7 @@ export function AddVolunteerModal({ close, onAdd, allowedRoles }: Props) {
     <>
       <ModalTitle onClose={close}>Adicionar usuário</ModalTitle>
       {candidates.loading && <Skeleton $h="160px" />}
-      {candidates.error && <InfoBox variant="warning">{errorMessage(candidates.error)}</InfoBox>}
+      {candidates.error && <InfoBox variant="warning">{candidates.error}</InfoBox>}
       {candidates.data && (
         <Form onSubmit={submit}>
           <InfoBox variant="info">

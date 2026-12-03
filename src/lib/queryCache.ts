@@ -166,7 +166,7 @@ export function useQuery<T>(
 
   return {
     data: entry.data as T | undefined,
-    error: entry.error,
+    error: errorMessage(entry.error),
     loading: enabled && entry.data === undefined && !entry.error,
     fetching: !!entry.promise,
     refetch,

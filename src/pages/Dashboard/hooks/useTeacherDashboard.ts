@@ -4,7 +4,7 @@ import { fetchCohortBoard } from '../../../repositories/classesRoster';
 import { todayKey } from '../../../domain/dates';
 import { MakeupNote } from '../../../domain/lessonMakeups';
 import { listRecentMakeupNotes } from '../../../repositories/lessonMakeups';
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 
 const MAKEUP_NOTES_LIMIT = 3;
@@ -21,5 +21,5 @@ async function loadOverview(): Promise<Overview> {
 
 export function useTeacherDashboard() {
   const query = useQuery(queryKeys.teacherDashboard, loadOverview);
-  return { overview: query.data ?? null, loading: query.loading, error: errorMessage(query.error) };
+  return { overview: query.data ?? null, loading: query.loading, error: query.error };
 }

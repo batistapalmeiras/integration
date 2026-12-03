@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { Button, Form, ModalActions, ModalTitle, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Local
+import { errorMessage } from '../../../lib/queryCache';
 import { FamilyFields, FamilyFormValues, familyFormValues, saveFamily } from '../../../features/family';
 import { Relative } from '../../../repositories/family';
 
@@ -28,7 +29,7 @@ export function FamilyModal({ personId, family, close }: Props) {
       await saveFamily(personId, values);
       close();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
+      showToast(errorMessage(e) ?? 'Não foi possível salvar.');
     }
   });
 

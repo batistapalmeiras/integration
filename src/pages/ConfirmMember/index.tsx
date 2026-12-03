@@ -40,7 +40,7 @@ export function ConfirmMemberPage() {
   const councils = useCouncils();
 
   const loadError =
-    error ?? errorMessage(family.error) ?? errorMessage(sensitive.error) ?? errorMessage(councils.error);
+    error ?? family.error ?? sensitive.error ?? councils.error;
   if (loadError) return <Empty title="Não foi possível carregar" description={loadError} />;
   if (loading || !person || !family.data || sensitive.data === undefined || !councils.data) {
     return <Skeleton $h="320px" />;

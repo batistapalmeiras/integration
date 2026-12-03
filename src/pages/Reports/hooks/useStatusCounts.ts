@@ -1,5 +1,5 @@
 // Local
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { loadStatusCounts } from '../../../repositories/reports';
 
@@ -13,6 +13,6 @@ export function useStatusCounts() {
     total,
     totalCohorts: query.data?.totalCohorts ?? 0,
     loading: query.loading,
-    error: errorMessage(query.error),
+    error: query.error,
   };
 }

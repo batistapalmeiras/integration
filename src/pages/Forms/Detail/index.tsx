@@ -9,7 +9,7 @@ import { PageHeader } from '../../../components/PageHeader';
 // Local
 import { formatDate, todayKey } from '../../../domain/dates';
 import { AppRoute, formPath } from '../../../routes/paths';
-import { ConfirmDialog } from '../components/ConfirmDialog';
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { FormStatusPill } from '../components/FormStatusPill';
 import { ResponseDetails } from '../components/ResponseDetails';
 import { ResponsesTable } from '../components/ResponsesTable';

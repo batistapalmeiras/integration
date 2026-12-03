@@ -1,5 +1,5 @@
 // Local
-import { errorMessage, invalidateQueries, setQueryData, useQuery } from '../../../lib/queryCache';
+import { invalidateQueries, setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { UserRole } from '../../../types/enums';
 import { deleteVolunteer, getVolunteer, updateVolunteerRole } from '../../../repositories/volunteers';
@@ -28,7 +28,7 @@ export function useVolunteerDetail(id: string) {
   return {
     volunteer: query.data ?? null,
     loading: query.loading,
-    error: errorMessage(query.error),
+    error: query.error,
     saveRole,
     removeVolunteer,
   };

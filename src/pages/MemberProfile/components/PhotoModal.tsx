@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Button, ModalActions, ModalTitle, Typography, useToast, YesNoPrompt } from 'bp-kit';
 import { Crop, Save, Trash2, Upload } from 'lucide-react';
 // Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { MemberPhoto } from '../../../components/MemberPhoto';
 // Local
 import {
@@ -209,28 +210,22 @@ export function PhotoModal({ personId, photoUrl, photo: currentPhoto, spouse, cl
   if (confirmingRemove) {
     return (
       <>
-        <ModalTitle onClose={close}>Remover foto?</ModalTitle>
-        <Typography type="p">A foto será apagada. Essa ação não pode ser desfeita.</Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            loading={saving}
-            loadingText="Removendo..."
-            onClick={() =>
-              run(
-                () => removeMemberPhoto({ personId, folder: currentPhoto?.folder ?? personId }),
-                'Não foi possível remover a foto.',
-              )
-            }
-          >
-            <Trash2 size={16} />
-            Remover foto
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => setConfirmingRemove(false)}>
-            Voltar
-          </Button>
-        </ModalActions>
+        <ConfirmDialog
+          title="Remover foto?"
+          message="A foto será apagada. Essa ação não pode ser desfeita."
+          confirmLabel="Remover foto"
+          icon={<Trash2 size={16} />}
+          loading={saving}
+          loadingText="Removendo..."
+          onConfirm={() =>
+            run(
+              () => removeMemberPhoto({ personId, folder: currentPhoto?.folder ?? personId }),
+              'Não foi possível remover a foto.',
+            )
+          }
+          onClose={close}
+          onBack={() => setConfirmingRemove(false)}
+        />
         {toast}
       </>
     );

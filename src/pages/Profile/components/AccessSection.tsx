@@ -2,26 +2,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import {
-  Button,
-  Form,
-  InfoBox,
-  Skeleton,
-  ModalActions,
-  ModalTitle,
-  Select,
-  text,
-  Typography,
-  useAuthCtx,
-  useModal,
-  useToast,
-} from 'bp-kit';
+import { Button, Form, InfoBox, Skeleton, Select, text, useAuthCtx, useModal, useToast } from 'bp-kit';
 import { Save, Trash2, UserPlus } from 'lucide-react';
 import { z } from 'zod';
 import styled from 'styled-components';
 // Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { PageHeader } from '../../../components/PageHeader';
 // Local
+import { errorMessage } from '../../../lib/queryCache';
 import { useRole } from '../../../features/access/useRole';
 import { MEMBERSHIP_STATUS_LABELS } from '../../../domain/memberRecords';
 import { assignableRoles, defaultVolunteerPassword } from '../../../domain/volunteers';
@@ -80,37 +69,28 @@ function ManageAccess({ volunteerId, onRemoved }: ManageProps) {
       await saveRole(values.role);
       showToast('Cargo salvo.');
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
+      showToast(errorMessage(e) ?? 'Não foi possível salvar.');
     }
   });
 
   const confirmRemove = () =>
     open(
-      <>
-        <ModalTitle onClose={close}>Remover o acesso de {volunteer.name}?</ModalTitle>
-        <Typography type="p">
-          Isso apaga o login dessa pessoa por completo — ela não conseguirá mais entrar no sistema. O cadastro dela na
-          igreja continua.
-        </Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            onClick={async () => {
-              try {
-                await removeVolunteer();
-                close();
-                onRemoved?.();
-              } catch (e) {
-                showToast(e instanceof Error ? e.message : 'Não foi possível remover o acesso.');
-              }
-            }}
-          >
-            <Trash2 size={16} />
-            Remover
-          </Button>
-        </ModalActions>
-      </>,
+      <ConfirmDialog
+        title={`Remover o acesso de ${volunteer.name}?`}
+        message="Isso apaga o login dessa pessoa por completo — ela não conseguirá mais entrar no sistema. O cadastro dela na igreja continua."
+        confirmLabel="Remover"
+        icon={<Trash2 size={16} />}
+        onConfirm={async () => {
+          try {
+            await removeVolunteer();
+            close();
+            onRemoved?.();
+          } catch (e) {
+            showToast(errorMessage(e) ?? 'Não foi possível remover o acesso.');
+          }
+        }}
+        onClose={close}
+      />,
     );
 
   return (
@@ -169,7 +149,7 @@ function GrantAccess({ personId }: { personId: string }) {
       await grantAccess(personId, values.role);
       showToast('Acesso liberado.');
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível liberar o acesso.');
+      showToast(errorMessage(e) ?? 'Não foi possível liberar o acesso.');
     }
   });
 

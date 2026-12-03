@@ -19,7 +19,7 @@ import {
   saveRecord,
   sectionResolver,
 } from '../../../features/memberRecord';
-import { invalidateQueries } from '../../../lib/queryCache';
+import { errorMessage, invalidateQueries } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { sameItems } from '../../../lib/sameItems';
 import { Relative } from '../../../repositories/family';
@@ -90,7 +90,7 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
       }
       close();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
+      showToast(errorMessage(e) ?? 'Não foi possível salvar.');
     }
   });
 
@@ -123,7 +123,7 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
       close();
     } catch (e) {
       setSharing(false);
-      showToast(e instanceof Error ? e.message : `Não foi possível salvar as alterações de ${spouse.name}.`);
+      showToast(errorMessage(e) ?? `Não foi possível salvar as alterações de ${spouse.name}.`);
     }
   };
 

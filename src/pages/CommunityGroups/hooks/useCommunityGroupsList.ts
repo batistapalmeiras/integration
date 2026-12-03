@@ -8,7 +8,7 @@ import {
   listMinistriesWithCounts,
   listSmallGroupsWithCounts,
 } from '../../../repositories/communityGroups';
-import { errorMessage, invalidateQueries, useQuery } from '../../../lib/queryCache';
+import { invalidateQueries, useQuery } from '../../../lib/queryCache';
 import { countMembers } from '../../../repositories/memberRecords';
 import { queryKeys } from '../../../lib/queryKeys';
 
@@ -35,7 +35,7 @@ function useGroupsList(
     await refreshGroupLists(type);
   };
 
-  return { rows: query.data ?? [], loading: query.loading, error: errorMessage(query.error), add };
+  return { rows: query.data ?? [], loading: query.loading, error: query.error, add };
 }
 
 export const useMinistriesList = () => useGroupsList('ministries', listMinistriesWithCounts, createMinistry);

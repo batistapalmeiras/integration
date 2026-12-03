@@ -35,6 +35,7 @@ import { IconBadge } from '../../components/MenuOptions';
 import { PageHeader } from '../../components/PageHeader';
 import { TonePill } from '../../components/StatusPill';
 // Local
+import { errorMessage } from '../../lib/queryCache';
 import { useRole } from '../../features/access/useRole';
 import { profilePath } from '../../routes/paths';
 import { assignableRoles, canChangeRole } from '../../domain/volunteers';
@@ -133,7 +134,7 @@ export function VolunteersPage() {
                 close();
               } catch (e) {
                 close();
-                showToast(e instanceof Error ? e.message : 'Não foi possível mudar a permissão.');
+                showToast(errorMessage(e) ?? 'Não foi possível mudar a permissão.');
               }
             }}
           >

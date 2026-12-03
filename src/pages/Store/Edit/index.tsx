@@ -1,9 +1,10 @@
 // React
 import { useNavigate, useParams } from 'react-router-dom';
 // Libs
-import { Button, Empty, ModalActions, ModalTitle, Typography, useModal } from 'bp-kit';
+import { Button, Empty, useModal } from 'bp-kit';
 import { Trash2 } from 'lucide-react';
 // Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { PageHeader } from '../../../components/PageHeader';
 // Local
 import { AppRoute } from '../../../routes/paths';
@@ -23,24 +24,18 @@ export function EditStoreItemPage() {
 
   const confirmRemove = () =>
     open(
-      <>
-        <ModalTitle onClose={close}>Remover {item.name}?</ModalTitle>
-        <Typography type="p">Essa ação não pode ser desfeita.</Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            onClick={() => {
-              removeItem(item.id);
-              close();
-              navigate(AppRoute.Store);
-            }}
-          >
-            <Trash2 size={16} />
-            Remover
-          </Button>
-        </ModalActions>
-      </>,
+      <ConfirmDialog
+        title={`Remover ${item.name}?`}
+        message="Essa ação não pode ser desfeita."
+        confirmLabel="Remover"
+        icon={<Trash2 size={16} />}
+        onConfirm={() => {
+          removeItem(item.id);
+          close();
+          navigate(AppRoute.Store);
+        }}
+        onClose={close}
+      />,
     );
 
   return (

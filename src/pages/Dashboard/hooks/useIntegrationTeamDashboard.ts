@@ -4,7 +4,7 @@ import {
   countIntegrationPeopleByStatus,
   countIntegrationPeopleCreatedSince,
 } from '../../../repositories/integrationPeople';
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { UpcomingCoffee } from '../components/AgendaPanel';
 import { FunnelCounts } from '../components/FunnelSection';
@@ -29,5 +29,5 @@ async function loadOverview(): Promise<Overview> {
 
 export function useIntegrationTeamDashboard() {
   const query = useQuery(queryKeys.integrationTeamDashboard, loadOverview);
-  return { overview: query.data ?? null, loading: query.loading, error: errorMessage(query.error) };
+  return { overview: query.data ?? null, loading: query.loading, error: query.error };
 }

@@ -1,5 +1,5 @@
 // Local
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { pickFrom, useListParams } from '../../../lib/useListParams';
 import { matchesNameOrPhone } from '../../../domain/search';
@@ -29,7 +29,7 @@ export function useVisitors() {
     rows: items,
     totalCount: queue.length,
     loading: query.loading,
-    error: errorMessage(query.error),
+    error: query.error,
     page,
     totalPages,
     setPage: list.setPage,

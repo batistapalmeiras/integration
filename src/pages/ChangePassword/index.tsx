@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, Form, PasswordFormValues, passwordSchema, TextInput, useAuthCtx, useToast } from 'bp-kit';
+import { Button, Form, PasswordFields, PasswordFormValues, passwordSchema, useAuthCtx, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
 import { PageHeader } from '../../components/PageHeader';
@@ -48,20 +48,7 @@ export function ForcedChangePasswordPage({ onDone }: Props) {
     <FormContent>
       <PageHeader title="Troque sua senha" subtitle="Por segurança, defina uma senha só sua antes de continuar." />
       <Form onSubmit={submit}>
-        <TextInput
-          label="Nova senha"
-          control={control}
-          name="password"
-          type="password"
-          placeholder="Mínimo 6 caracteres"
-        />
-        <TextInput
-          label="Confirmar nova senha"
-          control={control}
-          name="confirmPassword"
-          type="password"
-          placeholder="Repita a nova senha"
-        />
+        <PasswordFields control={control} />
         <Button type="submit" variant="primary" size="lg" fullWidth loading={isSubmitting}>
           <Save size={16} />
           Salvar e continuar

@@ -2,7 +2,7 @@
 import { Checkbox } from 'bp-kit';
 // Local
 import { MEMBERSHIP_ALERT_LABELS, MembershipAlert } from '../../domain/membership';
-import { errorMessage, setQueryData } from '../../lib/queryCache';
+import { setQueryData } from '../../lib/queryCache';
 import { queryKeys } from '../../lib/queryKeys';
 import { useAsyncAction } from '../../lib/useAsyncAction';
 import { useMembershipAlerts } from '../../queries/person';
@@ -19,7 +19,7 @@ export function MembershipAlerts({ personId, onlyPending = false, boxed = false 
   const query = useMembershipAlerts(personId);
   const alerts = (query.data ?? []).filter((alert) => !onlyPending || !alert.resolved);
   const { run, running: saving, error: saveError } = useAsyncAction();
-  const error = saveError ?? errorMessage(query.error);
+  const error = saveError ?? query.error;
 
   if (alerts.length === 0 && !error) return null;
 

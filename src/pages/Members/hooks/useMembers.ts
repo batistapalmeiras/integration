@@ -1,7 +1,7 @@
 // React
 import { useState } from 'react';
 // Local
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { pickKeys, useListParams } from '../../../lib/useListParams';
 import { AGE_GROUP_NAMES } from '../../../domain/ageGroups';
@@ -95,6 +95,6 @@ export function useMembers(pageSizeOf: (grouping: MemberGrouping) => number | un
       list.setFilters({ ...filtersFor(nextGrouping, next), grouping: nextGrouping === 'couple' ? ['couple'] : [] }),
     hasFilter: !!list.search.trim() || activeFilterCount > 0,
     loading: query.loading || (coupled && traitsQuery.loading),
-    error: errorMessage(query.error ?? (coupled ? traitsQuery.error : null)),
+    error: query.error ?? (coupled ? traitsQuery.error : null),
   };
 }

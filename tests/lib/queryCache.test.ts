@@ -25,6 +25,14 @@ describe('queryCache', () => {
     expect(volunteers).toHaveBeenCalledTimes(1);
   });
 
+  it('hands the screen a readable message when the request fails', async () => {
+    const fetcher = vi.fn().mockRejectedValue({ message: 'permission denied for table people' });
+    const { result } = renderHook(() => useQuery(['people', 'denied'], fetcher));
+
+    await waitFor(() => expect(result.current.error).toBe('permission denied for table people'));
+    expect(result.current.loading).toBe(false);
+  });
+
   it('serves a remounted screen from the cache instead of fetching again', async () => {
     const fetcher = vi.fn().mockResolvedValue({ name: 'Ana' });
     const first = renderHook(() => useQuery(['person', '1'], fetcher));

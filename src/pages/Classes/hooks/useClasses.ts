@@ -13,7 +13,7 @@ import {
   updateLessonDates as saveLessonDates,
 } from '../../../repositories/classesRoster';
 import { enrollInIntegrationClass } from '../../../features/visitors';
-import { errorMessage, fetchQuery, setQueryData, useQuery } from '../../../lib/queryCache';
+import { fetchQuery, setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useUpcomingCoffeeEventDate } from '../../../queries/reference';
 import { comparePeopleByPipeline } from '../../../types/person';
@@ -126,7 +126,7 @@ export function useClasses() {
     enrollments: allEnrollments,
     totalCount: allEnrollments.length,
     loading: boardQuery.loading,
-    error: errorMessage(boardQuery.error),
+    error: boardQuery.error,
     minCohortDate,
     createCohort,
     updateLessonDates,

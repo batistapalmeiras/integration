@@ -1,5 +1,5 @@
 // Local
-import { errorMessage, setQueryData, useQuery } from '../../../lib/queryCache';
+import { setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { closeCohort as closeCohortRow } from '../../../repositories/classesRoster';
 import { CohortRosterData, loadCohortRoster } from '../../../repositories/reports';
@@ -21,7 +21,7 @@ export function useCohortRoster(cohortId: string) {
     cohort,
     roster: query.data?.roster ?? [],
     loading: query.loading,
-    error: errorMessage(query.error),
+    error: query.error,
     closeCohort,
   };
 }

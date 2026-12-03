@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, ModalActions, ModalTitle, RawTextarea, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Local
+import { errorMessage } from '../../lib/queryCache';
 import { PersonNote } from '../../domain/personNotes';
 import { updatePersonNote } from '../../repositories/personNotes';
 
@@ -26,7 +27,7 @@ export function EditNoteModal({ note, onSaved, close }: Props) {
       await onSaved();
       close();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
+      showToast(errorMessage(e) ?? 'Não foi possível salvar.');
       setSaving(false);
     }
   };

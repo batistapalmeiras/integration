@@ -6,7 +6,6 @@ import {
   BottomSheet,
   Button,
   Empty,
-  ModalActions,
   ModalTitle,
   Pagination,
   Skeleton,
@@ -21,6 +20,7 @@ import { PageHeader } from '../../components/PageHeader';
 // Local
 import { useRole } from '../../features/access/useRole';
 import { AddButton } from '../../components/AddButton';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { ArrowSwitcher, SwitcherActionRow } from '../../components/ArrowSwitcher';
 import { EnrollPersonModal } from '../../components/EnrollPersonModal';
 import { PeopleCount } from '../../components/PeopleCount';
@@ -108,26 +108,17 @@ export function CoffeePage() {
 
   const confirmCanceled = (personId: string, personName: string) =>
     open(
-      <>
-        <ModalTitle onClose={close}>Cancelar presença de {personName}?</ModalTitle>
-        <Typography type="p">
-          A pessoa avisou que não vem mais e será arquivada. Isso pode ser revertido depois, reativando o cadastro dela
-          em Visitantes.
-        </Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            onClick={async () => {
-              await markCanceled(personId);
-              close();
-            }}
-          >
-            <XCircle size={16} />
-            Cancelar
-          </Button>
-        </ModalActions>
-      </>,
+      <ConfirmDialog
+        title={`Cancelar presença de ${personName}?`}
+        message="A pessoa avisou que não vem mais e será arquivada. Isso pode ser revertido depois, reativando o cadastro dela em Visitantes."
+        confirmLabel="Cancelar"
+        icon={<XCircle size={16} />}
+        onConfirm={async () => {
+          await markCanceled(personId);
+          close();
+        }}
+        onClose={close}
+      />,
     );
 
   const canMark = !!event && canMarkCoffeeAttendance(event.event_date, todayKey());

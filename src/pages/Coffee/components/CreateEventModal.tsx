@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, DatePicker, Form, ModalActions, ModalTitle, Typography, text } from 'bp-kit';
+import { Button, DatePicker, Form, ModalTitle, text } from 'bp-kit';
 import { Save, Trash2 } from 'lucide-react';
 import { z } from 'zod';
+// Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 // Local
 import { formatDate } from '../../../domain/dates';
 import { FormButtons } from '../styles';
@@ -42,23 +44,17 @@ export function CreateEventModal({ close, onCreate, onDelete, initialDate }: Pro
 
   if (confirmingDelete) {
     return (
-      <>
-        <ModalTitle onClose={close}>Cancelar café?</ModalTitle>
-        <Typography type="p">
-          O café agendado para {initialDate && formatDate(initialDate)} será removido, junto com as confirmações de
-          presença já registradas. As pessoas continuam aguardando um novo café ser agendado. Essa ação não pode ser
-          desfeita.
-        </Typography>
-        <ModalActions>
-          <Button type="button" variant="danger" onClick={confirmDelete} loading={deleting} loadingText="Cancelando...">
-            <Trash2 size={16} />
-            Cancelar
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => setConfirmingDelete(false)}>
-            Voltar
-          </Button>
-        </ModalActions>
-      </>
+      <ConfirmDialog
+        title="Cancelar café?"
+        message={`O café agendado para ${initialDate ? formatDate(initialDate) : ''} será removido, junto com as confirmações de presença já registradas. As pessoas continuam aguardando um novo café ser agendado. Essa ação não pode ser desfeita.`}
+        confirmLabel="Cancelar"
+        icon={<Trash2 size={16} />}
+        loading={deleting}
+        loadingText="Cancelando..."
+        onConfirm={confirmDelete}
+        onClose={close}
+        onBack={() => setConfirmingDelete(false)}
+      />
     );
   }
 

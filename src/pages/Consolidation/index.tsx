@@ -17,7 +17,6 @@ import {
   overdueFirst,
 } from '../../domain/consolidation';
 import { formatTimestampDate } from '../../domain/dates';
-import { errorMessage } from '../../lib/queryCache';
 import { useConsolidationQueue } from '../../queries/consolidations';
 import { AppRoute } from '../../routes/paths';
 import { AnswerModal } from './components/AnswerModal';
@@ -30,7 +29,7 @@ export function ConsolidationPage() {
   const { open, close, modal } = useModal('drawer');
   const [kind, setKind] = useState<ConsolidationKind>('small_group');
   const queue = useConsolidationQueue();
-  const loadError = errorMessage(queue.error);
+  const loadError = queue.error;
   const items = [...(queue.data ?? [])].filter((item) => item.kind === kind).sort(overdueFirst);
   const photoOf = usePhotoOf(items);
 

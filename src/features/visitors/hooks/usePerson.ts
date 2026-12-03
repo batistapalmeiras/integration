@@ -1,7 +1,7 @@
 // Libs
 import { onlyDigits, useAuthCtx } from 'bp-kit';
 // Local
-import { errorMessage, refreshMembershipPendingCount, setQueryData, useQuery } from '../../../lib/queryCache';
+import { refreshMembershipPendingCount, setQueryData, useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { reactivatePerson } from '../services/reactivatePerson';
 import {
@@ -75,7 +75,7 @@ export function usePerson(id: string) {
     profile,
     setPerson: applyPerson,
     loading: query.loading,
-    error: errorMessage(query.error),
+    error: query.error,
     reload,
     updateFields,
     updatePerson,

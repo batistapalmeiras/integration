@@ -1,24 +1,14 @@
 // React
 import { useState } from 'react';
 // Libs
-import {
-  Button,
-  IconButton,
-  LinkButton,
-  ModalActions,
-  ModalTitle,
-  RawTextarea,
-  Typography,
-  useAuthCtx,
-  useModal,
-  useToast,
-} from 'bp-kit';
+import { Button, IconButton, LinkButton, RawTextarea, useAuthCtx, useModal, useToast } from 'bp-kit';
 import { Lock, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 // Local
 import { useRole } from '../../features/access/useRole';
+import { ConfirmDialog } from '../ConfirmDialog';
 import { formatTimestampDate } from '../../domain/dates';
 import { PersonNote } from '../../domain/personNotes';
-import { invalidateQueries } from '../../lib/queryCache';
+import { errorMessage, invalidateQueries } from '../../lib/queryCache';
 import { queryKeys } from '../../lib/queryKeys';
 import { useAsyncAction } from '../../lib/useAsyncAction';
 import { addPersonNote, deletePersonNote } from '../../repositories/personNotes';
@@ -60,29 +50,23 @@ export function NotesPanel({ personId, notes }: Props) {
 
   const confirmDelete = (note: PersonNote) =>
     open(
-      <>
-        <ModalTitle onClose={close}>Apagar anotação?</ModalTitle>
-        <Typography type="p">{note.body}</Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            onClick={async () => {
-              try {
-                await deletePersonNote(note.id);
-                await refresh();
-                close();
-              } catch (e) {
-                close();
-                showToast(e instanceof Error ? e.message : 'Não foi possível apagar.');
-              }
-            }}
-          >
-            <Trash2 size={16} />
-            Apagar
-          </Button>
-        </ModalActions>
-      </>,
+      <ConfirmDialog
+        title="Apagar anotação?"
+        message={note.body}
+        confirmLabel="Apagar"
+        icon={<Trash2 size={16} />}
+        onConfirm={async () => {
+          try {
+            await deletePersonNote(note.id);
+            await refresh();
+            close();
+          } catch (e) {
+            close();
+            showToast(errorMessage(e) ?? 'Não foi possível apagar.');
+          }
+        }}
+        onClose={close}
+      />,
     );
 
   return (

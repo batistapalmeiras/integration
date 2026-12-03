@@ -22,7 +22,7 @@ import {
   MEMBERSHIP_STATUS_TONES,
 } from '../../domain/memberRecords';
 import { displayValue, MEMBER_RECORD_SECTIONS, RecordSection } from '../../features/memberRecord';
-import { errorMessage, invalidateQueries, markPipelineStale } from '../../lib/queryCache';
+import { invalidateQueries, markPipelineStale } from '../../lib/queryCache';
 import { queryKeys } from '../../lib/queryKeys';
 import { memberPath } from '../../routes/paths';
 import { AccessSection } from '../Profile/components/AccessSection';
@@ -91,7 +91,7 @@ export function MemberProfile({ id }: MemberProfileProps) {
   const page = pageQuery.data ?? null;
   const photo = page?.info.photo ?? null;
   const photoUrl = useMemberPhotoUrls(photo ? [photo] : [], ['photo']).data?.photo[id] ?? null;
-  const loadError = errorMessage(pageQuery.error);
+  const loadError = pageQuery.error;
 
   if (loadError) return <Empty title="Membro não encontrado" description={loadError} />;
   if (!page) return <Skeleton $h="320px" />;

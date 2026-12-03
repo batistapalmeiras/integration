@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, DatePicker, Form, ModalActions, ModalTitle, text, Typography, useToast } from 'bp-kit';
+import { Button, DatePicker, Form, ModalActions, ModalTitle, text, useToast } from 'bp-kit';
 import { Save, Trash2 } from 'lucide-react';
 import { z } from 'zod';
+// Components
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 // Local
 import { Council } from '../../domain/councils';
 import { formatDate, todayKey } from '../../domain/dates';
@@ -70,22 +72,24 @@ export function CouncilModal({ council, close, onDeleted }: Props) {
     const approved = council.memberCount;
     return (
       <>
-        <ModalTitle onClose={close}>Excluir Conselho Administrativo?</ModalTitle>
-        <Typography type="p">
-          O Conselho Administrativo de {formatDate(council.meetingDate)} será excluído.
-          {approved > 0 &&
-            ` ${approved} ${approved === 1 ? 'membro aprovado nele continua' : 'membros aprovados nele continuam'} membro, mas sem Conselho Administrativo.`}{' '}
-          Essa ação não pode ser desfeita.
-        </Typography>
-        <ModalActions>
-          <Button type="button" variant="danger" onClick={remove} loading={deleting} loadingText="Excluindo...">
-            <Trash2 size={16} />
-            Excluir Conselho Administrativo
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => setConfirmingDelete(false)}>
-            Voltar
-          </Button>
-        </ModalActions>
+        <ConfirmDialog
+          title="Excluir Conselho Administrativo?"
+          message={
+            <>
+              O Conselho Administrativo de {formatDate(council.meetingDate)} será excluído.
+              {approved > 0 &&
+                ` ${approved} ${approved === 1 ? 'membro aprovado nele continua' : 'membros aprovados nele continuam'} membro, mas sem Conselho Administrativo.`}{' '}
+              Essa ação não pode ser desfeita.
+            </>
+          }
+          confirmLabel="Excluir Conselho Administrativo"
+          icon={<Trash2 size={16} />}
+          loading={deleting}
+          loadingText="Excluindo..."
+          onConfirm={remove}
+          onClose={close}
+          onBack={() => setConfirmingDelete(false)}
+        />
         {toast}
       </>
     );

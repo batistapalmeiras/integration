@@ -9,7 +9,6 @@ import { PeopleCount } from '../../../components/PeopleCount';
 import { TonePill } from '../../../components/StatusPill';
 // Local
 import { CONSOLIDATION_OUTCOME_LABELS, ConsolidationKind, ConsolidationOutcome } from '../../../domain/consolidation';
-import { errorMessage } from '../../../lib/queryCache';
 import { useConsolidationHistory } from '../../../queries/consolidations';
 import { memberPath } from '../../../routes/paths';
 import { ConsolidationRows } from '../components/ConsolidationRows';
@@ -26,7 +25,7 @@ export function ConsolidationHistoryPage() {
   const navigate = useNavigate();
   const [kind, setKind] = useState<ConsolidationKind>('small_group');
   const history = useConsolidationHistory();
-  const loadError = errorMessage(history.error);
+  const loadError = history.error;
   const records = (history.data ?? []).filter((record) => record.kind === kind);
   const photoOf = usePhotoOf(records);
 

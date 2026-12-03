@@ -1,7 +1,7 @@
 // React
 import { useState } from 'react';
 // Local
-import { errorMessage, useQuery } from '../../../lib/queryCache';
+import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useListParams } from '../../../lib/useListParams';
 import { matchesNameOrPhone } from '../../../domain/search';
@@ -38,7 +38,7 @@ export function useArchivedVisitors() {
     rows: items,
     totalCount: archived.length,
     loading: query.loading || datesQuery.loading,
-    error: errorMessage(query.error ?? datesQuery.error),
+    error: query.error ?? datesQuery.error,
     page,
     totalPages,
     setPage: list.setPage,

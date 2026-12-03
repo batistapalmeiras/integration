@@ -2,11 +2,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { BottomSheet, Button, ModalActions, ModalTitle, Typography, useModal, useToast } from 'bp-kit';
+import { BottomSheet, Button, ModalTitle, useModal, useToast } from 'bp-kit';
 import { Archive, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 // Components
+import { ConfirmDialog } from '../../../../components/ConfirmDialog';
 import { OptionsMenuActions } from '../../../../components/OptionsMenu';
 // Local
+import { errorMessage } from '../../../../lib/queryCache';
 import { Person } from '../../../../features/visitors';
 import { AppRoute } from '../../../../routes/paths';
 import { CreateVisitorFormValues } from '../../validators';
@@ -47,33 +49,23 @@ export function useVisitorMenu({ person, canManage, onSave, onArchive, onReactiv
 
   const confirmDelete = () =>
     open(
-      <>
-        <ModalTitle onClose={close}>Excluir {person.name}?</ModalTitle>
-        <Typography type="p">
-          Só é possível excluir enquanto a pessoa ainda está no contato inicial. Essa ação não pode ser desfeita.
-        </Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            onClick={async () => {
-              try {
-                await onDelete();
-                close();
-                navigate(AppRoute.Visitors);
-              } catch (e) {
-                showToast(e instanceof Error ? e.message : 'Não foi possível excluir.');
-              }
-            }}
-          >
-            <Trash2 size={16} />
-            Excluir
-          </Button>
-          <Button type="button" variant="secondary" onClick={backToMenu}>
-            Voltar
-          </Button>
-        </ModalActions>
-      </>,
+      <ConfirmDialog
+        title={`Excluir ${person.name}?`}
+        message="Só é possível excluir enquanto a pessoa ainda está no contato inicial. Essa ação não pode ser desfeita."
+        confirmLabel="Excluir"
+        icon={<Trash2 size={16} />}
+        onConfirm={async () => {
+          try {
+            await onDelete();
+            close();
+            navigate(AppRoute.Visitors);
+          } catch (e) {
+            showToast(errorMessage(e) ?? 'Não foi possível excluir.');
+          }
+        }}
+        onClose={close}
+        onBack={backToMenu}
+      />,
     );
 
   const openMenu = () => setMenuOpen(true);

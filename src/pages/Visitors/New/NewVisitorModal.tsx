@@ -8,7 +8,7 @@ import { Button, onlyDigits, useAuthCtx, useToast, ModalTitle } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Local
 import { reactivatePerson } from '../../../features/visitors';
-import { invalidateQueries, markPipelineStale } from '../../../lib/queryCache';
+import { errorMessage, invalidateQueries, markPipelineStale } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { findPersonByPhone } from '../../../repositories/people';
 import { AppRoute } from '../../../routes/paths';
@@ -70,7 +70,7 @@ export function NewVisitorModal({ close }: Props) {
       await invalidateQueries(queryKeys.visitors);
       close();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível salvar.');
+      showToast(errorMessage(e) ?? 'Não foi possível salvar.');
     }
   });
 

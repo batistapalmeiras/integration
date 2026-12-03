@@ -3,6 +3,8 @@ import { useState } from 'react';
 // Libs
 import { Button, ModalActions, ModalTitle, Typography, useToast } from 'bp-kit';
 import { ArrowRightLeft, Check, UserMinus } from 'lucide-react';
+// Components
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
 // Local
 import { CONSOLIDATION_KIND_LABELS, ConsolidationAnswer, ConsolidationItem } from '../../../domain/consolidation';
 import { formatTimestampDate } from '../../../domain/dates';
@@ -51,26 +53,17 @@ export function AnswerModal({ item, close }: Props) {
   if (step === 'remove') {
     return (
       <>
-        <ModalTitle onClose={close}>Não se consolidou?</ModalTitle>
-        <Typography type="p">
-          {item.personName} sai do {groupLabel} e a consolidação vai para o histórico. Para voltar ao grupo, é preciso
-          adicioná-la de novo.
-        </Typography>
-        <ModalActions>
-          <Button
-            type="button"
-            variant="danger"
-            loading={busy}
-            loadingText="Removendo..."
-            onClick={() => answer('not_consolidated')}
-          >
-            <UserMinus size={16} />
-            Remover do grupo
-          </Button>
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => setStep('choose')}>
-            Voltar
-          </Button>
-        </ModalActions>
+        <ConfirmDialog
+          title="Não se consolidou?"
+          message={`${item.personName} sai do ${groupLabel} e a consolidação vai para o histórico. Para voltar ao grupo, é preciso adicioná-la de novo.`}
+          confirmLabel="Remover do grupo"
+          icon={<UserMinus size={16} />}
+          loading={busy}
+          loadingText="Removendo..."
+          onConfirm={() => answer('not_consolidated')}
+          onClose={close}
+          onBack={() => setStep('choose')}
+        />
         {toast}
       </>
     );
