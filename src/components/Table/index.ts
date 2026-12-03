@@ -1,5 +1,5 @@
 // Libs
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const TableWrapper = styled.div`
   width: 100%;
@@ -32,6 +32,16 @@ export const Tr = styled.tr<{ $clickable?: boolean }>`
     `}
 `;
 
+const hideOnMobile = css<{ $hideOnMobile?: boolean }>`
+  ${({ $hideOnMobile, theme }) =>
+    $hideOnMobile &&
+    `
+      @media ${theme.media.mobile} {
+        display: none;
+      }
+    `}
+`;
+
 export const Th = styled.th<{ $hideOnMobile?: boolean; $shrink?: boolean }>`
   text-align: left;
   padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
@@ -40,13 +50,7 @@ export const Th = styled.th<{ $hideOnMobile?: boolean; $shrink?: boolean }>`
   border-bottom: 1px solid ${({ theme }) => theme.colors.hairline};
   white-space: nowrap;
 
-  ${({ $hideOnMobile, theme }) =>
-    $hideOnMobile &&
-    `
-      @media (max-width: ${theme.breakpoints.mobile}) {
-        display: none;
-      }
-    `}
+  ${hideOnMobile}
 
   ${({ $shrink }) => $shrink && `width: 1%;`}
 `;
@@ -58,13 +62,7 @@ export const Td = styled.td<{ $hideOnMobile?: boolean; $truncate?: boolean; $shr
   border-bottom: 1px solid ${({ theme }) => theme.colors.hairlineSoft};
   vertical-align: middle;
 
-  ${({ $hideOnMobile, theme }) =>
-    $hideOnMobile &&
-    `
-      @media (max-width: ${theme.breakpoints.mobile}) {
-        display: none;
-      }
-    `}
+  ${hideOnMobile}
 
   ${({ $truncate }) =>
     $truncate &&

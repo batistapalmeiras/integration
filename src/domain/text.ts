@@ -14,8 +14,6 @@ export const LOAD_RETRY_MESSAGE = 'Não foi possível carregar agora. Atualize a
 
 export const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'pt-BR');
 
-export const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] ?? '';
-
 export function initialsOf(name: string, minLetters = 1): string {
   const parts = name.trim().split(/\s+/);
   const first = parts[0]?.[0] ?? '';

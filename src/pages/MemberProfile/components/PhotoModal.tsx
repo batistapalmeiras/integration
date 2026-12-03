@@ -1,7 +1,7 @@
 // React
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 // Libs
-import { Button, ModalActions, ModalTitle, Typography, useToast, YesNoPrompt } from 'bp-kit';
+import { Button, firstNameOf, ModalActions, ModalTitle, Typography, useToast, YesNoPrompt } from 'bp-kit';
 import { Crop, Save, Trash2, Upload } from 'lucide-react';
 // Components
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
@@ -14,7 +14,6 @@ import {
   preparePhotoFiles,
 } from '../../../features/memberPhoto';
 import { errorMessage, invalidateQueries } from '../../../lib/queryCache';
-import { firstNameOf } from '../../../domain/text';
 import {
   MemberPhotoFiles,
   memberPhotoOwner,

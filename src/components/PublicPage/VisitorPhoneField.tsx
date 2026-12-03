@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import { Control } from 'react-hook-form';
 // Libs
-import { LinkButton, text, TextInput, Typography } from 'bp-kit';
+import { firstNameOf, LinkButton, text, TextInput, Typography } from 'bp-kit';
 // Local
-import { firstNameOf, PHONE_PLACEHOLDER } from '../../domain/text';
+import { PHONE_PLACEHOLDER } from '../../domain/text';
 import { clearVisitorIdentity, KnownVisitor, loadKnownVisitor } from '../../lib/visitorIdentity';
 
 export function useKnownVisitor() {

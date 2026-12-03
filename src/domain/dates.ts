@@ -1,24 +1,26 @@
 // Libs
 import { toDateKey } from 'bp-kit';
 
+export const SAO_PAULO = { timeZone: 'America/Sao_Paulo' } as const;
+
 export function formatDate(dateStr: string): string {
   const [year, month, day] = dateStr.split('-');
   return `${day}/${month}/${year}`;
 }
 
 export function formatTimestampDate(timestamp: string): string {
-  return new Date(timestamp).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  return new Date(timestamp).toLocaleDateString('pt-BR', SAO_PAULO);
 }
 
 export function formatTimestamp(timestamp: string): string {
   const moment = new Date(timestamp);
-  const date = moment.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-  const time = moment.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  const date = moment.toLocaleDateString('pt-BR', SAO_PAULO);
+  const time = moment.toLocaleTimeString('pt-BR', { ...SAO_PAULO, hour: '2-digit', minute: '2-digit' });
   return `${date} ${time}`;
 }
 
 export function timestampDateKey(timestamp: string): string {
-  return new Date(timestamp).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+  return new Date(timestamp).toLocaleDateString('en-CA', SAO_PAULO);
 }
 
 export function todayKey(): string {

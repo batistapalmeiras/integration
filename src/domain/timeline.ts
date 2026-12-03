@@ -1,5 +1,5 @@
-// Local
-import { firstNameOf } from './text';
+// Libs
+import { firstNameOf } from 'bp-kit';
 
 export interface TimelineEntry {
   date: string;

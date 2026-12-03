@@ -1,8 +1,7 @@
 // Libs
-import { onlyDigits } from 'bp-kit';
+import { firstNameOf, onlyDigits } from 'bp-kit';
 // Local
 import { AppRoute } from '../routes/paths';
-import { firstNameOf } from './text';
 
 export function buildWhatsAppLink(phone: string, text: string): string {
   const digits = onlyDigits(phone);

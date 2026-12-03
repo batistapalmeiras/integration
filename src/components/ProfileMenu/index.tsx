@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { ModalTitle, useAuthCtx, useMediaQuery, useModal } from 'bp-kit';
+import { firstNameOf, ModalTitle, useAuthCtx, useMediaQuery, useModal } from 'bp-kit';
 // Components
 import { Avatar } from '../Avatar';
 import { SectionItem } from '../SectionShell';
@@ -10,7 +10,6 @@ import { SIDEMENU_MEDIA } from '../Layout/styles';
 // Local
 import { profileSections } from '../../features/access/profileSections';
 import { useUserPhotoUrl } from '../../features/access/useUserPhotoUrl';
-import { firstNameOf } from '../../domain/text';
 import { usePresence } from '../../lib/usePresence';
 import { ROLE_LABELS, UserRole } from '../../types/enums';
 import {

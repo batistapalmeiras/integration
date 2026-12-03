@@ -2,7 +2,7 @@
 import { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { Button, Empty, Skeleton, text, useAuthCtx, useMediaQuery } from 'bp-kit';
+import { Button, Empty, firstNameOf, Skeleton, text, useAuthCtx, useMediaQuery } from 'bp-kit';
 import { ArrowRight } from 'lucide-react';
 // Components
 import { SIDEMENU_MEDIA } from '../../../components/Layout/styles';
@@ -10,12 +10,10 @@ import { PageHeader } from '../../../components/PageHeader';
 import { useNavAreas } from '../../../features/access/useRole';
 import { NAV_ITEMS } from '../../../routes/navigation';
 // Local
-import { firstNameOf } from '../../../domain/text';
+import { SAO_PAULO } from '../../../domain/dates';
 import { EnterArea, Page } from '../styles';
 
 const ProfileIcon = NAV_ITEMS.profile.icon;
-
-const SAO_PAULO = { timeZone: 'America/Sao_Paulo' } as const;
 
 function greeting(): string {
   const hour = Number(new Date().toLocaleString('en-US', { ...SAO_PAULO, hour: 'numeric', hour12: false }));

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 // Libs
-import { Button, Form, ModalActions, ModalTitle, useToast, YesNoPrompt } from 'bp-kit';
+import { Button, firstNameOf, Form, ModalActions, ModalTitle, useToast, YesNoPrompt } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
 import { FilterGroup } from '../../../components/FiltersSheet';
@@ -11,7 +11,6 @@ import { SwitchRow } from '../../../components/SwitchRow';
 // Local
 import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MEMBER_FLAGS, MemberFlag } from '../../../domain/memberFlags';
 import { MemberRecord } from '../../../domain/memberRecords';
-import { firstNameOf } from '../../../domain/text';
 import {
   RecordSection,
   RecordSectionFields,

@@ -1,7 +1,7 @@
 // React
 import { useNavigate, useSearchParams } from 'react-router-dom';
 // Libs
-import { Button, Empty, maskPhone, Skeleton, text, useMediaQuery, useToast } from 'bp-kit';
+import { Button, capitalize, Empty, maskPhone, Skeleton, text, useMediaQuery, useToast } from 'bp-kit';
 import { Copy } from 'lucide-react';
 // Components
 import { ArrowSwitcher } from '../../components/ArrowSwitcher';
@@ -29,8 +29,6 @@ import { BirthdayCard, BirthdayGrid, Detail, MonthButton, MonthTabs, Name, RowBu
 const MONTH_PARAM = 'month';
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1);
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function parseInteger(value: string | null, min: number, max: number): number | null {
   const number = Number(value);
