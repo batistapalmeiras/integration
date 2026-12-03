@@ -6,6 +6,7 @@ import { MARITAL_STATUS_LABELS, MaritalStatus } from '../../../domain/memberReco
 import { baptismAnswer, maritalStatusAnswer } from '../../../domain/signupAnswers';
 import { YES_NO_LABELS, YesNo } from '../../../domain/text';
 import { IntegrationSignupAnswers } from '../../../repositories/publicForms';
+import { choice } from '../../../lib/validation';
 
 export const phoneStepSchema = z.object({
   phone: z.string().min(8, text.validation.required('um WhatsApp válido')),
@@ -25,17 +26,14 @@ export interface SignupFormValues {
 
 const filled = (value: string) => value.trim() !== '';
 
-const choice = (labels: Record<string, string>, message: string) =>
-  z.string().refine((value) => value in labels, message);
-
 export const signupFormSchema = z
   .object({
     name: z.string().min(1, text.validation.required('o nome completo')),
-    baptized: choice(YES_NO_LABELS, 'Selecione uma opção'),
+    baptized: choice(Object.keys(YES_NO_LABELS), 'Selecione uma opção'),
     baptismChurch: z.string(),
     previousChurch: z.string().refine(filled, text.validation.required('a igreja que você frequentava')),
     conversionTestimony: z.string().min(1, text.validation.required('sua experiência de conversão')),
-    maritalStatus: choice(MARITAL_STATUS_LABELS, 'Selecione o estado civil'),
+    maritalStatus: choice(Object.keys(MARITAL_STATUS_LABELS), 'Selecione o estado civil'),
     maritalStatusStory: z.string(),
   })
   .refine((values) => values.baptized !== 'yes' || filled(values.baptismChurch), {

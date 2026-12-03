@@ -3,13 +3,13 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton } from 'bp-kit';
 // Components
-import { NotFound } from '../../../components/NotFound';
 import { NotesPanel } from '../../../components/NotesPanel';
 import { OptionsMenuButton } from '../../../components/OptionsMenu';
 import { DirectSignupFlag } from '../../../components/DirectSignupFlag';
 import { PageHeader } from '../../../components/PageHeader';
 import { StatusPill } from '../../../components/StatusPill';
 // Local
+import { VisitorNotFound } from '../components/VisitorNotFound';
 import { useRole } from '../../../features/access/useRole';
 import { AppRoute } from '../../../routes/paths';
 import { hasRole, INTEGRATION_TEAM_ROLES, UserRole } from '../../../types/enums';
@@ -31,15 +31,7 @@ export function VisitorDetailPage() {
   const { person, loading, error } = detail;
 
   if (loading) return <Skeleton $h="320px" />;
-  if (error || !person)
-    return (
-      <NotFound
-        title="Cadastro não encontrado"
-        description={error ?? ''}
-        backTo={AppRoute.Visitors}
-        backLabel="Voltar para visitantes"
-      />
-    );
+  if (error || !person) return <VisitorNotFound error={error} />;
   if (person.status === 'member') {
     if (role === UserRole.GeneralAdmin) return <Navigate to={`${AppRoute.Members}/${person.id}`} replace />;
     return <Empty title={`${person.name} já é membro`} description="O perfil de membro fica com o Administrador Geral." />;

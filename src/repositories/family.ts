@@ -1,6 +1,6 @@
 // Local
 import { FamilyRelation, FamilyTraits, isFamilyRelation, relationRank } from '../domain/family';
-import { Gender } from '../domain/memberRecords';
+import { Gender, genderOrNull } from '../domain/memberRecords';
 import { byName } from '../domain/text';
 import { supabase } from '../lib/supabase';
 
@@ -16,8 +16,6 @@ export interface FamilyLink {
   relativeId: string;
   relation: FamilyRelation;
 }
-
-const toGender = (value: string | null): Gender | null => (value === 'male' || value === 'female' ? value : null);
 
 interface FamilyRow {
   relation: string;
@@ -36,7 +34,7 @@ function toRelatives(rows: FamilyRow[]): Relative[] {
               id: row.person_id,
               name: row.name,
               relation: row.relation,
-              gender: toGender(row.gender),
+              gender: genderOrNull(row.gender),
               derived: row.derived,
             },
           ]
@@ -83,7 +81,7 @@ export async function listFamilyTraits(): Promise<Record<string, FamilyTraits>> 
   const traits: Record<string, FamilyTraits> = {};
   const traitsOf = (id: string) => (traits[id] ??= { gender: null, spouseId: null, fatherId: null, motherId: null });
   (profiles.data ?? []).forEach((row) => {
-    traitsOf(row.person_id).gender = toGender(row.gender);
+    traitsOf(row.person_id).gender = genderOrNull(row.gender);
   });
   (links.data ?? []).forEach((row) => {
     const entry = traitsOf(row.person_id);

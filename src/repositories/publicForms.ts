@@ -1,5 +1,6 @@
 // Local
 import { supabase } from '../lib/supabase';
+import { Address } from '../types/address';
 
 export interface CohortSchedule {
   cohort_name: string;
@@ -25,19 +26,12 @@ export interface MembershipEligibility {
   lessonsTotal: number;
 }
 
-export interface SavedMembershipAnswers {
+export interface SavedMembershipAnswers extends Address {
   email: string;
   birthDate: string;
   gender: string;
   cpf: string;
   maritalStatus: string;
-  zip: string;
-  street: string;
-  number: string;
-  complement: string;
-  neighborhood: string;
-  city: string;
-  state: string;
   entryType: string;
   baptismChurch: string;
   originChurch: string;
@@ -57,7 +51,7 @@ export interface MembershipInterestCheck extends MembershipEligibility {
   saved: SavedMembershipAnswers;
 }
 
-export interface MembershipFormAnswers {
+export interface MembershipFormAnswers extends Address {
   name: string;
   gender: string;
   cpf: string;
@@ -65,13 +59,6 @@ export interface MembershipFormAnswers {
   maritalStatus: string;
   phone: string;
   email: string;
-  zip: string;
-  street: string;
-  number: string;
-  complement: string;
-  neighborhood: string;
-  city: string;
-  state: string;
   entryType: string;
   baptismChurch: string;
   lastChurch: string;

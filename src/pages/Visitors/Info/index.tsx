@@ -6,11 +6,11 @@ import { Button, LinkButton, Skeleton, Tab } from 'bp-kit';
 import { Check, UserRound } from 'lucide-react';
 // Components
 import { Callout, CalloutContent } from '../../../components/Callout';
-import { NotFound } from '../../../components/NotFound';
 import { DirectSignupFlag } from '../../../components/DirectSignupFlag';
 import { PageHeader } from '../../../components/PageHeader';
 import { PersonPhoto } from '../../../components/PersonPhoto';
 // Local
+import { VisitorNotFound } from '../components/VisitorNotFound';
 import { useRole } from '../../../features/access/useRole';
 import { AppRoute, confirmMemberPath } from '../../../routes/paths';
 import { isDirectSignup } from '../../../domain/origin';
@@ -42,15 +42,7 @@ export function VisitorInfoPage() {
   const memberProfile = records?.memberProfile ?? null;
 
   if (loading) return <Skeleton $h="240px" />;
-  if (error || !person)
-    return (
-      <NotFound
-        title="Cadastro não encontrado"
-        description={error ?? ''}
-        backTo={AppRoute.Visitors}
-        backLabel="Voltar para visitantes"
-      />
-    );
+  if (error || !person) return <VisitorNotFound error={error} />;
 
   const current = tab && tabs.includes(tab) ? tab : tabs[0];
 

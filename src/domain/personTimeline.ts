@@ -5,7 +5,7 @@ import { isDirectSignup } from './origin';
 import { formatDate, timestampDateKey } from './dates';
 import { isFamilyRelation, relationLabel } from './family';
 import { isMemberFlag, MEMBER_FLAG_LABELS } from './memberFlags';
-import { MEMBERSHIP_STATUS_LABELS } from './memberRecords';
+import { genderOrNull, MEMBERSHIP_STATUS_LABELS } from './memberRecords';
 import { actorName, sortTimeline, SYSTEM_ACTOR, TimelineEntry } from './timeline';
 
 interface StatusChangeSource {
@@ -177,11 +177,9 @@ function recordUpdatedLabel(fields: string[], fieldLabel: (column: string) => st
 const membershipStatusName = (status: string | null) =>
   Object.entries(MEMBERSHIP_STATUS_LABELS).find(([key]) => key === status)?.[1] ?? status ?? '';
 
-const toGender = (value: string | null) => (value === 'male' || value === 'female' ? value : null);
-
 function familyRelation(event: MemberEvent): string {
   return event.relation && isFamilyRelation(event.relation)
-    ? relationLabel(event.relation, toGender(event.gender))
+    ? relationLabel(event.relation, genderOrNull(event.gender))
     : 'familiar';
 }
 

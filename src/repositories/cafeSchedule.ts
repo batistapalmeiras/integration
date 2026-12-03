@@ -143,19 +143,18 @@ export async function markCoffeeCanceled(personId: string, actorId?: string): Pr
   });
 }
 
+async function clearCoffeeAttendance(attendanceId: string): Promise<void> {
+  const { error } = await supabase.from('coffee_attendance').update({ attended: false }).eq('id', attendanceId);
+  if (error) throw error;
+}
+
 export async function markCoffeeNotAttended(
   personId: string,
   actorId?: string,
   attendanceId?: string,
   fromStatus: PersonStatus = 'welcome_coffee',
 ): Promise<void> {
-  if (attendanceId) {
-    const { error: attendanceError } = await supabase
-      .from('coffee_attendance')
-      .update({ attended: false })
-      .eq('id', attendanceId);
-    if (attendanceError) throw attendanceError;
-  }
+  if (attendanceId) await clearCoffeeAttendance(attendanceId);
 
   await updatePersonStatus(personId, 'retry_contact', { coffee_retry_used: true, whatsapp_opened_at: null });
   await insertStatusHistory({
@@ -191,11 +190,7 @@ export async function unmarkCoffeePresence(
   fromStatus: PersonStatus,
   actorId?: string,
 ): Promise<void> {
-  const { error: attendanceError } = await supabase
-    .from('coffee_attendance')
-    .update({ attended: false })
-    .eq('id', attendanceId);
-  if (attendanceError) throw attendanceError;
+  await clearCoffeeAttendance(attendanceId);
 
   await updatePersonStatus(personId, 'welcome_coffee', { coffee_retry_used: false });
   await insertStatusHistory({

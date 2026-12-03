@@ -6,9 +6,10 @@ import { TextInput } from 'bp-kit';
 // Components
 import { Hint } from '../FormLayout';
 // Local
-import { useZipLookup, ZipAddress } from './useZipLookup';
+import { ZipAddress } from '../../types/address';
+import { useZipLookup } from './useZipLookup';
 
-export type { ZipAddress } from './useZipLookup';
+export type { ZipAddress } from '../../types/address';
 
 interface Props<T extends FieldValues> {
   control: Control<T>;

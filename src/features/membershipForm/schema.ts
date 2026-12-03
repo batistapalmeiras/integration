@@ -4,9 +4,11 @@ import { z } from 'zod';
 // Local
 import { todayKey } from '../../domain/dates';
 import { MaritalStatus } from '../../domain/memberRecords';
+import { choice } from '../../lib/validation';
+import { Address } from '../../types/address';
 import { ChosenPhoto } from '../memberPhoto';
 
-export type MembershipFormValues = {
+export type MembershipFormValues = Address & {
   name: string;
   gender: 'male' | 'female' | '';
   cpf: string;
@@ -14,13 +16,6 @@ export type MembershipFormValues = {
   maritalStatus: MaritalStatus | '';
   phone: string;
   email: string;
-  zip: string;
-  street: string;
-  number: string;
-  complement: string;
-  neighborhood: string;
-  city: string;
-  state: string;
   entryType: 'baptism' | 'transfer_letter' | 'acclamation' | 'reconciliation' | '';
   baptismChurch: string;
   lastChurch: string;
@@ -66,8 +61,6 @@ export const EMPTY_MEMBERSHIP_FORM: MembershipFormValues = {
 
 const required = (what: string) => z.string().refine((value) => value.trim() !== '', text.validation.required(what));
 const whenFilled = (check: (value: string) => boolean) => (value: string) => value.trim() === '' || check(value);
-const choice = <T extends string>(values: readonly [T, ...T[]], message: string) =>
-  z.string().refine((value) => (values as readonly string[]).includes(value), message);
 
 function pastDate(value: string): boolean {
   return value >= '1900-01-01' && value <= todayKey();

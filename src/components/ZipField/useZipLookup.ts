@@ -4,13 +4,7 @@ import { useEffect, useState } from 'react';
 import { onlyDigits } from 'bp-kit';
 // Local
 import { useLatest } from '../../lib/useLatest';
-
-export interface ZipAddress {
-  street: string;
-  neighborhood: string;
-  city: string;
-  state: string;
-}
+import { ZipAddress } from '../../types/address';
 
 interface ViaCepAddress {
   logradouro?: string;

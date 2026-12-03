@@ -85,6 +85,9 @@ export const toMembershipStatus = keyParser(MEMBERSHIP_STATUS_LABELS, 'Situaçã
 
 export const toGender = optional(keyParser(GENDER_LABELS, 'Sexo'));
 
+export const genderOrNull = (value: string | null): Gender | null =>
+  value === 'male' || value === 'female' ? value : null;
+
 export const toMaritalStatus = optional(keyParser(MARITAL_STATUS_LABELS, 'Estado civil'));
 
 export const canLeavePhoneEmpty = (origin: string | undefined) => origin === 'membership_signup';
