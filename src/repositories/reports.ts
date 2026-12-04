@@ -50,14 +50,20 @@ export async function loadStatusCounts(): Promise<{ counts: StatusCounts; totalC
   return { counts, totalCohorts: cohortsResult.count ?? 0 };
 }
 
+export interface CohortClosure {
+  at: string;
+  by: string | null;
+}
+
 export interface CohortRosterData {
   cohort: CohortRow;
+  closure: CohortClosure | null;
   roster: CohortRosterRow[];
 }
 
 export async function loadCohortRoster(cohortId: string): Promise<CohortRosterData> {
   const [cohortResult, enrollmentsResult, summaryResult, lessonsResult] = await Promise.all([
-    supabase.from('cohorts').select('*').eq('id', cohortId).single(),
+    supabase.from('cohorts').select('*, closer:people!cohorts_closed_by_fkey(name)').eq('id', cohortId).single(),
     supabase.from('enrollments').select('id, person:people(id,name,status)').eq('cohort_id', cohortId),
     supabase.from('enrollment_attendance_summary').select('enrollment_id, lessons_attended').eq('cohort_id', cohortId),
     supabase.from('lessons').select('id').eq('cohort_id', cohortId),
@@ -85,6 +91,7 @@ export async function loadCohortRoster(cohortId: string): Promise<CohortRosterDa
       createdAt: cohortData.created_at,
       enrollmentCount: visible.length,
     },
+    closure: cohortData.closed_at ? { at: cohortData.closed_at, by: cohortData.closer?.name ?? null } : null,
     roster: visible
       .map(({ enrollment, person }) => ({
         enrollmentId: enrollment.id,

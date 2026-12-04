@@ -80,24 +80,38 @@ export type Database = {
       }
       cohorts: {
         Row: {
+          closed_at: string | null
+          closed_by: string | null
           created_at: string
           id: string
           name: string
           status: string
         }
         Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
           created_at?: string
           id?: string
           name: string
           status?: string
         }
         Update: {
+          closed_at?: string | null
+          closed_by?: string | null
           created_at?: string
           id?: string
           name?: string
           status?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cohorts_closed_by_fkey"
+            columns: ["closed_by"]
+            isOneToOne: false
+            referencedRelation: "people"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       consolidations: {
         Row: {

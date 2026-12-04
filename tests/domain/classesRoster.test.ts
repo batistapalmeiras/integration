@@ -1,5 +1,5 @@
 // Local
-import { CohortBoard, cohortsProgress } from '../../src/domain/classesRoster';
+import { CohortBoard, cohortClosureText, cohortsProgress } from '../../src/domain/classesRoster';
 
 const lesson = (id: string, number: number, date: string) => ({ id, cohort_id: 'c1', number, date });
 
@@ -59,5 +59,15 @@ describe('cohortsProgress', () => {
       (p) => p.cohortName,
     );
     expect(names).toEqual(['Turma 12', 'Turma 11']);
+  });
+});
+
+describe('cohortClosureText', () => {
+  it('names the person who closed the cohort', () => {
+    expect(cohortClosureText('2026-12-04T15:00:00Z', 'Ismael')).toBe('04/12/2026 · por Ismael');
+  });
+
+  it('says the system closed it when nobody did', () => {
+    expect(cohortClosureText('2026-12-04T15:00:00Z', null)).toBe('04/12/2026 · pelo sistema');
   });
 });

@@ -1,11 +1,19 @@
 // Local
-import { PersonStatus } from '../types/person';
+import { PersonStatus } from "../types/person";
+import { formatTimestampDate } from "./dates";
 
-export type CohortStatus = 'active' | 'closed';
+export type CohortStatus = "active" | "closed";
 
-export const COHORT_STATUS_LABELS: Record<CohortStatus, string> = { active: 'Ativa', closed: 'Encerrada' };
+export const COHORT_STATUS_LABELS: Record<CohortStatus, string> = {
+  active: "Ativa",
+  closed: "Encerrada",
+};
 
-export const toCohortStatus = (value: string): CohortStatus => (value === 'closed' ? 'closed' : 'active');
+export const cohortClosureText = (at: string, by: string | null): string =>
+  `${formatTimestampDate(at)} · ${by ? `por ${by}` : "pelo sistema"}`;
+
+export const toCohortStatus = (value: string): CohortStatus =>
+  value === "closed" ? "closed" : "active";
 
 interface ActiveCohort {
   id: string;
@@ -39,7 +47,12 @@ export interface EnrollablePerson {
 interface CohortBoardEnrollment {
   id: string;
   cohort_id: string;
-  person: { id: string; name: string; status: string; membership_interest_sent_at: string | null };
+  person: {
+    id: string;
+    name: string;
+    status: string;
+    membership_interest_sent_at: string | null;
+  };
 }
 
 interface CohortBoardAttendance {
@@ -68,18 +81,30 @@ export interface CohortProgress {
 }
 
 const firstDate = (cohort: CohortWithLessons) =>
-  cohort.lessons.reduce((first, lesson) => (lesson.date < first ? lesson.date : first), cohort.lessons[0]?.date ?? '');
+  cohort.lessons.reduce(
+    (first, lesson) => (lesson.date < first ? lesson.date : first),
+    cohort.lessons[0]?.date ?? "",
+  );
 
-export function cohortsProgress(board: CohortBoard, today: string): CohortProgress[] {
+export function cohortsProgress(
+  board: CohortBoard,
+  today: string,
+): CohortProgress[] {
   return [...board.cohorts]
     .sort((a, b) => firstDate(b).localeCompare(firstDate(a)))
     .map((cohort) => {
-      const nextLesson = [...cohort.lessons].sort((a, b) => a.date.localeCompare(b.date)).find((l) => l.date >= today);
+      const nextLesson = [...cohort.lessons]
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .find((l) => l.date >= today);
       return {
         cohortId: cohort.cohort.id,
         cohortName: cohort.cohort.name,
-        nextLesson: nextLesson ? { number: nextLesson.number, date: nextLesson.date } : null,
-        enrolled: board.enrollments.filter((enrollment) => enrollment.cohort_id === cohort.cohort.id).length,
+        nextLesson: nextLesson
+          ? { number: nextLesson.number, date: nextLesson.date }
+          : null,
+        enrolled: board.enrollments.filter(
+          (enrollment) => enrollment.cohort_id === cohort.cohort.id,
+        ).length,
       };
     });
 }

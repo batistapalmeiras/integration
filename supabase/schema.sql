@@ -28,7 +28,9 @@ create table public.cohorts (
   id uuid default gen_random_uuid() not null,
   name text not null,
   status text default 'active'::text not null,
-  created_at timestamp with time zone default now() not null
+  created_at timestamp with time zone default now() not null,
+  closed_at timestamp with time zone,
+  closed_by uuid
 );
 
 create table public.contact_attempts (
@@ -2236,6 +2238,25 @@ end;
 $function$
 ;
 
+CREATE OR REPLACE FUNCTION public.stamp_cohort_closure()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if new.status = 'closed' and old.status is distinct from 'closed' then
+    new.closed_at := now();
+    new.closed_by := (select p.person_id from public.profiles p where p.id = auth.uid());
+  elsif new.status <> 'closed' then
+    new.closed_at := null;
+    new.closed_by := null;
+  end if;
+  return new;
+end;
+$function$
+;
+
 CREATE OR REPLACE FUNCTION public.start_confirmed_member_active()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -2728,6 +2749,8 @@ alter table public.profiles add constraint profiles_person_id_key UNIQUE (person
 
 alter table public.small_groups add constraint small_groups_name_key UNIQUE (name);
 
+alter table public.cohorts add constraint cohorts_closed_by_fkey FOREIGN KEY (closed_by) REFERENCES people(id) ON DELETE SET NULL;
+
 alter table public.cohorts add constraint cohorts_status_check CHECK ((status = ANY (ARRAY['active'::text, 'closed'::text])));
 
 alter table public.contact_attempts add constraint contact_attempts_channel_check CHECK ((channel = ANY (ARRAY['video'::text, 'audio'::text, 'text'::text])));
@@ -2911,6 +2934,8 @@ create view public.membership_alerts with (security_invoker=true) as
      CROSS JOIN LATERAL ( VALUES ('secret_society'::text,s.secret_society,(btrim(regexp_replace(lower(btrim(COALESCE(s.secret_society, ''::text))), '[.!]+$'::text, ''::text)) <> ALL (ARRAY[''::text, 'não'::text, 'nao'::text]))), ('baptism'::text,s.baptism_info,((p.entry_type IS DISTINCT FROM 'baptism'::text) AND (btrim(COALESCE(m.baptism_church, ''::text)) = ''::text) AND (btrim(COALESCE(s.baptism_info, ''::text)) = ''::text)))) alert(code, answer, applies))
      LEFT JOIN membership_alert_resolutions r ON (((r.person_id = p.id) AND (r.code = alert.code))))
   WHERE (alert.applies AND (p.origin <> 'imported'::text) AND (p.status = ANY (ARRAY['membership_pending'::text, 'member'::text])));
+
+CREATE TRIGGER cohorts_stamp_closure BEFORE UPDATE OF status ON public.cohorts FOR EACH ROW EXECUTE FUNCTION stamp_cohort_closure();
 
 CREATE TRIGGER lesson_attendance_events AFTER INSERT OR UPDATE OF attended ON public.lesson_attendance FOR EACH ROW EXECUTE FUNCTION log_lesson_attendance();
 

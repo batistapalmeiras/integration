@@ -1,35 +1,45 @@
 // React
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from "react-router-dom";
 // Libs
-import { Button, Empty, Skeleton, text } from 'bp-kit';
-import { Lock } from 'lucide-react';
+import { Button, Empty, Skeleton, text } from "bp-kit";
+import { Lock } from "lucide-react";
 // Components
-import { PageHeader } from '../../../components/PageHeader';
+import { PageHeader } from "../../../components/PageHeader";
 // Local
-import { CohortStatusPill } from '../../../components/CohortStatusPill';
-import { LessonProgressPill } from '../../../components/LessonProgressPill';
-import { StatusPill } from '../../../components/StatusPill';
-import { Table, TableWrapper, Td, Th, Tr } from '../../../components/Table';
-import { AppRoute } from '../../../routes/paths';
-import { useCohortRoster } from '../hooks';
-import { NameCell, NamePrimary, NameSubtitle } from '../styles';
+import { CohortStatusPill } from "../../../components/CohortStatusPill";
+import { LessonProgressPill } from "../../../components/LessonProgressPill";
+import { StatusPill } from "../../../components/StatusPill";
+import { Table, TableWrapper, Td, Th, Tr } from "../../../components/Table";
+import { cohortClosureText } from "../../../domain/classesRoster";
+import { AppRoute } from "../../../routes/paths";
+import { useCohortRoster } from "../hooks";
+import { NameCell, NamePrimary, NameSubtitle } from "../styles";
 
 export function CohortRosterPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { cohort, roster, loading, error, closeCohort } = useCohortRoster(id ?? '');
+  const { cohort, closure, roster, loading, error, closeCohort } =
+    useCohortRoster(id ?? "");
 
   if (loading) return <Skeleton $h="320px" />;
-  if (error || !cohort) return <Empty title="Turma não encontrada" description={error ?? ''} />;
+  if (error || !cohort)
+    return <Empty title="Turma não encontrada" description={error ?? ""} />;
 
   return (
     <div>
       <PageHeader
         title={cohort.name}
-        subtitle={<CohortStatusPill status={cohort.status} />}
+        subtitle={
+          <CohortStatusPill
+            status={cohort.status}
+            detail={
+              closure ? cohortClosureText(closure.at, closure.by) : undefined
+            }
+          />
+        }
         back
         action={
-          cohort.status === 'active' ? (
+          cohort.status === "active" ? (
             <Button variant="secondary" onClick={closeCohort}>
               <Lock size={16} />
               Encerrar turma
@@ -39,7 +49,10 @@ export function CohortRosterPage() {
       />
 
       {roster.length === 0 ? (
-        <Empty title="Ninguém matriculado" description="Essa turma não teve matrículas." />
+        <Empty
+          title="Ninguém matriculado"
+          description="Essa turma não teve matrículas."
+        />
       ) : (
         <TableWrapper>
           <Table>
@@ -52,7 +65,13 @@ export function CohortRosterPage() {
             </thead>
             <tbody>
               {roster.map((row) => (
-                <Tr key={row.enrollmentId} $clickable onClick={() => navigate(`${AppRoute.Visitors}/${row.personId}`)}>
+                <Tr
+                  key={row.enrollmentId}
+                  $clickable
+                  onClick={() =>
+                    navigate(`${AppRoute.Visitors}/${row.personId}`)
+                  }
+                >
                   <Td $truncate>
                     <NameCell>
                       <NamePrimary title={row.name}>{row.name}</NamePrimary>
@@ -65,7 +84,10 @@ export function CohortRosterPage() {
                     <StatusPill person={row} compact />
                   </Td>
                   <Td $hideOnMobile $shrink>
-                    <LessonProgressPill attended={row.lessonsAttended} total={row.totalLessons}>
+                    <LessonProgressPill
+                      attended={row.lessonsAttended}
+                      total={row.totalLessons}
+                    >
                       {row.lessonsAttended}/{row.totalLessons}
                     </LessonProgressPill>
                   </Td>

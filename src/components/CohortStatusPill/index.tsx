@@ -1,7 +1,17 @@
 // Local
-import { COHORT_STATUS_LABELS, CohortStatus } from '../../domain/classesRoster';
-import { TonePill } from '../StatusPill';
+import { COHORT_STATUS_LABELS, CohortStatus } from "../../domain/classesRoster";
+import { TonePill } from "../StatusPill";
 
-export function CohortStatusPill({ status }: { status: CohortStatus }) {
-  return <TonePill $tone={status === 'active' ? 'success' : 'neutral'}>{COHORT_STATUS_LABELS[status]}</TonePill>;
+interface Props {
+  status: CohortStatus;
+  detail?: string;
+}
+
+export function CohortStatusPill({ status, detail }: Props) {
+  const label = COHORT_STATUS_LABELS[status];
+  return (
+    <TonePill $tone={status === "active" ? "success" : "neutral"}>
+      {detail ? `${label} · ${detail}` : label}
+    </TonePill>
+  );
 }
