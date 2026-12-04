@@ -107,10 +107,7 @@ export function VolunteersPage() {
   const { show: showToast, toast } = useToast();
   const inlineAction = useMediaQuery(theme.media.aboveTablet);
   const [savedModule, setSavedModule] = useState(() => accessModule.load());
-  const [openRoles, setOpenRoles] = useState<UserRole[]>(() => [
-    ...MODULE_GROUPS.map((group) => group.roles[0]),
-    UserRole.Developer,
-  ]);
+  const [openRoles, setOpenRoles] = useState<UserRole[]>(() => MODULE_GROUPS.flatMap((group) => group.roles));
 
   const allowedRoles = assignableRoles(role);
   const actor = { id: user?.id ?? '', role: role ?? '' };

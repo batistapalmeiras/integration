@@ -89,7 +89,9 @@ describe('access control page', () => {
     expect(screen.queryByRole('heading', { name: 'Integração', level: 2 })).not.toBeInTheDocument();
     expect(filter(/^Integração/)).toHaveAttribute('aria-pressed', 'true');
     expect(groupToggle(/^Administradores/)).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('Ninguém por aqui.')).toBeInTheDocument();
+    expect(groupToggle(/^Professores/)).toHaveAttribute('aria-expanded', 'true');
+    expect(groupToggle(/^Equipe de Integração/)).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByText('Ninguém por aqui.')).toHaveLength(2);
   });
 
   it('remembers the module that was chosen', async () => {
