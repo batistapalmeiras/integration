@@ -1,3 +1,6 @@
+// Local
+import { weekDateKeys } from "./dates";
+
 export interface MemberBirthday {
   personId: string;
   name: string;
@@ -8,22 +11,40 @@ export interface MemberBirthday {
 const MAX_AGE = 120;
 const MONTHS = 12;
 
-export const birthdayMonth = (birthDate: string) => Number(birthDate.slice(5, 7));
+export const birthdayMonth = (birthDate: string) =>
+  Number(birthDate.slice(5, 7));
 
-export const shiftMonth = (month: number, step: number) => ((((month - 1 + step) % MONTHS) + MONTHS) % MONTHS) + 1;
+export const shiftMonth = (month: number, step: number) =>
+  ((((month - 1 + step) % MONTHS) + MONTHS) % MONTHS) + 1;
 
 const birthdayDay = (birthDate: string) => Number(birthDate.slice(8, 10));
 
-export function birthdaysInMonth(birthdays: MemberBirthday[], month: number): MemberBirthday[] {
+export function birthdaysInMonth(
+  birthdays: MemberBirthday[],
+  month: number,
+): MemberBirthday[] {
   return birthdays
     .filter((birthday) => birthdayMonth(birthday.birthDate) === month)
-    .sort((a, b) => birthdayDay(a.birthDate) - birthdayDay(b.birthDate) || a.name.localeCompare(b.name, 'pt-BR'));
+    .sort(
+      (a, b) =>
+        birthdayDay(a.birthDate) - birthdayDay(b.birthDate) ||
+        a.name.localeCompare(b.name, "pt-BR"),
+    );
 }
 
-export function upcomingBirthdaysThisMonth(birthdays: MemberBirthday[], today: string): MemberBirthday[] {
-  return birthdaysInMonth(birthdays, birthdayMonth(today)).filter(
-    (birthday) => birthdayDay(birthday.birthDate) >= birthdayDay(today),
-  );
+export function birthdaysInWeek(
+  birthdays: MemberBirthday[],
+  today: string,
+): MemberBirthday[] {
+  const monthDays = weekDateKeys(today).map((dateKey) => dateKey.slice(5));
+  return birthdays
+    .filter((birthday) => monthDays.includes(birthday.birthDate.slice(5)))
+    .sort(
+      (a, b) =>
+        monthDays.indexOf(a.birthDate.slice(5)) -
+          monthDays.indexOf(b.birthDate.slice(5)) ||
+        a.name.localeCompare(b.name, "pt-BR"),
+    );
 }
 
 export function isBirthdayToday(birthDate: string, today: string): boolean {
@@ -35,11 +56,15 @@ export function ageTurning(birthDate: string, year: number): number | null {
   return age > 0 && age <= MAX_AGE ? age : null;
 }
 
-export function birthdayAgeLabel(birthDate: string, year: number, today: string): string | null {
+export function birthdayAgeLabel(
+  birthDate: string,
+  year: number,
+  today: string,
+): string | null {
   const age = ageTurning(birthDate, year);
   if (age === null) return null;
   const passed = `${year}${birthDate.slice(4)}` < today;
-  return `${passed ? 'Completou' : 'Completa'} ${age} anos`;
+  return `${passed ? "Completou" : "Completa"} ${age} anos`;
 }
 
 export function birthdaysListText(
@@ -52,8 +77,8 @@ export function birthdaysListText(
     [
       `${birthday.birthDate.slice(8, 10)}/${birthday.birthDate.slice(5, 7)}`,
       birthday.name,
-      birthday.phone ? formatPhone(birthday.phone) : 'sem celular',
-    ].join(' · '),
+      birthday.phone ? formatPhone(birthday.phone) : "sem celular",
+    ].join(" · "),
   );
-  return [`Aniversariantes de ${monthLabel} de ${year}`, ...lines].join('\n\n');
+  return [`Aniversariantes de ${monthLabel} de ${year}`, ...lines].join("\n\n");
 }

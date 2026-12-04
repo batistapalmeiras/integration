@@ -1,7 +1,7 @@
 // Libs
 import { parseDateKey, toDateKey } from 'bp-kit';
 // Local
-import { isFutureDate, monthsBefore, todayKey } from '../../src/domain/dates';
+import { isFutureDate, monthsBefore, todayKey, weekDateKeys } from '../../src/domain/dates';
 
 describe('date keys', () => {
   it('round-trips a local date through its yyyy-mm-dd key', () => {
@@ -28,5 +28,23 @@ describe('monthsBefore', () => {
 
   it('stops at the last day of a shorter month', () => {
     expect(monthsBefore('2026-05-31', 3)).toBe('2026-02-28');
+  });
+});
+
+describe('weekDateKeys', () => {
+  it('goes from Sunday to Saturday around the given day', () => {
+    expect(weekDateKeys('2026-12-02')).toEqual([
+      '2026-11-29',
+      '2026-11-30',
+      '2026-12-01',
+      '2026-12-02',
+      '2026-12-03',
+      '2026-12-04',
+      '2026-12-05',
+    ]);
+  });
+
+  it('starts on the day itself when it is a Sunday', () => {
+    expect(weekDateKeys('2026-12-06')[0]).toBe('2026-12-06');
   });
 });

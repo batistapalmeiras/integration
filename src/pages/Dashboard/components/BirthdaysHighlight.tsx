@@ -1,19 +1,19 @@
 // Libs
-import { Skeleton, text } from 'bp-kit';
-import { ChevronRight } from 'lucide-react';
+import { Skeleton, text } from "bp-kit";
+import { ChevronRight } from "lucide-react";
 // Components
-import { DateBadge } from '../../../components/DateBadge';
+import { DateBadge } from "../../../components/DateBadge";
 import {
   birthdayAgeLabel,
   birthdayMonth,
   birthdaysInMonth,
+  birthdaysInWeek,
   isBirthdayToday,
   MemberBirthday,
-  upcomingBirthdaysThisMonth,
-} from '../../../domain/birthdays';
-import { monthName, todayKey, weekdayLabel } from '../../../domain/dates';
-import { useMemberBirthdays } from '../../../queries/person';
-import { NAV_ITEMS } from '../../../routes/navigation';
+} from "../../../domain/birthdays";
+import { todayKey, weekdayLabel } from "../../../domain/dates";
+import { useMemberBirthdays } from "../../../queries/person";
+import { NAV_ITEMS } from "../../../routes/navigation";
 // Local
 import {
   AgendaItem,
@@ -25,20 +25,18 @@ import {
   Panel,
   PanelText,
   ViewAllButton,
-} from '../styles';
-
-const UPCOMING_BIRTHDAYS_LIMIT = 5;
+} from "../styles";
 
 function birthdayDetail(birthday: MemberBirthday, today: string): string {
   const day = isBirthdayToday(birthday.birthDate, today)
-    ? 'Hoje'
+    ? "Hoje"
     : weekdayLabel(`${today.slice(0, 4)}${birthday.birthDate.slice(4)}`);
-  const age = birthdayAgeLabel(birthday.birthDate, Number(today.slice(0, 4)), today);
+  const age = birthdayAgeLabel(
+    birthday.birthDate,
+    Number(today.slice(0, 4)),
+    today,
+  );
   return age ? `${day} · ${age.toLowerCase()}` : day;
-}
-
-function birthdaysTitle(today: string): string {
-  return `Aniversariantes de ${monthName(birthdayMonth(today)).toLowerCase()}`;
 }
 
 export function BirthdaysHeading({ area }: { area: string }) {
@@ -48,7 +46,7 @@ export function BirthdaysHeading({ area }: { area: string }) {
 
   return (
     <AreaHeading $area={area}>
-      <PanelTitle id="birthdays-title">{birthdaysTitle(today)}</PanelTitle>
+      <PanelTitle id="birthdays-title">Aniversariantes da semana</PanelTitle>
       {monthTotal > 0 && (
         <ViewAllButton to={NAV_ITEMS.birthdays.path}>
           Ver todos
@@ -62,24 +60,23 @@ export function BirthdaysHeading({ area }: { area: string }) {
 export function BirthdaysHighlight() {
   const { data, loading, error } = useMemberBirthdays();
   const today = todayKey();
-  const month = monthName(birthdayMonth(today)).toLowerCase();
-  const monthTotal = birthdaysInMonth(data ?? [], birthdayMonth(today)).length;
-  const upcoming = upcomingBirthdaysThisMonth(data ?? [], today);
-  const shown = upcoming.slice(0, UPCOMING_BIRTHDAYS_LIMIT);
+  const week = birthdaysInWeek(data ?? [], today);
 
   return (
     <Panel aria-labelledby="birthdays-title">
       {loading && <Skeleton $h="120px" />}
       {!loading && !!error && <PanelText>{text.feedback.loadError}</PanelText>}
-      {!loading && !error && monthTotal === 0 && <PanelText>Nenhum membro faz aniversário em {month}.</PanelText>}
-      {!loading && !error && monthTotal > 0 && upcoming.length === 0 && (
-        <PanelText>Os aniversários de {month} já passaram.</PanelText>
+      {!loading && !error && week.length === 0 && (
+        <PanelText>Nenhum membro faz aniversário esta semana.</PanelText>
       )}
-      {shown.length > 0 && (
+      {week.length > 0 && (
         <AgendaList>
-          {shown.map((birthday) => (
+          {week.map((birthday) => (
             <AgendaItem key={birthday.personId}>
-              <DateBadge date={birthday.birthDate} strong={isBirthdayToday(birthday.birthDate, today)} />
+              <DateBadge
+                date={birthday.birthDate}
+                strong={isBirthdayToday(birthday.birthDate, today)}
+              />
               <span>
                 <AgendaTitle>{birthday.name}</AgendaTitle>
                 <Detail>{birthdayDetail(birthday, today)}</Detail>
