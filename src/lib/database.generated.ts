@@ -1539,15 +1539,6 @@ export type Database = {
           relation: string
         }[]
       }
-      get_makeup_attendance_context: {
-        Args: { p_token: string }
-        Returns: {
-          already_confirmed: boolean
-          cohort_name: string
-          lesson_number: number
-          person_name: string
-        }[]
-      }
       integration_people_years: {
         Args: never
         Returns: {
@@ -1738,10 +1729,6 @@ export type Database = {
           cohort_name: string
           lesson_dates: string[]
         }[]
-      }
-      submit_makeup_attendance: {
-        Args: { p_notes: string; p_token: string }
-        Returns: undefined
       }
       submit_membership_form: {
         Args: {

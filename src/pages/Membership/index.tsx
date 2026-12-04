@@ -13,7 +13,7 @@ import { formatDate } from '../../domain/dates';
 import { useCouncils } from '../../queries/councils';
 import { useMemberPhotoUrls } from '../../queries/memberPhotos';
 import { photoOwnersOf } from '../../repositories/memberPhotos';
-import { AppRoute, COUNCILS_PATH } from '../../routes/paths';
+import { AppRoute } from '../../routes/paths';
 import { UserRole } from '../../types/enums';
 // Local
 import { useRole } from '../../features/access/useRole';
@@ -54,7 +54,7 @@ export function MembershipPage() {
             ? `Conselho Administrativo: ${formatDate(council.meetingDate)}`
             : 'Nenhum Conselho Administrativo criado'}
         </CouncilLabel>
-        <LinkButton icon={<History size={16} />} onClick={() => navigate(COUNCILS_PATH)}>
+        <LinkButton icon={<History size={16} />} onClick={() => navigate(AppRoute.CouncilsHistory)}>
           Histórico
         </LinkButton>
       </CouncilBar>

@@ -14,7 +14,7 @@ import { formatDate } from '../../../domain/dates';
 import { CouncilModal } from '../../../features/councils';
 import { errorMessage } from '../../../lib/queryCache';
 import { useCouncilRoster } from '../../../queries/councils';
-import { AppRoute, COUNCILS_PATH } from '../../../routes/paths';
+import { AppRoute } from '../../../routes/paths';
 import { UserRole } from '../../../types/enums';
 
 export function CouncilRosterPage() {
@@ -50,7 +50,7 @@ export function CouncilRosterPage() {
                 <CouncilModal
                   council={council}
                   close={close}
-                  onDeleted={() => navigate(COUNCILS_PATH, { replace: true })}
+                  onDeleted={() => navigate(AppRoute.CouncilsHistory, { replace: true })}
                 />,
               )
             }

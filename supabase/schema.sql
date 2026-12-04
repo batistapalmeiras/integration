@@ -1075,36 +1075,6 @@ AS $function$
 $function$
 ;
 
-CREATE OR REPLACE FUNCTION public.get_makeup_attendance_context(p_token uuid)
- RETURNS TABLE(person_name text, lesson_number integer, cohort_name text, already_confirmed boolean)
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_person_name text;
-  v_lesson_number int;
-  v_cohort_name text;
-  v_attended boolean;
-begin
-  select p.name, l.number, c.name, la.attended
-    into v_person_name, v_lesson_number, v_cohort_name, v_attended
-    from public.lesson_attendance la
-    join public.enrollments e on e.id = la.enrollment_id
-    join public.people p on p.id = e.person_id
-    join public.lessons l on l.id = la.lesson_id
-    join public.cohorts c on c.id = l.cohort_id
-    where la.id = p_token;
-
-  if v_person_name is null then
-    raise exception 'Link inválido ou expirado.';
-  end if;
-
-  return query select v_person_name, v_lesson_number, v_cohort_name, v_attended;
-end;
-$function$
-;
-
 CREATE OR REPLACE FUNCTION public.guard_automatic_ministry_links()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -2337,25 +2307,6 @@ end;
 $function$
 ;
 
-CREATE OR REPLACE FUNCTION public.submit_makeup_attendance(p_token uuid, p_notes text)
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-begin
-  update public.lesson_attendance set attended = true where id = p_token;
-  if not found then
-    raise exception 'Link inválido ou expirado.';
-  end if;
-
-  insert into public.lesson_makeups (lesson_attendance_id, notes)
-  values (p_token, p_notes)
-  on conflict (lesson_attendance_id) do update set notes = excluded.notes;
-end;
-$function$
-;
-
 CREATE OR REPLACE FUNCTION public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text)
  RETURNS TABLE(lessons_attended integer, lessons_total integer)
  LANGUAGE plpgsql
@@ -3442,10 +3393,6 @@ revoke all on function public.get_family(p_person_id uuid) from public, anon, au
 grant execute on function public.get_family(p_person_id uuid) to authenticated;
 grant execute on function public.get_family(p_person_id uuid) to service_role;
 
-revoke all on function public.get_makeup_attendance_context(p_token uuid) from public, anon, authenticated;
-grant execute on function public.get_makeup_attendance_context(p_token uuid) to anon;
-grant execute on function public.get_makeup_attendance_context(p_token uuid) to authenticated;
-grant execute on function public.get_makeup_attendance_context(p_token uuid) to service_role;
 
 revoke all on function public.guard_automatic_ministry_links() from public, anon, authenticated;
 grant execute on function public.guard_automatic_ministry_links() to service_role;
@@ -3611,10 +3558,6 @@ grant execute on function public.submit_integration_signup(p_phone text, p_atten
 grant execute on function public.submit_integration_signup(p_phone text, p_attending_since text, p_previous_church text, p_baptism_info text, p_conversion_testimony text, p_marital_status_story text) to authenticated;
 grant execute on function public.submit_integration_signup(p_phone text, p_attending_since text, p_previous_church text, p_baptism_info text, p_conversion_testimony text, p_marital_status_story text) to service_role;
 
-revoke all on function public.submit_makeup_attendance(p_token uuid, p_notes text) from public, anon, authenticated;
-grant execute on function public.submit_makeup_attendance(p_token uuid, p_notes text) to anon;
-grant execute on function public.submit_makeup_attendance(p_token uuid, p_notes text) to authenticated;
-grant execute on function public.submit_makeup_attendance(p_token uuid, p_notes text) to service_role;
 
 revoke all on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) from public, anon, authenticated;
 grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to anon;

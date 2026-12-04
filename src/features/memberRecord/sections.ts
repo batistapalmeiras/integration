@@ -132,4 +132,9 @@ const FIELD_LABELS: Record<string, string> = Object.fromEntries(
   MEMBER_RECORD_SECTIONS.flatMap((section) => section.fields.map((field) => [field.name, field.label])),
 );
 
-export const recordFieldLabel = (column: string): string => FIELD_LABELS[camelCase(column)] ?? column;
+const COLUMN_LABELS: Record<string, string> = {
+  registration_confirmed_at: 'Cadastro confirmado',
+};
+
+export const recordFieldLabel = (column: string): string =>
+  COLUMN_LABELS[column] ?? FIELD_LABELS[camelCase(column)] ?? column;

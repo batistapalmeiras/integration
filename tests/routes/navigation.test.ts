@@ -1,6 +1,6 @@
 // Local
 import { activeNavPath, findNavArea, isTabPath, INTEGRATION_TEAM_NAV_AREAS, GENERAL_ADMIN_NAV_AREAS } from '../../src/routes/navigation';
-import { AppRoute, COUNCILS_PATH } from '../../src/routes/paths';
+import { AppRoute } from '../../src/routes/paths';
 
 describe('general admin modules', () => {
   it('finds the module of each module tab', () => {
@@ -63,7 +63,7 @@ describe('menu areas', () => {
 
   it('keeps the report screens apart from the reports tab, so they open with a back arrow', () => {
     expect(isTabPath(AppRoute.Reports, AppRoute.Reports)).toBe(true);
-    expect(isTabPath(COUNCILS_PATH, AppRoute.Reports)).toBe(false);
-    expect(findNavArea(GENERAL_ADMIN_NAV_AREAS, COUNCILS_PATH)).toBeUndefined();
+    expect(isTabPath(AppRoute.CouncilsHistory, AppRoute.Reports)).toBe(false);
+    expect(findNavArea(GENERAL_ADMIN_NAV_AREAS, AppRoute.CouncilsHistory)).toBeUndefined();
   });
 });

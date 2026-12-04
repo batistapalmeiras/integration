@@ -23,6 +23,7 @@ export enum AppRoute {
   Consolidation = '/consolidacao',
   ConsolidationHistory = '/consolidacao/historico',
   Membership = '/conselho',
+  CouncilsHistory = '/conselho/historico',
   CommunityGroups = '/comunidade',
   Ministries = '/comunidade/ministerios',
   SmallGroups = '/comunidade/pgs',
@@ -55,9 +56,8 @@ export const coffeeRosterPath = (eventId: string) => `${AppRoute.CoffeeHistory}/
 
 export const cohortRosterPath = (cohortId: string) => `${AppRoute.ClassesHistory}/${cohortId}`;
 
-export const COUNCILS_PATH = `${AppRoute.Reports}/conselhos-administrativos`;
 
-export const councilPath = (councilId: string) => `${COUNCILS_PATH}/${councilId}`;
+export const councilPath = (councilId: string) => `${AppRoute.CouncilsHistory}/${councilId}`;
 
 const ENTITY_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

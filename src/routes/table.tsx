@@ -52,7 +52,7 @@ import {
   ViewRolePage,
   VolunteersPage,
 } from './pages';
-import { AppRoute, COUNCILS_PATH, isEntityId } from './paths';
+import { AppRoute, isEntityId } from './paths';
 
 export interface RouteTarget {
   element: ReactNode;
@@ -173,8 +173,8 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   { path: `${AppRoute.Forms}/*`, element: <FormsRoutes />, roles: GENERAL_ADMIN, backShell: isFormsDetail },
 
   { path: AppRoute.Reports, element: <ReportsPage />, roles: LEADERSHIP_ROLES },
-  { path: COUNCILS_PATH, element: <CouncilsPage />, roles: LEADERSHIP_ROLES, backShell: true },
-  { path: `${COUNCILS_PATH}/:id`, element: <CouncilRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
+  { path: AppRoute.CouncilsHistory, element: <CouncilsPage />, roles: LEADERSHIP_ROLES, backShell: true },
+  { path: `${AppRoute.CouncilsHistory}/:id`, element: <CouncilRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
 ];
 
 function targetOf(pathname: string): RouteTarget | undefined {
