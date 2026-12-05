@@ -73,16 +73,6 @@ describe('neighborhood map page', () => {
     ).toBeInTheDocument();
   });
 
-  it('says how many neighborhoods have no position on the map yet', async () => {
-    vi.mocked(listMemberAddresses).mockResolvedValue([
-      address('Belo Horizonte', 'Palmeiras'),
-      address('Cidade Nova do Sul', 'Bairro Sem Posição'),
-    ]);
-    renderMap();
-
-    expect(await screen.findByText('1 fora do mapa')).toBeInTheDocument();
-  });
-
   it('fills the screen with the map and a bairros sheet that opens upwards on phone and tablet', async () => {
     googleMaps.key = 'test-key';
     Element.prototype.scrollIntoView = vi.fn();

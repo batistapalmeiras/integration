@@ -39,7 +39,6 @@ export function NeighborhoodMapPage() {
       }),
     [summary.neighborhoods],
   );
-  const withoutPosition = summary.neighborhoods.length - places.length;
   const select = useCallback((key: string) => setSelectedKey(key), []);
 
   const unavailable =
@@ -94,7 +93,6 @@ export function NeighborhoodMapPage() {
           <BadgeRow>
             <TextBadge>{`${summary.neighborhoods.length} bairros`}</TextBadge>
             {summary.withoutNeighborhood > 0 && <TextBadge>{`${summary.withoutNeighborhood} sem bairro`}</TextBadge>}
-            {withoutPosition > 0 && <TextBadge>{`${withoutPosition} fora do mapa`}</TextBadge>}
           </BadgeRow>
 
           {unavailable && <InfoBox variant="warning">{unavailable}</InfoBox>}

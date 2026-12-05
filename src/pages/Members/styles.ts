@@ -104,7 +104,7 @@ export const TopBar = styled.div<{ $scrolled: boolean }>`
   }
 
   @media ${({ theme }) => theme.media.aboveMobile} {
-    margin-top: calc(-1 * ${({ theme }) => theme.spacing.xl});
+    margin-top: 0;
     padding-top: ${({ theme }) => theme.spacing.sm};
   }
 `;
@@ -233,8 +233,4 @@ export const CountActions = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
-`;
-
-export const ModalListBleed = styled.div`
-  margin-inline: calc(${({ theme }) => theme.spacing.md} - var(--modal-x, 32px));
 `;

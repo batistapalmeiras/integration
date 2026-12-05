@@ -3,7 +3,6 @@ import {
   answerConsolidation,
   listConsolidationHistory,
   listConsolidationQueue,
-  listConsolidationStates,
   redirectConsolidation,
 } from '../../src/repositories/consolidations';
 
@@ -135,12 +134,6 @@ describe('listConsolidationHistory', () => {
         outcome: 'consolidated',
       },
     ]);
-  });
-});
-
-describe('listConsolidationStates', () => {
-  it('marks each person, and an overdue one wins over an in progress one', async () => {
-    expect(await listConsolidationStates()).toEqual({ p1: 'in_progress', p2: 'overdue', p3: 'in_progress' });
   });
 });
 

@@ -31,10 +31,11 @@ interface Props {
   title?: string;
   items?: SectionItem[];
   switcher?: boolean;
+  wide?: boolean;
   children: ReactNode;
 }
 
-export function SectionShell({ title = '', items = [], switcher = false, children }: Props) {
+export function SectionShell({ title = '', items = [], switcher = false, wide = false, children }: Props) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const flowPath = useFlowPath();
@@ -53,7 +54,9 @@ export function SectionShell({ title = '', items = [], switcher = false, childre
           <HeaderActionSlot ref={setActionSlot} />
         </Header>
         {items.length === 0 ? (
-          <Content $menu={false}>{children}</Content>
+          <Content $menu={false} $wide={wide}>
+            {children}
+          </Content>
         ) : desktop ? (
           <>
             <SectionMenu>

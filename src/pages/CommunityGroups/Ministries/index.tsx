@@ -36,7 +36,7 @@ export function MinistriesPage() {
         </BadgeRow>
       }
       onAdd={add}
-      onRowClick={(id) => navigate(`${AppRoute.CommunityGroups}/ministerios/${id}`)}
+      onRowClick={(id) => navigate(`${AppRoute.Ministries}/${id}`)}
     />
   );
 }

@@ -45,7 +45,6 @@ import {
   ProfilePage,
   ReportsPage,
   SmallGroupsPage,
-  StoreRoutes,
   VisitorDetailPage,
   VisitorInfoPage,
   ArchivedVisitorsPage,
@@ -60,6 +59,7 @@ export interface RouteTarget {
   roles?: UserRole[];
   standalone?: boolean;
   backShell?: boolean | ((pathname: string) => boolean);
+  wide?: boolean;
 }
 
 export interface RouteDefinition extends RouteTarget {
@@ -116,7 +116,12 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   },
 
   { path: `${AppRoute.Visitors}/*`, ...VISITORS_LIST },
-  { path: AppRoute.ArchivedVisitors, element: <ArchivedVisitorsPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
+  {
+    path: AppRoute.ArchivedVisitors,
+    element: <ArchivedVisitorsPage />,
+    roles: INTEGRATION_TEAM_ROLES,
+    backShell: true,
+  },
   {
     path: `${AppRoute.Visitors}/:id`,
     element: <VisitorDetailPage />,
@@ -127,12 +132,22 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   { path: `${AppRoute.Visitors}/:id/detalhes`, element: <VisitorInfoPage />, roles: STAFF_ROLES, backShell: true },
   { path: `${AppRoute.Coffee}/*`, element: <CoffeePage />, roles: INTEGRATION_TEAM_ROLES },
   { path: AppRoute.CoffeeHistory, element: <CoffeeHistoryPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
-  { path: `${AppRoute.CoffeeHistory}/:id`, element: <CoffeeRosterPage />, roles: INTEGRATION_TEAM_ROLES, backShell: true },
+  {
+    path: `${AppRoute.CoffeeHistory}/:id`,
+    element: <CoffeeRosterPage />,
+    roles: INTEGRATION_TEAM_ROLES,
+    backShell: true,
+  },
   { path: AppRoute.Classes, element: <ClassesPage />, roles: TEACHING_ROLES },
   { path: AppRoute.ClassesHistory, element: <CohortsListPage />, roles: LEADERSHIP_ROLES, backShell: true },
   { path: `${AppRoute.ClassesHistory}/:id`, element: <CohortRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
   { path: AppRoute.Membership, element: <MembershipPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Membership}/:id/confirmar`, element: <ConfirmMemberPage />, roles: GENERAL_ADMIN, backShell: true },
+  {
+    path: `${AppRoute.Membership}/:id/confirmar`,
+    element: <ConfirmMemberPage />,
+    roles: GENERAL_ADMIN,
+    backShell: true,
+  },
 
   { path: `${AppRoute.Members}/*`, module: CHURCH, ...MEMBERS_LIST },
   { path: AppRoute.Birthdays, module: CHURCH, element: <BirthdaysPage />, roles: GENERAL_ADMIN },
@@ -142,6 +157,7 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
     element: <NeighborhoodMapPage />,
     roles: GENERAL_ADMIN,
     backShell: true,
+    wide: true,
   },
   { path: AppRoute.Consolidation, module: CHURCH, element: <ConsolidationPage />, roles: GENERAL_ADMIN },
   {
@@ -170,14 +186,20 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   { path: AppRoute.Ministries, module: CHURCH, element: <MinistriesPage />, roles: GENERAL_ADMIN },
   { path: AppRoute.SmallGroups, module: CHURCH, element: <SmallGroupsPage />, roles: GENERAL_ADMIN },
   {
-    path: `${AppRoute.CommunityGroups}/:type/:id`,
+    path: `${AppRoute.SmallGroups}/:id`,
     module: CHURCH,
-    element: <CommunityGroupDetailPage />,
+    element: <CommunityGroupDetailPage type="pgs" />,
+    roles: GENERAL_ADMIN,
+    backShell: true,
+  },
+  {
+    path: `${AppRoute.Ministries}/:id`,
+    module: CHURCH,
+    element: <CommunityGroupDetailPage type="ministerios" />,
     roles: GENERAL_ADMIN,
     backShell: true,
   },
   { path: AppRoute.Volunteers, module: CHURCH, element: <VolunteersPage />, roles: LEADERSHIP_ROLES },
-  { path: `${AppRoute.Store}/*`, module: CHURCH, element: <StoreRoutes />, roles: GENERAL_ADMIN, backShell: true },
   { path: `${AppRoute.Forms}/*`, element: <FormsRoutes />, roles: GENERAL_ADMIN, backShell: isFormsDetail },
 
   { path: AppRoute.Reports, element: <ReportsPage />, roles: LEADERSHIP_ROLES },
@@ -195,6 +217,10 @@ function targetOf(pathname: string): RouteTarget | undefined {
 export function hasBackShell(pathname: string): boolean {
   const flag = targetOf(pathname)?.backShell;
   return typeof flag === 'function' ? flag(pathname) : !!flag;
+}
+
+export function isWide(pathname: string): boolean {
+  return !!targetOf(pathname)?.wide;
 }
 
 export function isStandalone(pathname: string): boolean {

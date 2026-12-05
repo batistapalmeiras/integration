@@ -1,7 +1,7 @@
 // React
 import { useState } from 'react';
 // Libs
-import { ChipGroup, MultiSelect, RawSelect, SegmentedControl } from 'bp-kit';
+import { ChipGroup, MultiSelect, SegmentedControl } from 'bp-kit';
 // Components
 import { FilterGroup, FiltersSheet } from '../../../components/FiltersSheet';
 import { SwitchRow } from '../../../components/SwitchRow';
@@ -18,7 +18,6 @@ import {
 import { MISSING_COMMUNITY_LABELS } from '../../../domain/missingCommunity';
 import { pickKeys } from '../../../lib/useListParams';
 import { REGISTRATION_FILTER_LABELS } from '../../../domain/registrationCampaign';
-import { useNeighborhoodSummary } from '../../../queries/neighborhoods';
 import { DEFAULT_MEMBER_FILTERS, filtersFor, isDefaultMemberFilters, MemberFilters } from '../filters';
 import {
   GENDER_LABELS,
@@ -53,10 +52,6 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
   const [draftGrouping, setDraftGrouping] = useState(grouping);
   const [draft, setDraft] = useState(filters);
   const coupled = draftGrouping === 'couple';
-  const { summary } = useNeighborhoodSummary();
-  const neighborhoods = [...summary.neighborhoods].sort((a, b) =>
-    a.neighborhood.localeCompare(b.neighborhood, 'pt-BR'),
-  );
   const registration = draft.registration.length === 1 ? draft.registration[0] : ALL_REGISTRATIONS;
   const flagHints = coupled ? COUPLE_FLAG_FILTER_HINTS : MEMBER_FLAG_FILTER_HINTS;
 
@@ -123,21 +118,6 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
               value={registration}
               onChange={(value) => change('registration', pickKeys([value], REGISTRATION_FILTER_LABELS))}
             />
-          </FilterGroup>
-
-          <FilterGroup title="Bairro">
-            <RawSelect
-              aria-label="Bairro"
-              value={draft.neighborhood[0] ?? ''}
-              onChange={(event) => change('neighborhood', event.target.value ? [event.target.value] : [])}
-            >
-              <option value="">Todos os bairros</option>
-              {neighborhoods.map((stat) => (
-                <option key={stat.key} value={stat.key}>
-                  {stat.neighborhood}
-                </option>
-              ))}
-            </RawSelect>
           </FilterGroup>
 
           <FilterGroup title="Comunidade">

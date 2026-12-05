@@ -97,15 +97,18 @@ export const SwitcherLink = styled(Link)<{ $active: boolean }>`
     color 0.15s;
 `;
 
-export const Content = styled.div<{ $menu: boolean }>`
+export const Content = styled.div<{ $menu: boolean; $wide?: boolean }>`
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
   padding: ${({ theme }) => theme.spacing.lg} ${({ theme }) => theme.spacing.base};
 
   @media ${SIDEMENU_MEDIA} {
-    ${({ $menu }) => ($menu ? `margin-left: ${SIDEMENU_OFFSET};` : 'width: 100%; max-width: 1280px; margin: 0 auto;')}
-    padding: ${({ theme }) => theme.spacing.xl} 48px;
+    ${({ $menu, $wide }) => {
+      if ($menu) return `margin-left: ${SIDEMENU_OFFSET};`;
+      return $wide ? 'width: 100%;' : 'width: 100%; max-width: 1280px; margin: 0 auto;';
+    }}
+    padding: ${({ theme, $wide }) => ($wide ? theme.spacing.sm : theme.spacing.xl)} 48px ${({ theme }) => theme.spacing.xl};
   }
 `;
 

@@ -1,5 +1,4 @@
 // Components
-import { ConsolidationPill } from '../../../components/ConsolidationPill';
 import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../components/MemberPhoto';
 import { TonePill } from '../../../components/StatusPill';
 // Local
@@ -39,7 +38,6 @@ export function MemberTileContent({ member, photoUrl, interactive = false }: Ent
       </PhotoFrame>
       <MemberCardName>{member.name}</MemberCardName>
       <StatusPill member={member} />
-      {member.consolidation && <ConsolidationPill state={member.consolidation} />}
     </>
   );
 }

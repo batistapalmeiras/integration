@@ -7,13 +7,6 @@ import { DEFAULT_MEMBER_FILTERS, NO_MEMBER_FILTERS } from '../../../src/pages/Me
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/neighborhoods', () => ({
-  listMemberAddresses: vi.fn(async () => [
-    { city: 'Belo Horizonte', neighborhood: 'Palmeiras' },
-    { city: 'Belo Horizonte', neighborhood: 'Buritis' },
-  ]),
-}));
-
 describe('members filters modal', () => {
   it('filters the members the general admin flagged as absent', async () => {
     const onApply = vi.fn();
@@ -163,28 +156,6 @@ describe('members filters modal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
 
     expect(onApply).toHaveBeenCalledWith('individual', { ...NO_MEMBER_FILTERS, registration: ['pending'] });
-  });
-
-  it('filters by neighborhood from the select', async () => {
-    const onApply = vi.fn();
-    renderScreen(
-      <MembersFiltersModal
-        close={vi.fn()}
-        grouping="individual"
-        couplesAllowed
-        filters={NO_MEMBER_FILTERS}
-        onApply={onApply}
-      />,
-      { role: UserRole.GeneralAdmin },
-    );
-
-    await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Bairro' }), 'Buritis');
-    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
-
-    expect(onApply).toHaveBeenCalledWith('individual', {
-      ...NO_MEMBER_FILTERS,
-      neighborhood: ['belo-horizonte-buritis'],
-    });
   });
 
   it('picks the member status with chips, any number of them', async () => {

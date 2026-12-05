@@ -50,8 +50,8 @@ import { LeaderList, NameCell, Stack } from '../styles';
 
 type GroupType = 'ministerios' | 'pgs';
 
-export function CommunityGroupDetailPage() {
-  const { type, id } = useParams<{ type: GroupType; id: string }>();
+export function CommunityGroupDetailPage({ type }: { type: GroupType }) {
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { open, close, modal } = useModal('drawer');
   const { show: showToast, toast } = useToast();

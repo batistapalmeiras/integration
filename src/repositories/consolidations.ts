@@ -4,8 +4,6 @@ import {
   ConsolidationItem,
   ConsolidationKind,
   ConsolidationRecord,
-  ConsolidationState,
-  consolidationStateOf,
   toConsolidationKind,
   toConsolidationOutcome,
 } from '../domain/consolidation';
@@ -73,17 +71,6 @@ export async function listConsolidationHistory(): Promise<ConsolidationRecord[]>
       },
     ];
   });
-}
-
-export async function listConsolidationStates(): Promise<Record<string, ConsolidationState>> {
-  const { data, error } = await supabase.from('consolidation_queue').select('person_id, overdue');
-  if (error) throw error;
-  const states: Record<string, ConsolidationState> = {};
-  data.forEach((row) => {
-    if (!row.person_id || states[row.person_id] === 'overdue') return;
-    states[row.person_id] = consolidationStateOf(!!row.overdue);
-  });
-  return states;
 }
 
 export async function answerConsolidation(id: string, answer: ConsolidationAnswer): Promise<void> {

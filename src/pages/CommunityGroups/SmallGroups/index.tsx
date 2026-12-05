@@ -35,7 +35,7 @@ export function SmallGroupsPage() {
         </BadgeRow>
       }
       onAdd={add}
-      onRowClick={(id) => navigate(`${AppRoute.CommunityGroups}/pgs/${id}`)}
+      onRowClick={(id) => navigate(`${AppRoute.SmallGroups}/${id}`)}
     />
   );
 }

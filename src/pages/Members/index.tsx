@@ -15,7 +15,7 @@ import {
   useMediaQuery,
   useModal,
 } from 'bp-kit';
-import { ArrowUpDown, ListOrdered, MapPin, SlidersHorizontal, Users, X } from 'lucide-react';
+import { ArrowUpDown, MapPin, SlidersHorizontal, Users, X } from 'lucide-react';
 // Components
 import { CountBadge } from '../../components/CountBadge';
 import { CountRow } from '../../components/CountRow';
@@ -35,7 +35,6 @@ import { fullRowsPageSize, useGridColumns } from '../../lib/useGridColumns';
 import { CoupleCards, MemberTileContent } from './components/MemberEntries';
 import { MembersFiltersModal } from './components/MembersFiltersModal';
 import { MembersTopBar } from './components/MembersTopBar';
-import { NeighborhoodsModal } from './components/NeighborhoodsModal';
 import { useMembers } from './hooks/useMembers';
 import { MEMBER_SORT_OPTIONS } from './sort';
 import { CountActions, CountGroup, MemberCard, FloatingAction, FloatingActions, FloatingActionsClearance, MemberGrid } from './styles';
@@ -101,9 +100,6 @@ export function MembersPage() {
   const filterNeighborhood = (key: string | undefined) =>
     setFilters(grouping, { ...filters, neighborhood: key ? [key] : [] });
 
-  const openNeighborhoods = () =>
-    open(<NeighborhoodsModal close={close} selectedKey={filters.neighborhood[0]} onSelect={filterNeighborhood} />);
-
   return (
     <div>
       {withTopBar ? (
@@ -153,16 +149,10 @@ export function MembersPage() {
           </CountGroup>
           <CountActions>
             {canOpenRecord && !mobile && (
-              <>
-                <Button variant="secondary" size="sm" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
-                  <MapPin size={16} />
-                  Ver no mapa
-                </Button>
-                <Button variant="secondary" size="sm" onClick={openNeighborhoods}>
-                  <ListOrdered size={16} />
-                  Ver bairros
-                </Button>
-              </>
+              <Button variant="secondary" size="sm" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
+                <MapPin size={16} />
+                Ver no mapa
+              </Button>
             )}
             <Button variant="secondary" size="sm" aria-label="Ordenar" onClick={() => setSorting(true)}>
               <ArrowUpDown size={16} />
@@ -227,10 +217,6 @@ export function MembersPage() {
           <FloatingAction type="button" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
             <MapPin size={16} aria-hidden="true" />
             Ver no mapa
-          </FloatingAction>
-          <FloatingAction type="button" onClick={openNeighborhoods}>
-            <ListOrdered size={16} aria-hidden="true" />
-            Ver bairros
           </FloatingAction>
         </FloatingActions>
       )}

@@ -4,10 +4,10 @@ import { ReactNode } from 'react';
 import { BackArrowHiddenContext } from '../Layout/backArrow';
 import { SectionShell } from '../SectionShell';
 
-export function BackShell({ children }: { children: ReactNode }) {
+export function BackShell({ wide = false, children }: { wide?: boolean; children: ReactNode }) {
   return (
     <BackArrowHiddenContext.Provider value>
-      <SectionShell>{children}</SectionShell>
+      <SectionShell wide={wide}>{children}</SectionShell>
     </BackArrowHiddenContext.Provider>
   );
 }

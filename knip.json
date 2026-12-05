@@ -8,7 +8,6 @@
     "tests/**/*.{ts,tsx}"
   ],
   "ignore": [
-    "src/lib/database.generated.ts",
-    "src/pages/Store/Public/**"
+    "src/lib/database.generated.ts"
   ]
 }

@@ -89,7 +89,6 @@ const row = (id: string, name: string, registrationConfirmed: boolean): MemberRo
   membership_status: 'active',
   photo: null,
   flags: [],
-  consolidation: null,
   birthDate: null,
   gender: null,
   maritalStatus: null,

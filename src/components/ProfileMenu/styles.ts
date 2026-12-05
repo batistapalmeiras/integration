@@ -40,11 +40,6 @@ export const TriggerName = styled.span`
   }
 `;
 
-export const ModalBody = styled.div`
-  --menu-inset: 0px;
-  --menu-identity-top: 0px;
-`;
-
 export const POPOVER_EXIT_MS = 120;
 
 const popIn = keyframes`
@@ -128,6 +123,17 @@ export const Divider = styled.hr`
   margin: 0;
   border: 0;
   border-top: 1px solid ${({ theme }) => theme.colors.hairline};
+`;
+
+export const LogoutAction = styled.div`
+  padding-top: ${({ theme }) => theme.spacing.lg};
+`;
+
+export const SheetActions = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.sm};
+  padding-top: ${({ theme }) => theme.spacing.lg};
 `;
 
 export const Item = styled.button`

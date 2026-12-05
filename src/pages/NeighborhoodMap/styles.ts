@@ -7,7 +7,7 @@ export const MapLayout = styled.div<{ $withMap: boolean }>`
   gap: ${({ theme }) => theme.spacing.md};
 
   @media ${({ theme }) => theme.media.aboveTablet} {
-    grid-template-columns: ${({ $withMap }) => ($withMap ? 'minmax(0, 1fr) 380px' : 'minmax(0, 1fr)')};
+    grid-template-columns: ${({ $withMap }) => ($withMap ? 'minmax(0, 2fr) minmax(0, 1fr)' : 'minmax(0, 1fr)')};
     height: calc(100vh - 220px);
     min-height: 420px;
   }

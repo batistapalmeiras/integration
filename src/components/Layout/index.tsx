@@ -7,16 +7,9 @@ import { ChevronDown, ChevronLeft } from 'lucide-react';
 import logo from '../../assets/palmeiras-horizontal-verde.png';
 import { BackShell } from '../BackShell';
 import { ProfileMenu } from '../ProfileMenu';
-import {
-  activeNavPath,
-  areaItems,
-  findNavArea,
-  isTabPath,
-  NAV_ITEMS,
-  NavItem,
-} from '../../routes/navigation';
+import { activeNavPath, areaItems, findNavArea, isTabPath, NAV_ITEMS, NavItem } from '../../routes/navigation';
 import { useNavAreas } from '../../features/access/useRole';
-import { hasBackShell, isStandalone } from '../../routes/table';
+import { hasBackShell, isStandalone, isWide } from '../../routes/table';
 import { homeRouteFor } from '../../routes/HomeRedirect';
 import { AppRoute } from '../../routes/paths';
 import { useHideOnScroll } from '../../lib/useHideOnScroll';
@@ -119,7 +112,7 @@ export function Layout({ children }: ILayoutProps) {
   if (standalone) {
     return (
       <FlowContext.Provider value={flowPath}>
-        {hasBackShell(pathname) ? <BackShell>{children}</BackShell> : children}
+        {hasBackShell(pathname) ? <BackShell wide={isWide(pathname)}>{children}</BackShell> : children}
       </FlowContext.Provider>
     );
   }

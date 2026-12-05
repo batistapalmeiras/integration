@@ -89,24 +89,27 @@ describe('profile menu on desktop', () => {
 });
 
 describe('profile menu on phones', () => {
-  beforeEach(() => setDesktop(false));
+  beforeEach(() => {
+    setDesktop(false);
+    window.scrollTo = vi.fn();
+  });
 
-  it('opens a full screen dialog with the name, the role and the profile sections', async () => {
+  it('opens a bottom sheet with the name, the role and the profile sections', async () => {
     renderScreen(<ProfileMenu />, { role: UserRole.IntegrationTeam });
     await userEvent.click(trigger());
 
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toHaveTextContent('Ana');
-    expect(dialog).toHaveTextContent('Equipe de Integração');
+    expect(screen.getByText('Minha conta')).toBeInTheDocument();
+    expect(screen.getAllByText('Ana')).toHaveLength(2);
+    expect(screen.getByText('Equipe de Integração')).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Meus dados' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitem', { name: 'Sair' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sair' })).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
 
     await userEvent.click(screen.getByRole('button', { name: 'Fechar' }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText('Minha conta')).not.toBeInTheDocument();
   });
 
-  it('opens the section and closes the dialog', async () => {
+  it('opens the section and closes the sheet', async () => {
     renderScreen(
       <>
         <ProfileMenu />
@@ -118,6 +121,25 @@ describe('profile menu on phones', () => {
     await userEvent.click(screen.getByRole('menuitem', { name: 'Meus dados' }));
 
     expect(screen.getByText(`at:${profilePath('user-1')}`)).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText('Minha conta')).not.toBeInTheDocument();
+  });
+
+  it('asks before signing out and only signs out after the confirmation', async () => {
+    const logout = vi.fn(async () => undefined);
+    renderScreen(<ProfileMenu />, { role: UserRole.IntegrationTeam, auth: { logout } });
+    await userEvent.click(trigger());
+    await userEvent.click(screen.getByRole('button', { name: 'Sair' }));
+
+    expect(screen.getByText('Sair da conta?')).toBeInTheDocument();
+    expect(logout).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Voltar' }));
+    expect(logout).not.toHaveBeenCalled();
+
+    await userEvent.click(trigger());
+    await userEvent.click(screen.getByRole('button', { name: 'Sair' }));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Sair' }).at(-1)!);
+
+    expect(logout).toHaveBeenCalledTimes(1);
   });
 });

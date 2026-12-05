@@ -10,7 +10,6 @@ const member = (overrides: Partial<MemberRow>): MemberRow => ({
   membership_status: 'active',
   photo: null,
   flags: [],
-  consolidation: null,
   birthDate: null,
   gender: null,
   maritalStatus: null,
