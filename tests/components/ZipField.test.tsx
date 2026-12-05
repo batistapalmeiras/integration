@@ -61,4 +61,20 @@ describe('zip field', () => {
 
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it('looks the original zip up again when it is typed back after another one', async () => {
+    respond({ logradouro: 'Rua Júlio de Castilho', bairro: 'Cinquentenário', localidade: 'Belo Horizonte', uf: 'MG' });
+    const onAddress = vi.fn();
+    renderScreen(<Harness onAddress={onAddress} initial="30570-080" />);
+    const input = screen.getByPlaceholderText('00000-000');
+
+    await userEvent.clear(input);
+    await userEvent.type(input, '30570081');
+    await waitFor(() => expect(onAddress).toHaveBeenCalledTimes(1));
+    await userEvent.clear(input);
+    await userEvent.type(input, '30570080');
+
+    await waitFor(() => expect(onAddress).toHaveBeenCalledTimes(2));
+    expect(fetch).toHaveBeenLastCalledWith('https://viacep.com.br/ws/30570080/json/', expect.anything());
+  });
 });

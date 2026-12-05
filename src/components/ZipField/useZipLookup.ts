@@ -17,9 +17,11 @@ interface ViaCepAddress {
 export function useZipLookup(zip: string, onAddress: (address: ZipAddress) => void) {
   const zipDigits = onlyDigits(zip);
   const [initialZip] = useState(zipDigits);
+  const [edited, setEdited] = useState(false);
   const [settled, setSettled] = useState<{ zip: string; found: boolean } | null>(null);
   const onAddressRef = useLatest(onAddress);
-  const shouldLookUp = zipDigits.length === 8 && zipDigits !== initialZip;
+  if (zipDigits !== initialZip && !edited) setEdited(true);
+  const shouldLookUp = zipDigits.length === 8 && edited;
 
   useEffect(() => {
     if (!shouldLookUp) return;
