@@ -50,7 +50,7 @@ export async function loadStatusCounts(): Promise<{ counts: StatusCounts; totalC
   return { counts, totalCohorts: cohortsResult.count ?? 0 };
 }
 
-export interface CohortClosure {
+interface CohortClosure {
   at: string;
   by: string | null;
 }

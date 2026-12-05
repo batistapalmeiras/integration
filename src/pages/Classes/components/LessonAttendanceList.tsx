@@ -1,7 +1,7 @@
 // React
 import { ReactNode, useState } from "react";
 // Libs
-import { Checkbox, text, Typography } from "bp-kit";
+import { Checkbox, text, theme, Typography, useMediaQuery } from "bp-kit";
 // Local
 import { LessonProgressPill } from "../../../components/LessonProgressPill";
 import {
@@ -20,6 +20,8 @@ import { currentLesson } from "../../../domain/cohortSchedule";
 import { formatDate, todayKey } from "../../../domain/dates";
 import { EnrollmentRow, Lesson } from "../types";
 import { LessonTab, LessonTabs, StudentText } from "../styles";
+
+const PROGRESS_COLUMN_WIDTH = 120;
 
 interface Props {
   lessons: Lesson[];
@@ -41,9 +43,16 @@ export function LessonAttendanceList({
   const [lessonId, setLessonId] = useState(
     () => currentLesson(lessons, todayKey())?.id,
   );
+  const progressColumn = useMediaQuery(theme.media.aboveTablet);
   const today = todayKey();
   const lesson = lessons.find((l) => l.id === lessonId) ?? lessons[0];
   if (!lesson) return null;
+
+  const progressPill = (row: EnrollmentRow) => (
+    <LessonProgressPill attended={row.attendedCount} total={lessons.length}>
+      {row.attendedCount} de {lessons.length} aulas
+    </LessonProgressPill>
+  );
 
   return (
     <>
@@ -76,6 +85,9 @@ export function LessonAttendanceList({
           <ListHeader aria-hidden="true">
             <ListSlot $width={20} />
             <ListGrow>{text.fields.name}</ListGrow>
+            {progressColumn && (
+              <ListSlot $width={PROGRESS_COLUMN_WIDTH}>Presenças</ListSlot>
+            )}
             <ListStatusCell>Situação</ListStatusCell>
             <ListSlot $width={16} />
           </ListHeader>
@@ -99,14 +111,14 @@ export function LessonAttendanceList({
                       name={row.person.name}
                       hideAvatarBelowTablet
                     >
-                      <LessonProgressPill
-                        attended={row.attendedCount}
-                        total={lessons.length}
-                      >
-                        {row.attendedCount} de {lessons.length} aulas
-                      </LessonProgressPill>
+                      {!progressColumn && progressPill(row)}
                     </NameWithAvatar>
                   </StudentText>
+                  {progressColumn && (
+                    <ListSlot $width={PROGRESS_COLUMN_WIDTH}>
+                      {progressPill(row)}
+                    </ListSlot>
+                  )}
                   <ListStatusCell>
                     <StatusPill person={row.person} compact />
                   </ListStatusCell>
