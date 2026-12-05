@@ -1,7 +1,7 @@
 // React
 import { useState } from 'react';
 // Libs
-import { MultiSelect, SegmentedControl } from 'bp-kit';
+import { ChipGroup, MultiSelect, RawSelect, SegmentedControl } from 'bp-kit';
 // Components
 import { FilterGroup, FiltersSheet } from '../../../components/FiltersSheet';
 import { SwitchRow } from '../../../components/SwitchRow';
@@ -15,9 +15,10 @@ import {
   MEMBER_FLAGS,
   MemberFlag,
 } from '../../../domain/memberFlags';
-import { CONSOLIDATION_STATE_LABELS } from '../../../domain/consolidation';
 import { MISSING_COMMUNITY_LABELS } from '../../../domain/missingCommunity';
 import { pickKeys } from '../../../lib/useListParams';
+import { REGISTRATION_FILTER_LABELS } from '../../../domain/registrationCampaign';
+import { useNeighborhoodSummary } from '../../../queries/neighborhoods';
 import { DEFAULT_MEMBER_FILTERS, filtersFor, isDefaultMemberFilters, MemberFilters } from '../filters';
 import {
   GENDER_LABELS,
@@ -33,10 +34,11 @@ import { CheckboxFilter } from './CheckboxFilter';
 const STATUS_OPTIONS = toOptions(MEMBERSHIP_STATUS_LABELS);
 const ENTRY_TYPE_OPTIONS = toOptions(ENTRY_TYPE_LABELS);
 const ALL_GENDERS = 'all';
+const ALL_REGISTRATIONS = 'all';
+const REGISTRATION_CHOICES = [{ value: ALL_REGISTRATIONS, label: 'Todos' }, ...toOptions(REGISTRATION_FILTER_LABELS)];
 const GENDER_CHOICES = [{ value: ALL_GENDERS, label: 'Todos' }, ...GENDER_OPTIONS];
 const AGE_GROUP_OPTIONS = AGE_GROUPS.map((group) => ({ value: group, label: ageGroupLabel(group) }));
 const MISSING_COMMUNITY_OPTIONS = toOptions(MISSING_COMMUNITY_LABELS);
-const CONSOLIDATION_OPTIONS = toOptions(CONSOLIDATION_STATE_LABELS);
 const GROUPING_OPTIONS = toOptions(MEMBER_GROUPING_LABELS);
 
 interface Props {
@@ -51,6 +53,11 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
   const [draftGrouping, setDraftGrouping] = useState(grouping);
   const [draft, setDraft] = useState(filters);
   const coupled = draftGrouping === 'couple';
+  const { summary } = useNeighborhoodSummary();
+  const neighborhoods = [...summary.neighborhoods].sort((a, b) =>
+    a.neighborhood.localeCompare(b.neighborhood, 'pt-BR'),
+  );
+  const registration = draft.registration.length === 1 ? draft.registration[0] : ALL_REGISTRATIONS;
   const flagHints = coupled ? COUPLE_FLAG_FILTER_HINTS : MEMBER_FLAG_FILTER_HINTS;
 
   const change = <K extends keyof MemberFilters>(key: K, values: MemberFilters[K]) =>
@@ -88,13 +95,11 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
       )}
 
       <FilterGroup title="Situação do membro">
-        <MultiSelect
+        <ChipGroup
           label="Situação"
           options={STATUS_OPTIONS}
           value={draft.status}
           onChange={(value) => change('status', pickKeys(value, MEMBERSHIP_STATUS_LABELS))}
-          emptyText="Todas"
-          searchable={false}
         />
 
         {MEMBER_FLAGS.map((item) => (
@@ -110,15 +115,32 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
 
       {!coupled && (
         <>
-          <FilterGroup title="Comunidade">
-            <MultiSelect
-              label="Consolidação"
-              options={CONSOLIDATION_OPTIONS}
-              value={draft.consolidation}
-              onChange={(value) => change('consolidation', pickKeys(value, CONSOLIDATION_STATE_LABELS))}
-              emptyText="Todas"
-              searchable={false}
+          <FilterGroup title="Cadastro">
+            <SegmentedControl
+              label="Status do cadastro"
+              tone="primary"
+              options={REGISTRATION_CHOICES}
+              value={registration}
+              onChange={(value) => change('registration', pickKeys([value], REGISTRATION_FILTER_LABELS))}
             />
+          </FilterGroup>
+
+          <FilterGroup title="Bairro">
+            <RawSelect
+              aria-label="Bairro"
+              value={draft.neighborhood[0] ?? ''}
+              onChange={(event) => change('neighborhood', event.target.value ? [event.target.value] : [])}
+            >
+              <option value="">Todos os bairros</option>
+              {neighborhoods.map((stat) => (
+                <option key={stat.key} value={stat.key}>
+                  {stat.neighborhood}
+                </option>
+              ))}
+            </RawSelect>
+          </FilterGroup>
+
+          <FilterGroup title="Comunidade">
             <CheckboxFilter
               options={MISSING_COMMUNITY_OPTIONS}
               value={draft.missing}

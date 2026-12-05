@@ -7,6 +7,13 @@ import { DEFAULT_MEMBER_FILTERS, NO_MEMBER_FILTERS } from '../../../src/pages/Me
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 
+vi.mock('../../../src/repositories/neighborhoods', () => ({
+  listMemberAddresses: vi.fn(async () => [
+    { city: 'Belo Horizonte', neighborhood: 'Palmeiras' },
+    { city: 'Belo Horizonte', neighborhood: 'Buritis' },
+  ]),
+}));
+
 describe('members filters modal', () => {
   it('filters the members the general admin flagged as absent', async () => {
     const onApply = vi.fn();
@@ -60,7 +67,7 @@ describe('members filters modal', () => {
       { role: UserRole.GeneralAdmin },
     );
 
-    expect(screen.getByRole('radio', { name: 'Todos' })).toBeChecked();
+    screen.getAllByRole('radio', { name: 'Todos' }).forEach((everyone) => expect(everyone).toBeChecked());
 
     await userEvent.click(screen.getByRole('radio', { name: 'Feminino' }));
     await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
@@ -137,5 +144,67 @@ describe('members filters modal', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Limpar' })).toBeDisabled();
+  });
+
+  it('filters by registration status with the pills', async () => {
+    const onApply = vi.fn();
+    renderScreen(
+      <MembersFiltersModal
+        close={vi.fn()}
+        grouping="individual"
+        couplesAllowed
+        filters={NO_MEMBER_FILTERS}
+        onApply={onApply}
+      />,
+      { role: UserRole.GeneralAdmin },
+    );
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Pendentes' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
+
+    expect(onApply).toHaveBeenCalledWith('individual', { ...NO_MEMBER_FILTERS, registration: ['pending'] });
+  });
+
+  it('filters by neighborhood from the select', async () => {
+    const onApply = vi.fn();
+    renderScreen(
+      <MembersFiltersModal
+        close={vi.fn()}
+        grouping="individual"
+        couplesAllowed
+        filters={NO_MEMBER_FILTERS}
+        onApply={onApply}
+      />,
+      { role: UserRole.GeneralAdmin },
+    );
+
+    await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Bairro' }), 'Buritis');
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
+
+    expect(onApply).toHaveBeenCalledWith('individual', {
+      ...NO_MEMBER_FILTERS,
+      neighborhood: ['belo-horizonte-buritis'],
+    });
+  });
+
+  it('picks the member status with chips, any number of them', async () => {
+    const onApply = vi.fn();
+    renderScreen(
+      <MembersFiltersModal
+        close={vi.fn()}
+        grouping="individual"
+        couplesAllowed
+        filters={NO_MEMBER_FILTERS}
+        onApply={onApply}
+      />,
+      { role: UserRole.GeneralAdmin },
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ativo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Transferido' }));
+    expect(screen.getByRole('button', { name: 'Ativo' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
+
+    expect(onApply).toHaveBeenCalledWith('individual', { ...NO_MEMBER_FILTERS, status: ['active', 'transferred'] });
   });
 });

@@ -1,6 +1,5 @@
 // Local
 import { AgeGroup, ageGroupOf, ageOn } from '../../domain/ageGroups';
-import { ConsolidationState } from '../../domain/consolidation';
 import { Couple, MemberGrouping } from '../../domain/couples';
 import { MemberFlag } from '../../domain/memberFlags';
 import { RegistrationFilter } from '../../domain/registrationCampaign';
@@ -18,7 +17,6 @@ export interface MemberFilters {
   maritalStatus: MaritalStatus[];
   ageGroup: AgeGroup[];
   flag: MemberFlag[];
-  consolidation: ConsolidationState[];
   missing: MissingCommunity[];
   registration: RegistrationFilter[];
   neighborhood: string[];
@@ -31,7 +29,6 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   maritalStatus: [],
   ageGroup: [],
   flag: [],
-  consolidation: [],
   missing: [],
   registration: [],
   neighborhood: [],
@@ -47,7 +44,6 @@ const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]> = {
   individual: [
     'status',
     'flag',
-    'consolidation',
     'missing',
     'entryType',
     'gender',
@@ -83,7 +79,6 @@ export function matchesMember(member: MemberRow, filters: MemberFilters, search:
     allows(filters.gender, member.gender) &&
     allows(filters.maritalStatus, member.maritalStatus) &&
     allows(filters.ageGroup, member.birthDate ? ageGroupOf(ageOn(member.birthDate, today)) : null) &&
-    allows(filters.consolidation, member.consolidation) &&
     allows(filters.registration, member.registrationConfirmed ? 'confirmed' : 'pending') &&
     allows(filters.neighborhood, member.neighborhood?.key ?? null) &&
     (filters.flag.length === 0 || member.flags.some((flag) => filters.flag.includes(flag))) &&
