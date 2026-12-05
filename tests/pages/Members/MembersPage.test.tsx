@@ -4,9 +4,10 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { MembersPage } from '../../../src/pages/Members';
-import { listMemberRows, MemberRow } from '../../../src/repositories/memberRecords';
-import { membersPath } from '../../../src/pages/Members/persistence';
+import { MembersPage } from '../../../src/features/members/pages/MemberList';
+import { MemberRow } from '../../../src/domain/memberRecords';
+import { listMemberRows } from '../../../src/repositories/memberRecords';
+import { membersPath } from '../../../src/routes/membersPath';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

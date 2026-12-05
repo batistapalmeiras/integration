@@ -1,7 +1,8 @@
 // Local
 import { useQuery } from '../lib/queryCache';
 import { queryKeys } from '../lib/queryKeys';
-import { memberPhotoOwner, memberPhotoOwners, memberPhotoUrls, PhotoOwner, PhotoVariant } from '../repositories/memberPhotos';
+import { PhotoOwner } from '../domain/memberPhotos';
+import { memberPhotoOwner, memberPhotoOwners, memberPhotoUrls, PhotoVariant } from '../repositories/memberPhotos';
 
 const PHOTO_URL_STALE_TIME = 30 * 60_000;
 

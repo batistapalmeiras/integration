@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { CreateEventModal } from '../../../src/pages/Coffee/components/CreateEventModal';
+import { CreateEventModal } from '../../../src/features/coffee/components/CreateEventModal';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 

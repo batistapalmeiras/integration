@@ -5,11 +5,12 @@ import { Pencil } from 'lucide-react';
 import { GENDER_LABELS, MARITAL_STATUS_LABELS } from '../../../domain/memberRecords';
 import { YES_NO_LABELS } from '../../../domain/text';
 import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../types/church';
-import { SmallGroupOption } from '../../../repositories/publicForms';
-import { smallGroupLabel } from '../hooks/usePublicGroups';
-import { LAST_CHURCH_PROMPTS, STEP_TITLES, WANTS_TO_SERVE_LABELS } from '../options';
-import { MembershipFormValues } from '../schema';
-import { PhotoPreview, ReviewHeader, ReviewItem, ReviewList, ReviewSection, ReviewTitle } from '../styles';
+import { SmallGroupOption } from '../../../domain/publicMembership';
+import { smallGroupLabel } from '../model/groups';
+import { LAST_CHURCH_PROMPTS, STEP_TITLES, WANTS_TO_SERVE_LABELS } from '../model/constants';
+import { MembershipFormValues } from '../model/types';
+import { PhotoPreview } from '../styles/index';
+import { ReviewHeader, ReviewItem, ReviewList, ReviewSection, ReviewTitle } from '../styles/ReviewStep';
 import { MemberPhoto } from '../../../components/MemberPhoto';
 import { FramedPhoto } from '../../memberPhoto';
 
@@ -17,7 +18,7 @@ const PHOTO_STEP = 1;
 const REVIEW_PHOTO_SIZE = 96;
 import { formatDate } from '../../../domain/dates';
 
-interface Props {
+interface IReviewStepProps {
   values: MembershipFormValues;
   smallGroups: SmallGroupOption[] | null;
   onEdit: (step: number) => void;
@@ -31,11 +32,13 @@ function label<K extends string>(labels: Record<K, string>, value: K | ''): stri
 
 function reviewRows(values: MembershipFormValues, smallGroups: SmallGroupOption[] | null): Row[][] {
   const smallGroup = smallGroups?.find((group) => group.id === values.smallGroupId);
+
   const filled = (parts: string[], separator: string) =>
     parts
       .map((part) => part.trim())
       .filter(Boolean)
       .join(separator);
+
   const address = filled(
     [
       filled([filled([values.street, values.number], ', '), values.complement], ' — '),
@@ -89,7 +92,7 @@ function reviewRows(values: MembershipFormValues, smallGroups: SmallGroupOption[
   ];
 }
 
-export function ReviewStep({ values, smallGroups, onEdit }: Props) {
+export function ReviewStep({ values, smallGroups, onEdit }: IReviewStepProps) {
   return (
     <>
       {reviewRows(values, smallGroups).map((rows, step) => (

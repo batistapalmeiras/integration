@@ -5,32 +5,20 @@ import { BottomSheet, Button, IconButton } from 'bp-kit';
 import { Check, X } from 'lucide-react';
 // Local
 import { StatuteChapter } from '../../../domain/statute';
-import {
-  Article,
-  ArticleLabel,
-  ChapterNumber,
-  Clause,
-  ClauseLabel,
-  Clauses,
-  Paragraph,
-  ParagraphLabel,
-  Reader,
-  ReaderFooter,
-  ReaderHeader,
-  ReaderHeading,
-  ReaderTitle,
-} from '../styles';
+import { Article, ArticleLabel, Clause, ClauseLabel, Clauses, Paragraph, ParagraphLabel, Reader, ReaderFooter, ReaderHeader, ReaderHeading, ReaderTitle } from '../styles/StatuteReader';
+import { ChapterNumber } from '../styles/index';
 
-interface Props {
+interface IStatuteReaderProps {
   chapter: StatuteChapter;
   onClose: () => void;
   onRead: () => void;
 }
 
-export function StatuteReader({ chapter, onClose, onRead }: Props) {
+export function StatuteReader({ chapter, onClose, onRead }: IStatuteReaderProps) {
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
     return () => {
       document.body.style.overflow = previous;
     };

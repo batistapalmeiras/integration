@@ -3,7 +3,7 @@ import { Switch } from 'bp-kit';
 // Local
 import { Hint, Row, Text, Title } from './styles';
 
-interface Props {
+interface ISwitchRowProps {
   title: string;
   hint: string;
   checked: boolean;
@@ -11,7 +11,7 @@ interface Props {
   disabled?: boolean;
 }
 
-export function SwitchRow({ title, hint, checked, onChange, disabled }: Props) {
+export function SwitchRow({ title, hint, checked, onChange, disabled }: ISwitchRowProps) {
   return (
     <Row>
       <Switch

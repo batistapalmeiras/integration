@@ -1,7 +1,7 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { AccessRolePill } from '../../../src/pages/MemberProfile/components/AccessRolePill';
+import { AccessRolePill } from '../../../src/features/members/components/MemberProfile/components/AccessRolePill';
 import { getPersonAccessRole } from '../../../src/repositories/profiles';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

@@ -15,14 +15,14 @@ import {
   TopTitle,
 } from './styles';
 
-interface Props {
+interface IPublicPageProps {
   title?: string;
   barTitle?: string;
   progress?: { current: number; total: number };
   children: ReactNode;
 }
 
-export function PublicPage({ title, barTitle = 'Igreja Batista Palmeiras', progress, children }: Props) {
+export function PublicPage({ title, barTitle = 'Igreja Batista Palmeiras', progress, children }: IPublicPageProps) {
   return (
     <Shell>
       <TopBar>

@@ -1,7 +1,7 @@
 // React
 import { useLocation } from 'react-router-dom';
 // Local
-import { useCanAccess } from '../../../features/access/useRole';
+import { useCanAccess } from '../../../features/access';
 import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useOverdueConsolidationCount } from '../../../queries/consolidations';

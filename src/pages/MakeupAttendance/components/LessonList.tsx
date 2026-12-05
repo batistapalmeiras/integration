@@ -7,13 +7,13 @@ import { Form } from '../../../components/PublicPage/styles';
 import { AppRoute } from '../../../routes/paths';
 import { MakeupLessons } from '../../../repositories/publicForms';
 
-interface Props {
+interface ILessonListProps {
   lessons: MakeupLessons;
   lastConfirmed: number | null;
   onSelect: (lessonNumber: number) => void;
 }
 
-export function LessonList({ lessons, lastConfirmed, onSelect }: Props) {
+export function LessonList({ lessons, lastConfirmed, onSelect }: ILessonListProps) {
   const navigate = useNavigate();
   const { personName, cohortName, lessonNumbers } = lessons;
   const done = lessonNumbers.length === 0;

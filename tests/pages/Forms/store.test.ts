@@ -1,7 +1,7 @@
 // Local
-import { MOCK_FORMS, MOCK_PEOPLE, MOCK_RESPONSES, MOCK_TYPES } from '../../../src/pages/Forms/mock';
-import { createFormsStore } from '../../../src/pages/Forms/store';
-import { NewResponse } from '../../../src/pages/Forms/types';
+import { MOCK_FORMS, MOCK_PEOPLE, MOCK_RESPONSES, MOCK_TYPES } from '../../../src/features/forms/services/mock';
+import { createFormsStore } from '../../../src/features/forms/services/store';
+import { NewResponse } from '../../../src/features/forms/model/types';
 import { formById, typeById } from './support';
 
 const COUPLES = formById('form-couples');

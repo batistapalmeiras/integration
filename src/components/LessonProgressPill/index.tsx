@@ -4,12 +4,12 @@ import { ReactNode } from 'react';
 import { hasCompletedLessons } from '../../domain/membership';
 import { TonePill } from '../StatusPill';
 
-interface Props {
+interface ILessonProgressPillProps {
   attended: number;
   total: number;
   children: ReactNode;
 }
 
-export function LessonProgressPill({ attended, total, children }: Props) {
+export function LessonProgressPill({ attended, total, children }: ILessonProgressPillProps) {
   return <TonePill $tone={hasCompletedLessons(attended, total) ? 'success' : 'neutral'}>{children}</TonePill>;
 }

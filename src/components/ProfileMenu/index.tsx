@@ -9,9 +9,7 @@ import { Avatar } from '../Avatar';
 import { SectionItem } from '../SectionShell';
 import { SIDEMENU_MEDIA } from '../Layout/styles';
 // Local
-import { profileSections } from '../../features/access/profileSections';
-import { useLogout } from '../../features/access/useLogout';
-import { useUserPhotoUrl } from '../../features/access/useUserPhotoUrl';
+import { profileSections, useLogout, useUserPhotoUrl } from '../../features/access';
 import { usePresence } from '../../lib/usePresence';
 import { ROLE_LABELS, UserRole } from '../../types/enums';
 import {
@@ -30,7 +28,7 @@ import {
   Wrap,
 } from './styles';
 
-interface SummaryProps {
+interface IProfileSummaryProps {
   name: string;
   photoUrl: string | null;
   roleLabel: string;
@@ -39,7 +37,7 @@ interface SummaryProps {
   onLogout?: () => void;
 }
 
-function ProfileSummary({ name, photoUrl, roleLabel, sections, onOpen, onLogout }: SummaryProps) {
+function ProfileSummary({ name, photoUrl, roleLabel, sections, onOpen, onLogout }: IProfileSummaryProps) {
   return (
     <>
       <Identity>

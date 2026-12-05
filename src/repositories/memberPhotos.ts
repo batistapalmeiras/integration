@@ -1,4 +1,5 @@
 // Local
+import { MemberPhotoFiles, PhotoOwner, photoOwnerOf } from '../domain/memberPhotos';
 import { storedValue } from '../lib/storage';
 import { supabase } from '../lib/supabase';
 
@@ -10,18 +11,6 @@ const FILE_CACHE_SECONDS = String(365 * 24 * 60 * 60);
 const SUBMISSIONS_FOLDER = 'submissions';
 
 export type PhotoVariant = 'photo' | 'thumb' | 'original';
-
-export interface MemberPhotoFiles {
-  photo: Blob;
-  thumb: Blob;
-  original?: Blob;
-}
-
-export interface PhotoOwner {
-  personId: string;
-  folder: string;
-  version: string;
-}
 
 interface SignedPhotoUrl {
   version: string;
@@ -44,17 +33,6 @@ export function clearSignedPhotoUrls(): void {
 const ALL_VARIANTS: PhotoVariant[] = ['photo', 'thumb', 'original'];
 
 const photoPath = (folder: string, variant: PhotoVariant) => `${folder}/${variant}.jpg`;
-
-export const photoOwnerOf = (
-  personId: string,
-  profile: { photo_updated_at: string | null; photo_folder: string | null } | null,
-): PhotoOwner | null =>
-  profile?.photo_updated_at
-    ? { personId, folder: profile.photo_folder ?? personId, version: profile.photo_updated_at }
-    : null;
-
-export const photoOwnersOf = (rows: { photo: PhotoOwner | null }[]): PhotoOwner[] =>
-  rows.flatMap((row) => (row.photo ? [row.photo] : []));
 
 async function uploadPhotoFiles(folder: string, files: MemberPhotoFiles, upsert: boolean): Promise<void> {
   const uploads = await Promise.all(

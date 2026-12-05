@@ -1,7 +1,7 @@
 // Libs
 import { Baby, Coffee, HeartHandshake, Music } from 'lucide-react';
 // Local
-import { ministryIconFor } from '../../../src/pages/CommunityGroups/ministryIcons';
+import { ministryIconFor } from '../../../src/features/community/components/ministryIcons';
 
 describe('ministry icons', () => {
   it('picks the icon from the ministry name, ignoring case and accents', () => {

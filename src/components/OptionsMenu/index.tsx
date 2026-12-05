@@ -6,12 +6,12 @@ import { RoundButton } from './styles';
 export { OptionsMenuActions } from './styles';
 export { ScheduleMenu } from './ScheduleMenu';
 
-interface Props {
+interface IOptionsMenuButtonProps {
   label: string;
   onClick: () => void;
 }
 
-export function OptionsMenuButton({ label, onClick }: Props) {
+export function OptionsMenuButton({ label, onClick }: IOptionsMenuButtonProps) {
   return (
     <RoundButton type="button" aria-label={label} onClick={onClick}>
       <MoreHorizontal size={20} />

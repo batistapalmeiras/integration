@@ -9,18 +9,19 @@ import { MemberPhoto } from '../../../components/MemberPhoto';
 // Local
 import { errorMessage } from '../../../lib/queryCache';
 import { choosePhoto, PHOTO_READ_ERROR, PhotoCropper } from '../../memberPhoto';
-import { MembershipFormValues } from '../schema';
+import { MembershipFormValues } from '../model/types';
 import { Hint } from '../../../components/FormLayout';
-import { PhotoActions, PhotoError, PhotoInput, PhotoPreview } from '../styles';
+import { PhotoActions, PhotoError, PhotoInput } from '../styles/PhotoStep';
+import { PhotoPreview } from '../styles/index';
 
 const PLACEHOLDER_SIZE = 160;
 const ACCEPTED_TYPES = 'image/jpeg,image/png';
 
-interface Props {
+interface IPhotoStepProps {
   control: Control<MembershipFormValues>;
 }
 
-export function PhotoStep({ control }: Props) {
+export function PhotoStep({ control }: IPhotoStepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { field, fieldState } = useController({ control, name: 'photo' });
   const [reading, setReading] = useState(false);
@@ -33,6 +34,7 @@ export function PhotoStep({ control }: Props) {
     if (!file) return;
     setReading(true);
     setFailure(null);
+
     try {
       field.onChange(await choosePhoto(file));
     } catch (e) {

@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { todayKey } from '../../../src/domain/dates';
-import { BirthdaysPage } from '../../../src/pages/Birthdays';
+import { BirthdaysPage } from '../../../src/features/birthdays';
 import { listMemberBirthdays } from '../../../src/repositories/birthdays';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';

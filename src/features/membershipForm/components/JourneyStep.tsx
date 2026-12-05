@@ -3,16 +3,16 @@ import { Control, useWatch } from 'react-hook-form';
 // Libs
 import { TextInput } from 'bp-kit';
 // Local
-import { ENTRY_TYPE_OPTIONS, LAST_CHURCH_PROMPTS } from '../options';
-import { MembershipFormValues } from '../schema';
+import { ENTRY_TYPE_OPTIONS, LAST_CHURCH_PROMPTS } from '../model/constants';
+import { MembershipFormValues } from '../model/types';
 import { Hint } from '../../../components/FormLayout';
 import { ChoiceField } from './ChoiceField';
 
-interface Props {
+interface IJourneyStepProps {
   control: Control<MembershipFormValues>;
 }
 
-export function JourneyStep({ control }: Props) {
+export function JourneyStep({ control }: IJourneyStepProps) {
   const entryType = useWatch({ control, name: 'entryType' });
   const lastChurch = entryType ? LAST_CHURCH_PROMPTS[entryType] : null;
 

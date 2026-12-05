@@ -9,7 +9,7 @@ import { BadgeRow, TextBadge } from '../../components/CountBadge';
 import { PageHeader } from '../../components/PageHeader';
 // Local
 import { AppRoute } from '../../routes/paths';
-import { membersPath } from '../Members/persistence';
+import { membersPath } from '../../routes/membersPath';
 import { errorMessage } from '../../lib/queryCache';
 import { useNeighborhoodSummary } from '../../queries/neighborhoods';
 import { NEIGHBORHOOD_POSITIONS } from '../../domain/neighborhoodPositions';

@@ -4,7 +4,7 @@ import { StatCard, StatLabel } from 'bp-kit';
 import { IconBadge } from '../../../components/MenuOptions';
 import { NAV_ITEMS } from '../../../routes/navigation';
 import { PersonStatus, STATUS_META } from '../../../types/person';
-import { visitorsPath } from '../../Visitors/persistence';
+import { visitorsPath } from '../../../routes/visitorsPath';
 // Local
 import { HighlightValue, StageGrid, StageLink, StageStat } from '../styles';
 
@@ -31,7 +31,7 @@ export function countInIntegration(counts: FunnelCounts): number {
   );
 }
 
-interface Props {
+interface IFunnelCardsProps {
   counts: FunnelCounts;
 }
 
@@ -40,7 +40,7 @@ function StageIcon({ status }: { status: PersonStatus }) {
   return <Icon size={22} />;
 }
 
-export function FunnelCards({ counts }: Props) {
+export function FunnelCards({ counts }: IFunnelCardsProps) {
   return (
     <StageGrid aria-labelledby="integration">
       {INTEGRATION_FUNNEL.map((stage) => (

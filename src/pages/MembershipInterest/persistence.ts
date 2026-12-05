@@ -1,7 +1,7 @@
 // Local
 import { MembershipFlowProgress } from '../../features/membershipForm';
 import { storedValue } from '../../lib/storage';
-import { MembershipEligibility } from '../../repositories/publicForms';
+import { MembershipEligibility } from '../../domain/publicMembership';
 
 export type Phase = 'identification' | 'form' | 'done';
 

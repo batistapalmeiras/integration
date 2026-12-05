@@ -23,12 +23,12 @@ function minCardWidth(items: Highlight[]): number {
   return Math.ceil(longest * LABEL_CHAR_WIDTH + CARD_CHROME_WIDTH);
 }
 
-interface Props {
+interface IHighlightCardsProps {
   label: string;
   items: Highlight[];
 }
 
-export function HighlightCards({ label, items }: Props) {
+export function HighlightCards({ label, items }: IHighlightCardsProps) {
   return (
     <Highlights aria-label={label} $count={items.length} $minCardWidth={minCardWidth(items)}>
       {items.map((item) => (

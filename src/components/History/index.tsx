@@ -25,7 +25,7 @@ import {
   TitleRow,
 } from './styles';
 
-interface EntryProps {
+interface IHistoryEntryProps {
   entry: TimelineEntry;
   detailed: boolean;
 }
@@ -34,7 +34,7 @@ function ActorIcon({ actor }: { actor: string }) {
   return actor === SYSTEM_ACTOR ? <Bot size={14} aria-hidden="true" /> : <User size={14} aria-hidden="true" />;
 }
 
-function HistoryEntry({ entry, detailed }: EntryProps) {
+function HistoryEntry({ entry, detailed }: IHistoryEntryProps) {
   const when = detailed && entry.at ? formatTimestamp(entry.at) : formatDate(entry.date);
 
   return (
@@ -64,7 +64,7 @@ interface HistorySection {
   entries: TimelineEntry[];
 }
 
-interface Props {
+interface IHistoryCardProps {
   title: string;
   modalTitle: string;
   entries: TimelineEntry[];
@@ -72,7 +72,7 @@ interface Props {
   emptyText?: string;
 }
 
-export function HistoryCard({ title, modalTitle, entries, sections, emptyText }: Props) {
+export function HistoryCard({ title, modalTitle, entries, sections, emptyText }: IHistoryCardProps) {
   const { open, close, modal } = useModal('drawer', { fullScreenOnMobile: true });
 
   if (entries.length === 0 && !emptyText) return null;

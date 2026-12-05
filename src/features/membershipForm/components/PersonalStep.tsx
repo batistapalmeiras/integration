@@ -5,15 +5,15 @@ import { DatePicker, TextInput } from 'bp-kit';
 // Local
 import { FieldPair } from '../../../components/PublicPage/styles';
 import { GENDER_OPTIONS, MARITAL_STATUS_OPTIONS } from '../../../domain/memberRecords';
-import { MembershipFormValues } from '../schema';
+import { MembershipFormValues } from '../model/types';
 import { SelectField } from '../../../components/SelectField';
 import { isFutureDate } from '../../../domain/dates';
 
-interface Props {
+interface IPersonalStepProps {
   control: Control<MembershipFormValues>;
 }
 
-export function PersonalStep({ control }: Props) {
+export function PersonalStep({ control }: IPersonalStepProps) {
   return (
     <>
       <TextInput label="Nome completo" control={control} name="name" autoComplete="name" />

@@ -15,12 +15,12 @@ const cpfSchema = z.object({
   cpf: z.string().refine(isValidCpf, text.validation.cpfInvalid),
 });
 
-interface Props {
+interface ICpfStepProps {
   initialCpf: string;
   onAvailable: (cpf: string) => void;
 }
 
-export function CpfStep({ initialCpf, onAvailable }: Props) {
+export function CpfStep({ initialCpf, onAvailable }: ICpfStepProps) {
   const { run, running: checking, error } = useAsyncAction();
   const { control, handleSubmit } = useForm<z.infer<typeof cpfSchema>>({
     resolver: zodResolver(cpfSchema),

@@ -9,13 +9,13 @@ import { useMembershipAlerts } from '../../queries/person';
 import { setMembershipAlertResolved } from '../../repositories/membership';
 import { AlertAnswer, AlertItem, AlertNote, AlertSection, AlertSectionTitle, AlertTitle } from './styles';
 
-interface Props {
+interface IMembershipAlertsProps {
   personId: string;
   onlyPending?: boolean;
   boxed?: boolean;
 }
 
-export function MembershipAlerts({ personId, onlyPending = false, boxed = false }: Props) {
+export function MembershipAlerts({ personId, onlyPending = false, boxed = false }: IMembershipAlertsProps) {
   const query = useMembershipAlerts(personId);
   const alerts = (query.data ?? []).filter((alert) => !onlyPending || !alert.resolved);
   const { run, running: saving, error: saveError } = useAsyncAction();

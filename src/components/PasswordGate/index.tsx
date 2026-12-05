@@ -5,11 +5,11 @@ import { ForcedChangePasswordPage } from '../../pages/ChangePassword';
 import { Layout } from '../Layout';
 import { useMustChangePassword } from './useMustChangePassword';
 
-interface Props {
+interface IPasswordGateProps {
   children: React.ReactNode;
 }
 
-export function PasswordGate({ children }: Props) {
+export function PasswordGate({ children }: IPasswordGateProps) {
   const { mustChange, loading, failed, recheck } = useMustChangePassword();
 
   if (loading) return <Skeleton $h="320px" />;

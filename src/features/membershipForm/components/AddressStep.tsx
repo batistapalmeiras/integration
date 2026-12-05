@@ -5,16 +5,16 @@ import { onlyDigits, text, TextInput } from 'bp-kit';
 // Local
 import { ZipField, ZipAddress } from '../../../components/ZipField';
 import { PHONE_PLACEHOLDER } from '../../../domain/text';
-import { MembershipFormValues } from '../schema';
-import { FieldRow } from '../styles';
+import { MembershipFormValues } from '../model/types';
+import { FieldRow } from '../styles/AddressStep';
 
-interface Props {
+interface IAddressStepProps {
   control: Control<MembershipFormValues>;
   setValue: UseFormSetValue<MembershipFormValues>;
   optionalPhone: boolean;
 }
 
-export function AddressStep({ control, setValue, optionalPhone }: Props) {
+export function AddressStep({ control, setValue, optionalPhone }: IAddressStepProps) {
   const zip = useWatch({ control, name: 'zip' });
   const showAddress = onlyDigits(zip).length === 8;
 

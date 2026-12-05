@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { LogoutSection } from '../../../src/pages/Profile/components/LogoutSection';
+import { LogoutSection } from '../../../src/features/members/components/LogoutSection';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 // Components
 import { SIDEMENU_MEDIA } from '../../../components/Layout/styles';
 import { PageHeader } from '../../../components/PageHeader';
-import { useNavAreas } from '../../../features/access/useRole';
+import { useNavAreas } from '../../../features/access';
 import { NAV_ITEMS } from '../../../routes/navigation';
 // Local
 import { SAO_PAULO } from '../../../domain/dates';
@@ -32,13 +32,13 @@ function todayLabel(): string {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-interface Props {
+interface IDashboardShellProps {
   loading: boolean;
   error: string | null;
   children: () => ReactNode;
 }
 
-export function DashboardShell({ loading, error, children }: Props) {
+export function DashboardShell({ loading, error, children }: IDashboardShellProps) {
   const { user } = useAuthCtx();
   const navigate = useNavigate();
   const hasSidebar = useMediaQuery(SIDEMENU_MEDIA);

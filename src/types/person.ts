@@ -129,3 +129,26 @@ export function comparePeopleByPipeline(a: PipelineSortInput, b: PipelineSortInp
 }
 
 export const toPersonStatus = keyParser(STATUS_META, 'Status de pessoa');
+
+export interface PersonProfileSummary {
+  coffee: { date: string; attended: boolean } | null;
+  cohort: { name: string; enrolledOn: string } | null;
+  smallGroupIds: string[];
+  smallGroupNames: string[];
+  ministryNames: string[];
+  ministryIds: string[];
+}
+
+export interface PersonWithProfile {
+  person: Person;
+  profile: PersonProfileSummary;
+}
+
+export const EMPTY_PROFILE: PersonProfileSummary = {
+  coffee: null,
+  cohort: null,
+  smallGroupIds: [],
+  smallGroupNames: [],
+  ministryNames: [],
+  ministryIds: [],
+};

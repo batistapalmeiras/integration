@@ -7,17 +7,18 @@ import { BookOpen, CheckCircle2 } from 'lucide-react';
 // Local
 import { ErrorMsg } from '../../../components/PublicPage/styles';
 import { STATUTE_CHAPTERS, StatuteChapter } from '../../../domain/statute';
-import { MembershipFormValues } from '../schema';
-import { ChapterCard, ChapterList, ChapterNumber, ChapterStatus, ChapterText, ChapterTitle } from '../styles';
+import { MembershipFormValues } from '../model/types';
+import { ChapterCard, ChapterList, ChapterStatus, ChapterText, ChapterTitle } from '../styles/StatuteStep';
+import { ChapterNumber } from '../styles/index';
 import { StatuteReader } from './StatuteReader';
 
-interface Props {
+interface IStatuteStepProps {
   control: Control<MembershipFormValues>;
   readChapters: string[];
   onChapterRead: (chapterId: string) => void;
 }
 
-export function StatuteStep({ control, readChapters, onChapterRead }: Props) {
+export function StatuteStep({ control, readChapters, onChapterRead }: IStatuteStepProps) {
   const [open, setOpen] = useState<StatuteChapter | null>(null);
 
   return (

@@ -3,13 +3,13 @@ import { InfoBox, Typography } from 'bp-kit';
 import { CheckCircle2 } from 'lucide-react';
 // Local
 import { hasCompletedLessons } from '../../../domain/membership';
-import { MembershipEligibility } from '../../../repositories/publicForms';
+import { MembershipEligibility } from '../../../domain/publicMembership';
 
-interface Props {
+interface IConfirmationStepProps {
   eligibility: MembershipEligibility | null;
 }
 
-export function ConfirmationStep({ eligibility }: Props) {
+export function ConfirmationStep({ eligibility }: IConfirmationStepProps) {
   const pending = !!eligibility && !hasCompletedLessons(eligibility.lessonsAttended, eligibility.lessonsTotal);
   const missingCount = eligibility ? eligibility.lessonsTotal - eligibility.lessonsAttended : 0;
 

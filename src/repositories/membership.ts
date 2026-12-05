@@ -8,7 +8,7 @@ import {
 } from '../domain/membership';
 import { byName } from '../domain/text';
 import { supabase } from '../lib/supabase';
-import { PhotoOwner, photoOwnerOf } from './memberPhotos';
+import { PhotoOwner, photoOwnerOf } from '../domain/memberPhotos';
 
 export async function listMembershipAlerts(personIds: string[]): Promise<MembershipAlert[]> {
   if (personIds.length === 0) return [];

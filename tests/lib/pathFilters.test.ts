@@ -7,8 +7,8 @@ import {
   slugify,
   slugTable,
 } from '../../src/lib/pathFilters';
-import { MEMBERS_FILTERS } from '../../src/pages/Members/persistence';
-import { VISITOR_FILTERS } from '../../src/pages/Visitors/persistence';
+import { MEMBERS_FILTERS } from '../../src/routes/membersPath';
+import { VISITOR_FILTERS } from '../../src/routes/visitorsPath';
 
 const RESERVED = ['aniversariantes', 'novo'];
 

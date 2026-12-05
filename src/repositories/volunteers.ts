@@ -2,19 +2,9 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 // Local
 import { byName } from '../domain/text';
+import { VolunteerRow } from '../domain/volunteers';
 import { supabase } from '../lib/supabase';
 import { toUserRole, UserRole } from '../types/enums';
-
-export interface VolunteerRow {
-  id: string;
-  personId: string;
-  name: string;
-  phone: string | null;
-  email: string | null;
-  origin: string;
-  role: UserRole;
-  membershipStatus: string | null;
-}
 
 export interface VolunteerCandidate {
   id: string;

@@ -12,12 +12,12 @@ import { useAsyncAction } from '../../../lib/useAsyncAction';
 import { checkWelcomeCoffeePhone } from '../../../repositories/publicForms';
 import { PhoneStepFormValues, phoneStepSchema } from '../validators/schema';
 
-interface Props {
+interface IPhoneStepProps {
   onFound: (phone: string, name: string) => void;
   onBack: () => void;
 }
 
-export function PhoneStep({ onFound, onBack }: Props) {
+export function PhoneStep({ onFound, onBack }: IPhoneStepProps) {
   const { known, forget } = useKnownVisitor();
   const { control, handleSubmit, setValue } = useForm<PhoneStepFormValues>({
     resolver: zodResolver(phoneStepSchema),

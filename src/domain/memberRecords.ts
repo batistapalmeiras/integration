@@ -1,6 +1,10 @@
 // Local
 import { keyParser, optional } from '../lib/parse';
 import { EntryType } from '../types/church';
+import { CouncilDate } from './councils';
+import { MemberFlag, MemberFlagMark } from './memberFlags';
+import { PhotoOwner } from './memberPhotos';
+import { MemberNeighborhood } from './neighborhoods';
 import { toOptions } from './text';
 
 export type MembershipStatus = 'active' | 'transferred' | 'removed' | 'deceased';
@@ -91,3 +95,67 @@ export const genderOrNull = (value: string | null): Gender | null =>
 export const toMaritalStatus = optional(keyParser(MARITAL_STATUS_LABELS, 'Estado civil'));
 
 export const canLeavePhoneEmpty = (origin: string | undefined) => origin === 'membership_signup';
+
+export const ADDRESS_KEYS = [
+  'addressZip',
+  'addressStreet',
+  'addressNumber',
+  'addressComplement',
+  'addressNeighborhood',
+  'addressCity',
+  'addressState',
+  'addressReference',
+] as const satisfies readonly (keyof MemberProfile)[];
+
+export type MemberAddress = Pick<MemberRecord, (typeof ADDRESS_KEYS)[number]>;
+
+interface MemberRecordInfo {
+  createdAt: string;
+  origin: string;
+  visitedOn: string | null;
+  membershipInterestSentAt: string | null;
+  communityJoins: CommunityJoin[];
+  council: CouncilDate | null;
+  photo: PhotoOwner | null;
+}
+
+interface CommunityJoin {
+  kind: 'small_group' | 'ministry';
+  name: string;
+  joinedAt: string;
+}
+
+interface MemberCommunity {
+  smallGroupIds: string[];
+  smallGroupNames: string[];
+  ministryIds: string[];
+  ministryNames: string[];
+  leaderOfSmallGroupIds: string[];
+  hostOfSmallGroupIds: string[];
+  leaderOfMinistryIds: string[];
+}
+
+export interface MemberPage {
+  record: MemberRecord;
+  info: MemberRecordInfo;
+  community: MemberCommunity;
+  flags: MemberFlagMark[];
+  registrationConfirmedAt: string | null;
+}
+
+export interface MemberRow {
+  id: string;
+  name: string;
+  phone: string | null;
+  entry_type: EntryType | null;
+  membership_status: MembershipStatus;
+  photo: PhotoOwner | null;
+  flags: MemberFlag[];
+  birthDate: string | null;
+  gender: Gender | null;
+  maritalStatus: MaritalStatus | null;
+  inSmallGroup: boolean;
+  inMinistry: boolean;
+  registrationConfirmed: boolean;
+  neighborhood: MemberNeighborhood | null;
+}

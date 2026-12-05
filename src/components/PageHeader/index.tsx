@@ -7,12 +7,12 @@ import { useHasProfileSlot } from '../Layout/profileSlot';
 import { ActionRow, ReserveProfile, StickyBar } from './styles';
 import { useStuck } from './useStuck';
 
-interface Props extends PageHeaderProps {
+interface IPageHeaderProps extends PageHeaderProps {
   sticky?: boolean;
   stackAction?: boolean;
 }
 
-export function PageHeader({ back, sticky = false, stackAction = false, action, actionAlign, compact, ...rest }: Props) {
+export function PageHeader({ back, sticky = false, stackAction = false, action, actionAlign, compact, ...rest }: IPageHeaderProps) {
   const profileSlot = useHasProfileSlot();
   const moduleBarTitle = useModuleBarTitle();
   const backArrowHidden = useIsBackArrowHidden();

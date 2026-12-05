@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button, IconButton, LinkButton, RawTextarea, useAuthCtx, useModal, useToast } from 'bp-kit';
 import { Lock, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 // Local
-import { useRole } from '../../features/access/useRole';
+import { useRole } from '../../features/access';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { formatTimestampDate } from '../../domain/dates';
 import { PersonNote } from '../../domain/personNotes';
@@ -17,7 +17,7 @@ import { ItemPicker, ItemRow, ItemRows, Panel, PanelHeader, PanelTitle } from '.
 import { EditNoteModal } from './EditNoteModal';
 import { NoteActions, NoteBody, NoteDate, NoteText, PrivateHint } from './styles';
 
-interface Props {
+interface INotesPanelProps {
   personId: string;
   notes: PersonNote[];
 }
@@ -25,7 +25,7 @@ interface Props {
 const noteOrigin = (note: PersonNote) =>
   [note.authorName ?? 'Importada do sistema antigo', formatTimestampDate(note.createdAt)].join(' · ');
 
-export function NotesPanel({ personId, notes }: Props) {
+export function NotesPanel({ personId, notes }: INotesPanelProps) {
   const { user } = useAuthCtx();
   const role = useRole();
   const { show: showToast, toast } = useToast();

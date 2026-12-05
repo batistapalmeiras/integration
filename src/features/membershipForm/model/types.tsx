@@ -1,0 +1,33 @@
+// Local
+import { MaritalStatus } from '../../../domain/memberRecords';
+import { Address } from '../../../types/address';
+import { ChosenPhoto } from '../../memberPhoto';
+
+export type MembershipFormValues = Address & {
+  name: string;
+  gender: 'male' | 'female' | '';
+  cpf: string;
+  birthDate: string;
+  maritalStatus: MaritalStatus | '';
+  phone: string;
+  email: string;
+  entryType: 'baptism' | 'transfer_letter' | 'acclamation' | 'reconciliation' | '';
+  baptismChurch: string;
+  lastChurch: string;
+  statuteAgreed: boolean;
+  ministryInterests: string[];
+  wantsToServe: 'yes' | 'no' | '';
+  wantsSmallGroup: 'yes' | 'not_now' | 'already' | '';
+  smallGroupId: string;
+  secretSociety: 'yes' | 'no' | '';
+  secretSocietyName: string;
+  membershipNote: string;
+  photo: ChosenPhoto | null;
+};
+
+export interface LastChurchPrompt {
+  label: string;
+  review: string;
+  placeholder: string;
+  hint?: string;
+}

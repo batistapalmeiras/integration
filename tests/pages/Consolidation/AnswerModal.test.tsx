@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { ConsolidationItem } from '../../../src/domain/consolidation';
-import { AnswerModal } from '../../../src/pages/Consolidation/components/AnswerModal';
+import { AnswerModal } from '../../../src/features/consolidation/pages/Queue/components/AnswerModal';
 import { redirectConsolidation } from '../../../src/repositories/consolidations';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

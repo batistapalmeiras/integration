@@ -29,7 +29,7 @@ const Photo = styled.img`
 
 export const LIST_AVATAR_SIZE = 40;
 
-interface Props {
+interface IAvatarProps {
   name: string;
   size?: number;
   muted?: boolean;
@@ -38,7 +38,7 @@ interface Props {
   icon?: ReactNode;
 }
 
-export function Avatar({ name, size = 40, muted, photoUrl, minLetters, icon }: Props) {
+export function Avatar({ name, size = 40, muted, photoUrl, minLetters, icon }: IAvatarProps) {
   return (
     <Circle aria-hidden="true" $size={size} $muted={muted}>
       {photoUrl ? <Photo src={photoUrl} alt="" /> : (icon ?? initialsOf(name, minLetters))}

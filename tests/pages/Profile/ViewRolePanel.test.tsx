@@ -4,8 +4,8 @@ import { Route, Routes } from 'react-router-dom';
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { setViewRole, useViewRole } from '../../../src/features/access/viewRole';
-import { ViewRolePage } from '../../../src/pages/Profile/ViewRole';
+import { setViewRole, useViewRole } from '../../../src/features/access';
+import { ViewRolePage } from '../../../src/features/members/pages/ViewRole';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

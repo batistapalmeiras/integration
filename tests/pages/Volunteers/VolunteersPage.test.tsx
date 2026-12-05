@@ -4,8 +4,9 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { VolunteersPage } from '../../../src/pages/Volunteers';
-import { listVolunteers, VolunteerRow } from '../../../src/repositories/volunteers';
+import { VolunteersPage } from '../../../src/features/volunteers';
+import { VolunteerRow } from '../../../src/domain/volunteers';
+import { listVolunteers } from '../../../src/repositories/volunteers';
 import { AppRoute, profilePath } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

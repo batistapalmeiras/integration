@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemberFlag } from '../../../src/domain/memberFlags';
 import { MemberRecord } from '../../../src/domain/memberRecords';
 import { MEMBER_RECORD_SECTIONS, saveAddress, saveRecord } from '../../../src/features/memberRecord';
-import { EditSectionModal } from '../../../src/pages/MemberProfile/components/EditSectionModal';
+import { EditSectionModal } from '../../../src/features/members/components/MemberProfile/components/EditSectionModal';
 import {
   addMemberFlags,
   listMemberFlags,

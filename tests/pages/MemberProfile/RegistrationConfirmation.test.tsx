@@ -2,7 +2,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { RegistrationConfirmation } from '../../../src/pages/MemberProfile/components/RegistrationConfirmation';
+import { RegistrationConfirmation } from '../../../src/features/members/components/MemberProfile/components/RegistrationConfirmation';
 import { setRegistrationConfirmed } from '../../../src/repositories/memberRecords';
 import { renderScreen } from '../../support/render';
 

@@ -13,7 +13,7 @@ import { MARITAL_STATUS_OPTIONS } from '../../../domain/memberRecords';
 import { YES_NO_OPTIONS } from '../../../domain/text';
 import { SignupFormValues, signupFormSchema } from '../validators/schema';
 
-interface Props {
+interface ISignupFormStepProps {
   name: string;
   submitting: boolean;
   error: string | null;
@@ -31,7 +31,7 @@ export function SignupFormStep({
   onSubmit,
   onValuesChange,
   onBack,
-}: Props) {
+}: ISignupFormStepProps) {
   const { control, handleSubmit, watch } = useForm<SignupFormValues>({
     resolver: zodResolver(signupFormSchema) as Resolver<SignupFormValues>,
     defaultValues: {

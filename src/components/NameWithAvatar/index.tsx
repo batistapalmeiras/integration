@@ -36,14 +36,14 @@ const Name = styled.span`
   white-space: nowrap;
 `;
 
-interface Props {
+interface INameWithAvatarProps {
   name: string;
   avatar?: ReactNode;
   hideAvatarBelowTablet?: boolean;
   children?: ReactNode;
 }
 
-export function NameWithAvatar({ name, avatar, hideAvatarBelowTablet, children }: Props) {
+export function NameWithAvatar({ name, avatar, hideAvatarBelowTablet, children }: INameWithAvatarProps) {
   return (
     <Wrap>
       <AvatarSlot $hideBelowTablet={hideAvatarBelowTablet}>

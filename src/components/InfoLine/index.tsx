@@ -5,7 +5,7 @@ import { LucideIcon } from 'lucide-react';
 // Local
 import { Action, Badge, Body, Frame, Item, Label, Panel } from './styles';
 
-interface Props {
+interface IInfoLineProps {
   icon: LucideIcon;
   label?: string;
   empty?: boolean;
@@ -13,7 +13,7 @@ interface Props {
   children: ReactNode;
 }
 
-export function InfoLine({ icon: Icon, label, empty = false, action, children }: Props) {
+export function InfoLine({ icon: Icon, label, empty = false, action, children }: IInfoLineProps) {
   return (
     <Item $empty={empty}>
       <Badge $empty={empty}>

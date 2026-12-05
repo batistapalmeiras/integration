@@ -6,7 +6,7 @@ import { FilterX } from 'lucide-react';
 // Local
 import { FooterContent, Group, GroupTitle } from './styles';
 
-interface Props {
+interface IFiltersSheetProps {
   close: () => void;
   onApply: () => void;
   onClear: () => void;
@@ -14,7 +14,7 @@ interface Props {
   children: ReactNode;
 }
 
-export function FiltersSheet({ close, onApply, onClear, canClear, children }: Props) {
+export function FiltersSheet({ close, onApply, onClear, canClear, children }: IFiltersSheetProps) {
   return (
     <>
       <ModalTitle onClose={close}>Filtros</ModalTitle>
@@ -33,12 +33,12 @@ export function FiltersSheet({ close, onApply, onClear, canClear, children }: Pr
   );
 }
 
-interface GroupProps {
+interface IFilterGroupProps {
   title?: string;
   children: ReactNode;
 }
 
-export function FilterGroup({ title, children }: GroupProps) {
+export function FilterGroup({ title, children }: IFilterGroupProps) {
   return (
     <Group>
       {title && <GroupTitle>{title}</GroupTitle>}

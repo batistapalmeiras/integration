@@ -3,16 +3,16 @@ import { Control, Controller, FieldPath } from 'react-hook-form';
 // Libs
 import { RadioGroup, RadioGroupOption } from 'bp-kit';
 // Local
-import { MembershipFormValues } from '../schema';
+import { MembershipFormValues } from '../model/types';
 
-interface Props {
+interface IChoiceFieldProps {
   control: Control<MembershipFormValues>;
   name: FieldPath<MembershipFormValues>;
   label: string;
   options: RadioGroupOption[];
 }
 
-export function ChoiceField({ control, name, label, options }: Props) {
+export function ChoiceField({ control, name, label, options }: IChoiceFieldProps) {
   return (
     <Controller
       control={control}

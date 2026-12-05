@@ -1,6 +1,6 @@
 // Local
-import { MOCK_FORMS, MOCK_RESPONSES, MOCK_TYPES } from '../../../src/pages/Forms/mock';
-import { FormDefinition, FormField, FormResponse, FormType } from '../../../src/pages/Forms/types';
+import { MOCK_FORMS, MOCK_RESPONSES, MOCK_TYPES } from '../../../src/features/forms/services/mock';
+import { FormDefinition, FormField, FormResponse, FormType } from '../../../src/features/forms/model/types';
 
 export function formById(id: string): FormDefinition {
   const form = MOCK_FORMS.find((item) => item.id === id);

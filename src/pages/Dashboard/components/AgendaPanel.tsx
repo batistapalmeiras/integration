@@ -68,13 +68,13 @@ export function agendaEntries({
 
 export const AGENDA_TITLE = 'Próximos dias';
 
-interface Props {
+interface IAgendaPanelProps {
   entries: AgendaEntry[];
   emptyText: string;
   titled?: boolean;
 }
 
-export function AgendaPanel({ entries, emptyText, titled = true }: Props) {
+export function AgendaPanel({ entries, emptyText, titled = true }: IAgendaPanelProps) {
   return (
     <Panel aria-labelledby="agenda">
       {titled && <PanelTitle id="agenda">{AGENDA_TITLE}</PanelTitle>}

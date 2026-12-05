@@ -8,13 +8,13 @@ import { errorMessage } from '../../lib/queryCache';
 import { PersonNote } from '../../domain/personNotes';
 import { updatePersonNote } from '../../repositories/personNotes';
 
-interface Props {
+interface IEditNoteModalProps {
   note: PersonNote;
   onSaved: () => Promise<void>;
   close: () => void;
 }
 
-export function EditNoteModal({ note, onSaved, close }: Props) {
+export function EditNoteModal({ note, onSaved, close }: IEditNoteModalProps) {
   const { show: showToast, toast } = useToast();
   const [draft, setDraft] = useState(note.body);
   const [saving, setSaving] = useState(false);

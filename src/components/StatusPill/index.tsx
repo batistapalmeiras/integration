@@ -31,12 +31,12 @@ export const TonePill = styled.span<{ $tone: string }>`
   }}
 `;
 
-interface Props {
+interface IStatusPillProps {
   person: DisplayStatusInput;
   compact?: boolean;
 }
 
-export function StatusPill({ person, compact }: Props) {
+export function StatusPill({ person, compact }: IStatusPillProps) {
   const meta = getDisplayStatusMeta(person);
   const Icon = meta.icon;
   const label = compact ? (meta.compactLabel ?? meta.label) : meta.label;

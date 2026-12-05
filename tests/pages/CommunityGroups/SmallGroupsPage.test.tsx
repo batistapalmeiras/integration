@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 // Local
 import { clearQueries } from '../../../src/lib/queryCache';
-import { SmallGroupsPage } from '../../../src/pages/CommunityGroups/SmallGroups';
+import { SmallGroupsPage } from '../../../src/features/community/pages/SmallGroups';
 import { countSmallGroupPeople, listSmallGroupsWithCounts } from '../../../src/repositories/communityGroups';
 import { countMembers } from '../../../src/repositories/memberRecords';
 import { UserRole } from '../../../src/types/enums';

@@ -20,13 +20,13 @@ const EntryTh = styled(Th)`
   min-width: ${ENTRY_COLUMN_WIDTH};
 `;
 
-interface Props {
+interface IEntryTypeTableProps {
   rows: EntryTypeRow[];
   onSelect?: (id: string) => void;
   photoUrls?: Record<string, string>;
 }
 
-export function EntryTypeTable({ rows, onSelect, photoUrls }: Props) {
+export function EntryTypeTable({ rows, onSelect, photoUrls }: IEntryTypeTableProps) {
   return (
     <TableWrapper>
       <Table>

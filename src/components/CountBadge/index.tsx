@@ -7,14 +7,14 @@ export function TextBadge({ children }: { children: string }) {
   return <Badge>{children}</Badge>;
 }
 
-interface Props {
+interface ICountBadgeProps {
   icon: LucideIcon;
   count: number;
   singular: string;
   plural: string;
 }
 
-export function CountBadge({ icon: Icon, count, singular, plural }: Props) {
+export function CountBadge({ icon: Icon, count, singular, plural }: ICountBadgeProps) {
   return (
     <Badge>
       <Icon size={14} />

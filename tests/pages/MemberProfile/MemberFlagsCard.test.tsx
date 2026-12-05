@@ -1,7 +1,7 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { MemberFlagsCard } from '../../../src/pages/MemberProfile/components/MemberFlagsCard';
+import { MemberFlagsCard } from '../../../src/features/members/components/MemberProfile/components/MemberFlagsCard';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 

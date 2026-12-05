@@ -1,7 +1,7 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { FamilyPanel } from '../../../src/pages/MemberProfile/components/FamilyPanel';
+import { FamilyPanel } from '../../../src/features/members/components/MemberProfile/components/FamilyPanel';
 import { renderScreen } from '../../support/render';
 
 describe('family panel', () => {

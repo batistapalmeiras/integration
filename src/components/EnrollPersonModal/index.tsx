@@ -19,14 +19,14 @@ interface Candidate {
   name: string;
 }
 
-interface Props<T extends Candidate> {
+interface IEnrollPersonModalProps<T extends Candidate> {
   title: string;
   loadCandidates: () => Promise<T[]>;
   close: () => void;
   onEnroll: (person: T) => Promise<void>;
 }
 
-export function EnrollPersonModal<T extends Candidate>({ title, loadCandidates, close, onEnroll }: Props<T>) {
+export function EnrollPersonModal<T extends Candidate>({ title, loadCandidates, close, onEnroll }: IEnrollPersonModalProps<T>) {
   const [candidates, setCandidates] = useState<T[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const {

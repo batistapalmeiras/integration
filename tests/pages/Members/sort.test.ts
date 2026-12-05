@@ -1,5 +1,5 @@
 // Local
-import { isMemberSort, sortByName } from '../../../src/pages/Members/sort';
+import { isMemberSort, sortByName } from '../../../src/features/members/model/sort';
 
 const people = [{ name: 'Érica' }, { name: 'Bruno' }, { name: 'Ana' }, { name: 'Álvaro' }];
 

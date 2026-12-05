@@ -1,5 +1,5 @@
 // Local
-import { stepSchemas } from '../../../src/features/membershipForm/schema';
+import { stepSchemas } from '../../../src/features/membershipForm/model/schemas';
 
 const photo = stepSchemas(false)[1];
 const journey = stepSchemas(false)[3];

@@ -12,11 +12,11 @@ import { CouncilModal } from '../../features/councils';
 import { formatDate } from '../../domain/dates';
 import { useCouncils } from '../../queries/councils';
 import { useMemberPhotoUrls } from '../../queries/memberPhotos';
-import { photoOwnersOf } from '../../repositories/memberPhotos';
+import { photoOwnersOf } from '../../domain/memberPhotos';
 import { AppRoute } from '../../routes/paths';
 import { UserRole } from '../../types/enums';
 // Local
-import { useRole } from '../../features/access/useRole';
+import { useRole } from '../../features/access';
 import { useMembershipQueue } from './hooks/useMembershipQueue';
 import { CouncilBar, CouncilLabel } from './styles';
 

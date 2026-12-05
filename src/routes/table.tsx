@@ -12,9 +12,7 @@ import {
   TEACHING_ROLES,
   UserRole,
 } from '../types/enums';
-import { OwnProfileRedirect } from '../pages/Profile/OwnProfileRedirect';
-import { ProfileShell } from '../pages/Profile/components/ProfileShell';
-import { LogoutSection } from '../pages/Profile/components/LogoutSection';
+import { LogoutSection, OwnProfileRedirect, ProfileShell } from '../features/members';
 import { LEGACY_CLASSES_PATH, LegacyClassesRedirect } from './LegacyClassesRedirect';
 import {
   BirthdaysPage,

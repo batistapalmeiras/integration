@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { GroupNames } from '../../../src/pages/MemberProfile/components/GroupNames';
+import { GroupNames } from '../../../src/features/members/components/MemberProfile/components/GroupNames';
 import { renderScreen } from '../../support/render';
 
 describe('group names', () => {

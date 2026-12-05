@@ -1,7 +1,7 @@
 // React
 import { ComponentType } from 'react';
 // Local
-import { useRole } from '../../features/access/useRole';
+import { useRole } from '../../features/access';
 import { EffectiveRole, UserRole } from '../../types/enums';
 import { AdminDashboard } from './views/AdminDashboard';
 import { IntegrationTeamDashboard } from './views/IntegrationTeamDashboard';

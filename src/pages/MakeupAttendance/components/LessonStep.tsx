@@ -11,7 +11,7 @@ import { ErrorMsg, Form } from '../../../components/PublicPage/styles';
 import { ConfirmBlock, VideoWrapper } from '../styles';
 import { makeupAttendanceSchema, MakeupAttendanceFormValues } from '../validators/schema';
 
-interface Props {
+interface ILessonStepProps {
   lessonNumber: number;
   submitting: boolean;
   submitError: string | null;
@@ -19,7 +19,7 @@ interface Props {
   onBack: () => void;
 }
 
-export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, onBack }: Props) {
+export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, onBack }: ILessonStepProps) {
   const [showForm, setShowForm] = useState(false);
   const videoId = getMakeupVideoId(lessonNumber);
   const {

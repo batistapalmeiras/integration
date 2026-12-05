@@ -6,11 +6,11 @@ import { LOAD_RETRY_MESSAGE } from '../../../domain/text';
 import { useActiveCohortSchedule } from '../../../queries/public';
 import { ConfirmationList, StepStack } from '../styles';
 
-interface Props {
+interface IIntroStepProps {
   onContinue: () => void;
 }
 
-export function IntroStep({ onContinue }: Props) {
+export function IntroStep({ onContinue }: IIntroStepProps) {
   const { data: schedule, loading, error } = useActiveCohortSchedule();
   const hasActiveCohort = !loading && !!schedule && schedule.lesson_dates?.length > 0;
 

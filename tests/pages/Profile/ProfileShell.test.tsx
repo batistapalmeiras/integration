@@ -5,7 +5,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { FlowContext } from '../../../src/components/Layout/flow';
-import { ProfileShell } from '../../../src/pages/Profile/components/ProfileShell';
+import { ProfileShell } from '../../../src/features/members/components/ProfileShell';
 import { AppRoute, profileAccessPath, profilePath } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';

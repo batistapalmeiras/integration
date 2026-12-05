@@ -11,14 +11,14 @@ import { useZipLookup } from './useZipLookup';
 
 export type { ZipAddress } from '../../types/address';
 
-interface Props<T extends FieldValues> {
+interface IZipFieldProps<T extends FieldValues> {
   control: Control<T>;
   name: Path<T>;
   onAddress: (address: ZipAddress) => void;
   children?: (state: { looking: boolean }) => ReactNode;
 }
 
-export function ZipField<T extends FieldValues>({ control, name, onAddress, children }: Props<T>) {
+export function ZipField<T extends FieldValues>({ control, name, onAddress, children }: IZipFieldProps<T>) {
   const zip = useWatch({ control, name });
   const { looking, notFound } = useZipLookup(String(zip ?? ''), onAddress);
 

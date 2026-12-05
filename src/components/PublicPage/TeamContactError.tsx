@@ -12,12 +12,12 @@ const CONTACT_LIST_LABELS: Record<ContactStage, string> = {
   class: 'Equipe da Classe de Integração',
 };
 
-interface Props {
+interface ITeamContactErrorProps {
   message: string | null;
   stage?: ContactStage;
 }
 
-export function TeamContactError({ message, stage = 'welcome' }: Props) {
+export function TeamContactError({ message, stage = 'welcome' }: ITeamContactErrorProps) {
   const contacts = useQuery(queryKeys.publicTeamContacts(stage), () => listTeamContacts(stage), {
     staleTime: REFERENCE_STALE_TIME,
   });

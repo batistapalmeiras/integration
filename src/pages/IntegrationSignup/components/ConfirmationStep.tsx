@@ -6,11 +6,11 @@ import { formatDate } from '../../../domain/dates';
 import { CohortSchedule } from '../../../repositories/publicForms';
 import { ConfirmationList, StepStack } from '../styles';
 
-interface Props {
+interface IConfirmationStepProps {
   result: CohortSchedule;
 }
 
-export function ConfirmationStep({ result }: Props) {
+export function ConfirmationStep({ result }: IConfirmationStepProps) {
   return (
     <StepStack>
       <InfoBox variant="success" icon={CheckCircle2}>

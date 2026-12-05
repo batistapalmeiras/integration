@@ -27,54 +27,54 @@ export const MembershipInterestPage = lazyPage(() => import('../pages/Membership
 export const MembershipSignupPage = lazyPage(() => import('../pages/MembershipSignup'), 'MembershipSignupPage');
 
 export const DashboardPage = lazyPage(() => import('../pages/Dashboard'), 'DashboardPage');
-export const ProfilePage = lazyPage(() => import('../pages/Profile'), 'ProfilePage');
-export const ViewRolePage = lazyPage(() => import('../pages/Profile/ViewRole'), 'ViewRolePage');
+export const ProfilePage = lazyPage(() => import('../features/members/pages/Profile'), 'ProfilePage');
+export const ViewRolePage = lazyPage(() => import('../features/members/pages/ViewRole'), 'ViewRolePage');
 
-export const VisitorsPage = lazyPage(() => import('../pages/Visitors'), 'VisitorsPage');
-export const ArchivedVisitorsPage = lazyPage(() => import('../pages/Visitors/Archived'), 'ArchivedVisitorsPage');
-export const VisitorDetailPage = lazyPage(() => import('../pages/Visitors/Detail'), 'VisitorDetailPage');
-export const VisitorInfoPage = lazyPage(() => import('../pages/Visitors/Info'), 'VisitorInfoPage');
-export const CoffeePage = lazyPage(() => import('../pages/Coffee'), 'CoffeePage');
-export const ClassesPage = lazyPage(() => import('../pages/Classes'), 'ClassesPage');
+export const VisitorsPage = lazyPage(() => import('../features/visitors/pages/VisitorList'), 'VisitorsPage');
+export const ArchivedVisitorsPage = lazyPage(() => import('../features/visitors/pages/ArchivedVisitors'), 'ArchivedVisitorsPage');
+export const VisitorDetailPage = lazyPage(() => import('../features/visitors/pages/VisitorDetail'), 'VisitorDetailPage');
+export const VisitorInfoPage = lazyPage(() => import('../features/visitors/pages/VisitorInfo'), 'VisitorInfoPage');
+export const CoffeePage = lazyPage(() => import('../features/coffee/pages/Coffee'), 'CoffeePage');
+export const ClassesPage = lazyPage(() => import('../features/classes/pages/Classes'), 'ClassesPage');
 export const MembershipPage = lazyPage(() => import('../pages/Membership'), 'MembershipPage');
-export const ConfirmMemberPage = lazyPage(() => import('../pages/ConfirmMember'), 'ConfirmMemberPage');
+export const ConfirmMemberPage = lazyPage(() => import('../features/visitors/pages/ConfirmMember'), 'ConfirmMemberPage');
 
-export const MembersPage = lazyPage(() => import('../pages/Members'), 'MembersPage');
-export const MemberProfilePage = lazyPage(() => import('../pages/MemberProfile'), 'MemberProfilePage');
-export const ConsolidationPage = lazyPage(() => import('../pages/Consolidation'), 'ConsolidationPage');
+export const MembersPage = lazyPage(() => import('../features/members/pages/MemberList'), 'MembersPage');
+export const MemberProfilePage = lazyPage(() => import('../features/members/pages/MemberProfile'), 'MemberProfilePage');
+export const ConsolidationPage = lazyPage(() => import('../features/consolidation/pages/Queue'), 'ConsolidationPage');
 export const ConsolidationHistoryPage = lazyPage(
-  () => import('../pages/Consolidation/History'),
+  () => import('../features/consolidation/pages/History'),
   'ConsolidationHistoryPage',
 );
-export const BirthdaysPage = lazyPage(() => import('../pages/Birthdays'), 'BirthdaysPage');
+export const BirthdaysPage = lazyPage(() => import('../features/birthdays'), 'BirthdaysPage');
 export const NeighborhoodMapPage = lazyPage(() => import('../pages/NeighborhoodMap'), 'NeighborhoodMapPage');
-export const MinistriesPage = lazyPage(() => import('../pages/CommunityGroups/Ministries'), 'MinistriesPage');
-export const SmallGroupsPage = lazyPage(() => import('../pages/CommunityGroups/SmallGroups'), 'SmallGroupsPage');
+export const MinistriesPage = lazyPage(() => import('../features/community/pages/Ministries'), 'MinistriesPage');
+export const SmallGroupsPage = lazyPage(() => import('../features/community/pages/SmallGroups'), 'SmallGroupsPage');
 export const CommunityGroupDetailPage = lazyPage(
-  () => import('../pages/CommunityGroups/Detail'),
+  () => import('../features/community/pages/GroupDetail'),
   'CommunityGroupDetailPage',
 );
-export const VolunteersPage = lazyPage(() => import('../pages/Volunteers'), 'VolunteersPage');
+export const VolunteersPage = lazyPage(() => import('../features/volunteers'), 'VolunteersPage');
 
-export const ReportsPage = lazyPage(() => import('../pages/Reports'), 'ReportsPage');
+export const ReportsPage = lazyPage(() => import('../features/reports'), 'ReportsPage');
 export const CoffeeHistoryPage = lazyPage(
-  () => import('../pages/Reports/components/CoffeeHistoryPage'),
+  () => import('../features/coffee/pages/CoffeeHistory'),
   'CoffeeHistoryPage',
 );
 export const CoffeeRosterPage = lazyPage(
-  () => import('../pages/Reports/components/CoffeeRosterPage'),
+  () => import('../features/coffee/pages/CoffeeRoster'),
   'CoffeeRosterPage',
 );
-export const CouncilsPage = lazyPage(() => import('../pages/Reports/components/CouncilsPage'), 'CouncilsPage');
+export const CouncilsPage = lazyPage(() => import('../features/councils/pages/Councils'), 'CouncilsPage');
 export const CouncilRosterPage = lazyPage(
-  () => import('../pages/Reports/components/CouncilRosterPage'),
+  () => import('../features/councils/pages/CouncilRoster'),
   'CouncilRosterPage',
 );
-export const CohortsListPage = lazyPage(() => import('../pages/Reports/components/CohortsListPage'), 'CohortsListPage');
+export const CohortsListPage = lazyPage(() => import('../features/classes/pages/CohortList'), 'CohortsListPage');
 export const CohortRosterPage = lazyPage(
-  () => import('../pages/Reports/components/CohortRosterPage'),
+  () => import('../features/classes/pages/CohortRoster'),
   'CohortRosterPage',
 );
 
-export const FormsRoutes = lazyPage(() => import('../pages/Forms/routes'), 'FormsRoutes');
-export const FormPublicPage = lazyPage(() => import('../pages/Forms/Public'), 'FormPublicPage');
+export const FormsRoutes = lazyPage(() => import('../features/forms'), 'FormsRoutes');
+export const FormPublicPage = lazyPage(() => import('../features/forms/pages/FormPublic'), 'FormPublicPage');

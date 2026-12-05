@@ -6,14 +6,14 @@ import { ArrowLeft, SearchX } from 'lucide-react';
 // Local
 import { Action, IconCircle, Texts, Wrapper } from './styles';
 
-interface Props {
+interface INotFoundProps {
   title: string;
   description: string;
   backTo: string;
   backLabel: string;
 }
 
-export function NotFound({ title, description, backTo, backLabel }: Props) {
+export function NotFound({ title, description, backTo, backLabel }: INotFoundProps) {
   const navigate = useNavigate();
 
   return (

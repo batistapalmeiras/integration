@@ -7,7 +7,7 @@ import { Circle, NameText, PhotoImage, PhotoNameRow, Square } from './styles';
 
 export { SQUARE_PHOTO_RADIUS } from './styles';
 
-interface Props {
+interface IMemberPhotoProps {
   url: string | null;
   size: number;
   shape?: 'circle' | 'square';
@@ -15,7 +15,7 @@ interface Props {
   fluid?: boolean;
 }
 
-export function MemberPhoto({ url, size, shape = 'circle', interactive = false, fluid = false }: Props) {
+export function MemberPhoto({ url, size, shape = 'circle', interactive = false, fluid = false }: IMemberPhotoProps) {
   const content = url ? <PhotoImage src={url} alt="" /> : <UserRound size={Math.round(size * 0.35)} aria-hidden="true" />;
   return shape === 'square' ? (
     <Square $size={size} $interactive={interactive} $fluid={fluid}>

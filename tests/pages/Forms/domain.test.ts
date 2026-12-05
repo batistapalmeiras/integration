@@ -1,20 +1,10 @@
 // Local
-import {
-  choiceTotals,
-  emptyForm,
-  findPerson,
-  formsUsingType,
-  formStatus,
-  moveItem,
-  newField,
-  placementFor,
-  uniqueSlug,
-  validateForm,
-  validateType,
-  waitlistPosition,
-} from '../../../src/pages/Forms/domain';
-import { MOCK_FORMS, MOCK_PEOPLE } from '../../../src/pages/Forms/mock';
-import { FormDefinition } from '../../../src/pages/Forms/types';
+import { choiceTotals, findPerson, placementFor, waitlistPosition } from '../../../src/features/forms/model/responses';
+import { emptyForm, formsUsingType, formStatus, uniqueSlug } from '../../../src/features/forms/model/forms';
+import { moveItem, newField } from '../../../src/features/forms/model/fields';
+import { validateForm, validateType } from '../../../src/features/forms/model/validation';
+import { MOCK_FORMS, MOCK_PEOPLE } from '../../../src/features/forms/services/mock';
+import { FormDefinition } from '../../../src/features/forms/model/types';
 import { fieldById, formById, responsesOf, typeById } from './support';
 
 const COUPLES = formById('form-couples');

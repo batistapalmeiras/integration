@@ -27,7 +27,7 @@ export interface SectionItem {
   icon: LucideIcon;
 }
 
-interface Props {
+interface ISectionShellProps {
   title?: string;
   items?: SectionItem[];
   switcher?: boolean;
@@ -35,7 +35,7 @@ interface Props {
   children: ReactNode;
 }
 
-export function SectionShell({ title = '', items = [], switcher = false, wide = false, children }: Props) {
+export function SectionShell({ title = '', items = [], switcher = false, wide = false, children }: ISectionShellProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const flowPath = useFlowPath();

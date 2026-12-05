@@ -18,7 +18,7 @@ export function useKnownVisitor() {
   return { known, forget };
 }
 
-interface Props {
+interface IVisitorPhoneFieldProps {
   control: Control<{ phone: string }>;
   known: KnownVisitor | null;
   prompt: string;
@@ -33,7 +33,7 @@ export function NotYouLink({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function VisitorPhoneField({ control, known, prompt, knownPrompt }: Props) {
+export function VisitorPhoneField({ control, known, prompt, knownPrompt }: IVisitorPhoneFieldProps) {
   if (known) {
     return (
       <>

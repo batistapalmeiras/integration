@@ -25,3 +25,14 @@ export function canChangeRole(actor: RoleHolder, volunteer: RoleHolder, target: 
 export function defaultVolunteerPassword(): string {
   return `BatistaPalmeiras@${new Date().getFullYear()}`;
 }
+
+export interface VolunteerRow {
+  id: string;
+  personId: string;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  origin: string;
+  role: UserRole;
+  membershipStatus: string | null;
+}

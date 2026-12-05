@@ -4,13 +4,9 @@ import { Route, Routes } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { ProfilePage } from '../../../src/pages/Profile';
-import {
-  createVolunteer,
-  getVolunteer,
-  getVolunteerByPerson,
-  VolunteerRow,
-} from '../../../src/repositories/volunteers';
+import { ProfilePage } from '../../../src/features/members/pages/Profile';
+import { VolunteerRow } from '../../../src/domain/volunteers';
+import { createVolunteer, getVolunteer, getVolunteerByPerson } from '../../../src/repositories/volunteers';
 import { profileAccessPath, profilePath } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
@@ -22,7 +18,7 @@ vi.mock('../../../src/repositories/volunteers', async (importOriginal) => ({
   createVolunteer: vi.fn(),
 }));
 
-vi.mock('../../../src/pages/MemberProfile', () => ({
+vi.mock('../../../src/features/members/components/MemberProfile', () => ({
   MemberProfile: ({ id }: { id: string }) => <p>{`ficha:${id}`}</p>,
 }));
 

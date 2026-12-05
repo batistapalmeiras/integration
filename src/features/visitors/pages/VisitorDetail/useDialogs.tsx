@@ -1,0 +1,135 @@
+// React
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+// Libs
+import { BottomSheet, Button, ModalTitle, useModal, useToast } from 'bp-kit';
+import { Archive, Pencil, RotateCcw, Trash2 } from 'lucide-react';
+// Components
+import { ConfirmDialog } from '../../../../components/ConfirmDialog';
+import { OptionsMenuActions } from '../../../../components/OptionsMenu';
+// Local
+import { errorMessage } from '../../../../lib/queryCache';
+import { AppRoute } from '../../../../routes/paths';
+import { IUseDialogsProps } from './types';
+import { EditVisitorForm } from './components/EditVisitorForm';
+
+export function useDialogs({ person, canManage, onSave, onArchive, onReactivate, onDelete }: IUseDialogsProps) {
+  const navigate = useNavigate();
+  const { open, close, modal } = useModal('drawer');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { show: showToast, toast } = useToast();
+
+  const canArchive = canManage && person.status !== 'archived';
+  const canDelete = canManage && person.status === 'initial_contact';
+
+  const openEdit = (onBack: () => void) =>
+    open(
+      <>
+        <ModalTitle onClose={close}>Editar dados</ModalTitle>
+        <EditVisitorForm
+          person={person}
+          onSave={async (values) => {
+            await onSave(values);
+            close();
+          }}
+          onBack={onBack}
+        />
+      </>,
+    );
+
+  const confirmDelete = () =>
+    open(
+      <ConfirmDialog
+        title={`Excluir ${person.name}?`}
+        message="Só é possível excluir enquanto a pessoa ainda está no contato inicial. Essa ação não pode ser desfeita."
+        confirmLabel="Excluir"
+        icon={<Trash2 size={16} />}
+        onConfirm={async () => {
+          try {
+            await onDelete();
+            close();
+            navigate(AppRoute.Visitors);
+          } catch (e) {
+            showToast(errorMessage(e) ?? 'Não foi possível excluir.');
+          }
+        }}
+        onClose={close}
+        onBack={backToMenu}
+      />,
+    );
+
+  const openMenu = () => setMenuOpen(true);
+
+  const backToMenu = () => {
+    close();
+    setMenuOpen(true);
+  };
+
+  return {
+    openMenu,
+    openEdit: () => openEdit(close),
+    overlays: (
+      <>
+        {menuOpen && (
+          <BottomSheet title={person.name} height="half" onClose={() => setMenuOpen(false)}>
+            <OptionsMenuActions>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openEdit(backToMenu);
+                }}
+              >
+                <Pencil size={16} />
+                Editar dados
+              </Button>
+              {canArchive && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={async () => {
+                    await onArchive();
+                    setMenuOpen(false);
+                    navigate(AppRoute.Visitors);
+                  }}
+                >
+                  <Archive size={16} />
+                  Arquivar
+                </Button>
+              )}
+              {canManage && person.status === 'archived' && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={async () => {
+                    await onReactivate();
+                    setMenuOpen(false);
+                  }}
+                >
+                  <RotateCcw size={16} />
+                  Reativar
+                </Button>
+              )}
+              {canDelete && (
+                <Button
+                  type="button"
+                  variant="danger"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    confirmDelete();
+                  }}
+                >
+                  <Trash2 size={16} />
+                  Excluir cadastro
+                </Button>
+              )}
+            </OptionsMenuActions>
+          </BottomSheet>
+        )}
+        {modal}
+        {toast}
+      </>
+    ),
+  };
+}

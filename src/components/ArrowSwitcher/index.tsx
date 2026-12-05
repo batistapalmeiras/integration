@@ -8,7 +8,7 @@ import { ActionRow, Arrow, Label, Row, Wrapper } from './styles';
 
 export { ActionRow as SwitcherActionRow };
 
-interface Props {
+interface IArrowSwitcherProps {
   title: string;
   caption?: string;
   previousLabel: string;
@@ -18,7 +18,7 @@ interface Props {
   action?: ReactNode;
 }
 
-export function ArrowSwitcher({ title, caption, previousLabel, nextLabel, onPrevious, onNext, action }: Props) {
+export function ArrowSwitcher({ title, caption, previousLabel, nextLabel, onPrevious, onNext, action }: IArrowSwitcherProps) {
   return (
     <Row>
       <Wrapper>

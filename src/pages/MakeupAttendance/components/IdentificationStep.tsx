@@ -14,11 +14,11 @@ import { checkMakeupPhone, MakeupLessons } from '../../../repositories/publicFor
 
 const identificationSchema = z.object({ phone: completePhone });
 
-interface Props {
+interface IIdentificationStepProps {
   onFound: (phone: string, lessons: MakeupLessons) => void;
 }
 
-export function IdentificationStep({ onFound }: Props) {
+export function IdentificationStep({ onFound }: IIdentificationStepProps) {
   const { known, forget } = useKnownVisitor();
   const { control, handleSubmit, setValue } = useForm<z.infer<typeof identificationSchema>>({
     resolver: zodResolver(identificationSchema),

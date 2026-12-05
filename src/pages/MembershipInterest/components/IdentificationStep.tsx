@@ -11,15 +11,16 @@ import { TeamContactError } from '../../../components/PublicPage/TeamContactErro
 import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
 import { useAsyncAction } from '../../../lib/useAsyncAction';
 import { completePhone } from '../../../lib/validation';
-import { checkMembershipInterestPhone, MembershipInterestCheck } from '../../../repositories/publicForms';
+import { checkMembershipInterestPhone } from '../../../repositories/publicForms';
+import { MembershipInterestCheck } from '../../../domain/publicMembership';
 
 const identificationSchema = z.object({ phone: completePhone });
 
-interface Props {
+interface IIdentificationStepProps {
   onFound: (phone: string, check: MembershipInterestCheck) => void;
 }
 
-export function IdentificationStep({ onFound }: Props) {
+export function IdentificationStep({ onFound }: IIdentificationStepProps) {
   const { known, forget } = useKnownVisitor();
   const { control, handleSubmit, setValue } = useForm<z.infer<typeof identificationSchema>>({
     resolver: zodResolver(identificationSchema),

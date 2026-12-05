@@ -3,16 +3,16 @@ import { Navigate } from 'react-router-dom';
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { useRole } from '../features/access/useRole';
+import { useRole } from '../features/access';
 import { UserRole } from '../types/enums';
 import { AppRoute } from './paths';
 
-interface Props {
+interface IProtectedRouteProps {
   children: React.ReactNode;
   roles?: UserRole[];
 }
 
-export function ProtectedRoute({ children, roles }: Props) {
+export function ProtectedRoute({ children, roles }: IProtectedRouteProps) {
   const { user, loading } = useAuthCtx();
   const role = useRole();
 

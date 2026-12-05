@@ -1,24 +1,26 @@
 // Local
 import { formatCPF, maskCEP, maskPhone, onlyDigits } from 'bp-kit';
 import {
+  ADDRESS_KEYS,
   COUNTED_MEMBERSHIP_STATUSES,
   Gender,
   MaritalStatus,
+  MemberAddress,
+  MemberPage,
   MemberProfile,
   MemberRecord,
-  MembershipStatus,
+  MemberRow,
   toGender,
   toMaritalStatus,
   toMembershipStatus,
 } from '../domain/memberRecords';
-import { EntryType, toEntryType } from '../types/church';
+import { toEntryType } from '../types/church';
 import { groupNames } from '../domain/communityGroups';
-import { CouncilDate } from '../domain/councils';
-import { isMemberFlag, MemberFlag, MemberFlagMark } from '../domain/memberFlags';
-import { MemberNeighborhood, neighborhoodOf } from '../domain/neighborhoods';
+import { isMemberFlag } from '../domain/memberFlags';
+import { neighborhoodOf } from '../domain/neighborhoods';
 import { PersonSensitive } from '../domain/personSensitive';
 import { supabase } from '../lib/supabase';
-import { PhotoOwner, photoOwnerOf } from './memberPhotos';
+import { photoOwnerOf } from '../domain/memberPhotos';
 
 export async function countMembers(): Promise<number> {
   const { count, error } = await supabase
@@ -46,19 +48,6 @@ const PROFILE_COLUMNS = {
 } as const satisfies Record<keyof MemberProfile, string>;
 
 type ProfileKey = keyof typeof PROFILE_COLUMNS;
-
-const ADDRESS_KEYS = [
-  'addressZip',
-  'addressStreet',
-  'addressNumber',
-  'addressComplement',
-  'addressNeighborhood',
-  'addressCity',
-  'addressState',
-  'addressReference',
-] as const satisfies readonly ProfileKey[];
-
-export type MemberAddress = Pick<MemberRecord, (typeof ADDRESS_KEYS)[number]>;
 
 const blankToNull = (value: string) => (value.trim() === '' ? null : value.trim());
 
@@ -98,40 +87,6 @@ export async function getPersonRecords(personId: string): Promise<PersonRecords>
     sensitive: data.person_sensitive,
     memberProfile: data.member_profiles ? toMemberProfile(data.member_profiles) : null,
   };
-}
-
-interface MemberRecordInfo {
-  createdAt: string;
-  origin: string;
-  visitedOn: string | null;
-  membershipInterestSentAt: string | null;
-  communityJoins: CommunityJoin[];
-  council: CouncilDate | null;
-  photo: PhotoOwner | null;
-}
-
-interface CommunityJoin {
-  kind: 'small_group' | 'ministry';
-  name: string;
-  joinedAt: string;
-}
-
-interface MemberCommunity {
-  smallGroupIds: string[];
-  smallGroupNames: string[];
-  ministryIds: string[];
-  ministryNames: string[];
-  leaderOfSmallGroupIds: string[];
-  hostOfSmallGroupIds: string[];
-  leaderOfMinistryIds: string[];
-}
-
-export interface MemberPage {
-  record: MemberRecord;
-  info: MemberRecordInfo;
-  community: MemberCommunity;
-  flags: MemberFlagMark[];
-  registrationConfirmedAt: string | null;
 }
 
 const MEMBER_PAGE_COLUMNS =
@@ -249,23 +204,6 @@ export async function saveMemberRecord(personId: string, record: MemberRecord): 
   ]);
   const failure = results.find((result) => result.error)?.error;
   if (failure) throw failure;
-}
-
-export interface MemberRow {
-  id: string;
-  name: string;
-  phone: string | null;
-  entry_type: EntryType | null;
-  membership_status: MembershipStatus;
-  photo: PhotoOwner | null;
-  flags: MemberFlag[];
-  birthDate: string | null;
-  gender: Gender | null;
-  maritalStatus: MaritalStatus | null;
-  inSmallGroup: boolean;
-  inMinistry: boolean;
-  registrationConfirmed: boolean;
-  neighborhood: MemberNeighborhood | null;
 }
 
 export async function listMemberRows(): Promise<MemberRow[]> {

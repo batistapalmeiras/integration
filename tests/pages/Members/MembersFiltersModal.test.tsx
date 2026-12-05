@@ -2,8 +2,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { MembersFiltersModal } from '../../../src/pages/Members/components/MembersFiltersModal';
-import { DEFAULT_MEMBER_FILTERS, NO_MEMBER_FILTERS } from '../../../src/pages/Members/filters';
+import { MembersFiltersModal } from '../../../src/features/members/pages/MemberList/components/MembersFiltersModal';
+import { DEFAULT_MEMBER_FILTERS, NO_MEMBER_FILTERS } from '../../../src/features/members/model/constants';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 

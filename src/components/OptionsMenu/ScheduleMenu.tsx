@@ -6,7 +6,7 @@ import { History, Pencil, Plus } from 'lucide-react';
 // Local
 import { OptionsMenuActions } from './styles';
 
-interface Props {
+interface IScheduleMenuProps {
   title: string;
   createLabel: string;
   createBlockedHint: string;
@@ -26,7 +26,7 @@ export function ScheduleMenu({
   onCreate,
   onEdit,
   onClose,
-}: Props) {
+}: IScheduleMenuProps) {
   const navigate = useNavigate();
   const closeThen = (action: () => void) => () => {
     onClose();

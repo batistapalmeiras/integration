@@ -5,7 +5,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { NeighborhoodMapPage } from '../../../src/pages/NeighborhoodMap';
-import { membersPath } from '../../../src/pages/Members/persistence';
+import { membersPath } from '../../../src/routes/membersPath';
 import { listMemberAddresses } from '../../../src/repositories/neighborhoods';
 import { AppRoute } from '../../../src/routes/paths';
 import { UserRole } from '../../../src/types/enums';

@@ -9,14 +9,14 @@ import { NeighborhoodRanking, NeighborhoodRow } from '../../../components/Neighb
 import { NeighborhoodStat } from '../../../domain/neighborhoods';
 import { Sheet, SheetAction, SheetBody, SheetChevron, SheetHeader, SheetTitle } from '../styles';
 
-interface Props {
+interface INeighborhoodSheetProps {
   stats: NeighborhoodStat[];
   selected: NeighborhoodStat | undefined;
   onSelect: (key: string) => void;
   onShowMembers: () => void;
 }
 
-export function NeighborhoodSheet({ stats, selected, onSelect, onShowMembers }: Props) {
+export function NeighborhoodSheet({ stats, selected, onSelect, onShowMembers }: INeighborhoodSheetProps) {
   const [open, setOpen] = useState(false);
 
   return (

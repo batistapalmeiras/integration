@@ -69,6 +69,19 @@ export interface FamilyTraits {
   motherId: string | null;
 }
 
+export interface Relative {
+  id: string;
+  name: string;
+  relation: FamilyRelation;
+  gender: Gender | null;
+  derived: boolean;
+}
+
+export interface FamilyLink {
+  relativeId: string;
+  relation: FamilyRelation;
+}
+
 const RELATIVE_GENDER: Partial<Record<FamilyRelation, Gender>> = {
   father: 'male',
   grandfather: 'male',

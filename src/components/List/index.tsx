@@ -16,12 +16,12 @@ export {
   ListStatusCell,
 } from './styles';
 
-interface Props {
+interface IListChevronProps {
   label?: string;
   onClick?: () => void;
 }
 
-export function ListChevron({ label, onClick }: Props) {
+export function ListChevron({ label, onClick }: IListChevronProps) {
   if (!onClick) {
     return (
       <ChevronMark aria-hidden="true">

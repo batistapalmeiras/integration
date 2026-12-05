@@ -3,22 +3,22 @@ import { Control, Controller, useWatch } from 'react-hook-form';
 // Libs
 import { InfoBox, MultiSelect, MultiSelectOption, Select, Textarea, TextInput } from 'bp-kit';
 // Local
-import { SmallGroupOption } from '../../../repositories/publicForms';
-import { smallGroupLabel } from '../hooks/usePublicGroups';
+import { SmallGroupOption } from '../../../domain/publicMembership';
+import { smallGroupLabel } from '../model/groups';
 import { LOAD_RETRY_MESSAGE, YES_NO_OPTIONS } from '../../../domain/text';
-import { WANTS_SMALL_GROUP_OPTIONS, WANTS_TO_SERVE_OPTIONS } from '../options';
-import { MembershipFormValues } from '../schema';
+import { WANTS_SMALL_GROUP_OPTIONS, WANTS_TO_SERVE_OPTIONS } from '../model/constants';
+import { MembershipFormValues } from '../model/types';
 import { SelectField } from '../../../components/SelectField';
 import { ChoiceField } from './ChoiceField';
 
-interface Props {
+interface IServeStepProps {
   control: Control<MembershipFormValues>;
   ministries: MultiSelectOption[];
   smallGroups: SmallGroupOption[] | null;
   loadError: boolean;
 }
 
-export function ServeStep({ control, ministries, smallGroups, loadError }: Props) {
+export function ServeStep({ control, ministries, smallGroups, loadError }: IServeStepProps) {
   const wantsToServe = useWatch({ control, name: 'wantsToServe' });
   const wantsSmallGroup = useWatch({ control, name: 'wantsSmallGroup' });
   const secretSociety = useWatch({ control, name: 'secretSociety' });

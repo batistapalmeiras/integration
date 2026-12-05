@@ -1,6 +1,7 @@
 // Local
-import { matchesMember, NO_MEMBER_FILTERS } from '../../../src/pages/Members/filters';
-import { MemberRow } from '../../../src/repositories/memberRecords';
+import { matchesMember } from '../../../src/features/members/model/filters';
+import { NO_MEMBER_FILTERS } from '../../../src/features/members/model/constants';
+import { MemberRow } from '../../../src/domain/memberRecords';
 
 const member = (overrides: Partial<MemberRow>): MemberRow => ({
   id: 'p1',

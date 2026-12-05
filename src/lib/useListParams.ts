@@ -10,7 +10,7 @@ const LIST_PAGE_SIZE = 10;
 const PAGE_PARAM = 'page';
 const SEARCH_PARAM = 'q';
 
-interface Options<K extends string> {
+interface IUseListParamsProps<K extends string> {
   basePath: string;
   filters: PathFilter<K>[];
   stored?: StoredValue<ListFilters<K>>;
@@ -42,7 +42,7 @@ export const pickKeys = <K extends string>(values: string[], labels: Record<K, s
 export const pickFrom = <T extends string>(values: string[], allowed: readonly T[]): T[] =>
   values.flatMap((value) => allowed.filter((item) => item === value));
 
-export function useListParams<K extends string>({ basePath, filters, stored, defaults }: Options<K>) {
+export function useListParams<K extends string>({ basePath, filters, stored, defaults }: IUseListParamsProps<K>) {
   const location = useLocation();
   const navigate = useNavigate();
   const params = new URLSearchParams(location.search);

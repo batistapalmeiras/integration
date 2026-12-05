@@ -7,11 +7,11 @@ import { PageHeader } from '../../components/PageHeader';
 import { FormContent } from '../../components/FormLayout';
 import { clearMustChangePassword } from '../../repositories/profiles';
 
-interface Props {
+interface IForcedChangePasswordPageProps {
   onDone: () => void;
 }
 
-export function ForcedChangePasswordPage({ onDone }: Props) {
+export function ForcedChangePasswordPage({ onDone }: IForcedChangePasswordPageProps) {
   const { user } = useAuthCtx();
   const { control, submit, isSubmitting } = usePasswordForm(async () => {
     if (user) {

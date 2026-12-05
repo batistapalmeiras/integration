@@ -25,12 +25,12 @@ const Badge = styled.span<{ $strong?: boolean }>`
   }
 `;
 
-interface Props {
+interface IDateBadgeProps {
   date: string;
   strong?: boolean;
 }
 
-export function DateBadge({ date, strong }: Props) {
+export function DateBadge({ date, strong }: IDateBadgeProps) {
   return (
     <Badge $strong={strong}>
       {date.slice(8, 10)}

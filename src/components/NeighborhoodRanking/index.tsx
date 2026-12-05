@@ -12,19 +12,19 @@ import {
   RankingItem,
 } from './styles';
 
-interface Props {
+interface INeighborhoodRankingProps {
   stats: NeighborhoodStat[];
   selectedKey: string | undefined;
   onSelect: (key: string) => void;
 }
 
-interface RowProps {
+interface INeighborhoodRowProps {
   stat: NeighborhoodStat;
 }
 
 const memberLabel = (members: number) => `${members} ${members === 1 ? 'membro' : 'membros'}`;
 
-export function NeighborhoodRow({ stat }: RowProps) {
+export function NeighborhoodRow({ stat }: INeighborhoodRowProps) {
   return (
     <NeighborhoodBody>
       <NeighborhoodTop>
@@ -39,7 +39,7 @@ export function NeighborhoodRow({ stat }: RowProps) {
   );
 }
 
-export function NeighborhoodRanking({ stats, selectedKey, onSelect }: Props) {
+export function NeighborhoodRanking({ stats, selectedKey, onSelect }: INeighborhoodRankingProps) {
   return (
     <NeighborhoodList aria-label="Bairros">
       {stats.map((stat) => (

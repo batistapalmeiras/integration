@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 // Libs
 import { Button, ModalActions, ModalTitle, Typography } from 'bp-kit';
 
-interface Props {
+interface IConfirmDialogProps {
   title: string;
   message: ReactNode;
   confirmLabel: string;
@@ -15,7 +15,7 @@ interface Props {
   onBack?: () => void;
 }
 
-export function ConfirmDialog({ title, message, confirmLabel, icon, loading, loadingText, onConfirm, onClose, onBack }: Props) {
+export function ConfirmDialog({ title, message, confirmLabel, icon, loading, loadingText, onConfirm, onClose, onBack }: IConfirmDialogProps) {
   return (
     <>
       <ModalTitle onClose={onClose}>{title}</ModalTitle>

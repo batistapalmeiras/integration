@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { CommunityGroup } from '../../../src/domain/communityGroups';
-import { GroupModal } from '../../../src/pages/CommunityGroups/components/GroupModal';
+import { GroupModal } from '../../../src/features/community/components/GroupModal';
 import { UserRole } from '../../../src/types/enums';
 import { renderScreen } from '../../support/render';
 

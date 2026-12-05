@@ -6,7 +6,7 @@ import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { listMemberRows } from '../../../repositories/memberRecords';
 import { NAV_ITEMS } from '../../../routes/navigation';
-import { membersPath } from '../../Members/persistence';
+import { membersPath } from '../../../routes/membersPath';
 import {
   ChurchActions,
   ChurchButton,

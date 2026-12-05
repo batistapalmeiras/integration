@@ -1,5 +1,5 @@
 // Local
-import { familyFormValues } from '../../../src/features/family/form';
+import { familyFormValues } from '../../../src/features/family/model/form';
 
 describe('family form values', () => {
   it('keeps only the links the general admin registered and leaves out the ones the system works out', () => {

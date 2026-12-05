@@ -1,5 +1,5 @@
 // Local
-import { memberRecordSchema } from '../../../src/features/memberRecord/schema';
+import { memberRecordSchema } from '../../../src/features/memberRecord/model/schemas';
 
 const cpfError = (cpf: string) => memberRecordSchema(false).shape.cpf.safeParse(cpf).error?.issues[0]?.message ?? null;
 

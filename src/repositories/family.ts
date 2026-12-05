@@ -1,21 +1,8 @@
 // Local
-import { FamilyRelation, FamilyTraits, isFamilyRelation, relationRank } from '../domain/family';
-import { Gender, genderOrNull } from '../domain/memberRecords';
+import { FamilyLink, FamilyTraits, isFamilyRelation, Relative, relationRank } from '../domain/family';
+import { genderOrNull } from '../domain/memberRecords';
 import { byName } from '../domain/text';
 import { supabase } from '../lib/supabase';
-
-export interface Relative {
-  id: string;
-  name: string;
-  relation: FamilyRelation;
-  gender: Gender | null;
-  derived: boolean;
-}
-
-export interface FamilyLink {
-  relativeId: string;
-  relation: FamilyRelation;
-}
 
 interface FamilyRow {
   relation: string;

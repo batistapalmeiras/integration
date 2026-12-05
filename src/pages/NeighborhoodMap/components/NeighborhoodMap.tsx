@@ -10,7 +10,7 @@ export interface MapPlace extends NeighborhoodStat {
   position: google.maps.LatLngLiteral;
 }
 
-interface Props {
+interface INeighborhoodMapProps {
   maps: typeof google.maps;
   places: MapPlace[];
   selectedKey: string | undefined;
@@ -43,7 +43,7 @@ function bubbleIcon(maps: typeof google.maps, label: string, radius: number, sel
   };
 }
 
-export function NeighborhoodMap({ maps, places, selectedKey, onSelect }: Props) {
+export function NeighborhoodMap({ maps, places, selectedKey, onSelect }: INeighborhoodMapProps) {
   const canvas = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
   const wideScreen = useMediaQuery(theme.media.aboveTablet);

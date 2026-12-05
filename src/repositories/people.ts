@@ -4,6 +4,7 @@ import {
   comparePeopleByPipeline,
   Person,
   PersonStatus,
+  PersonWithProfile,
   toPersonStatus,
   VISITOR_QUEUE_STATUSES,
 } from '../types/person';
@@ -105,29 +106,6 @@ export async function updateContactAttemptResult(attemptId: string, result: stri
   const { error } = await supabase.from('contact_attempts').update({ result }).eq('id', attemptId);
   if (error) throw error;
 }
-
-export interface PersonProfileSummary {
-  coffee: { date: string; attended: boolean } | null;
-  cohort: { name: string; enrolledOn: string } | null;
-  smallGroupIds: string[];
-  smallGroupNames: string[];
-  ministryNames: string[];
-  ministryIds: string[];
-}
-
-export interface PersonWithProfile {
-  person: Person;
-  profile: PersonProfileSummary;
-}
-
-export const EMPTY_PROFILE: PersonProfileSummary = {
-  coffee: null,
-  cohort: null,
-  smallGroupIds: [],
-  smallGroupNames: [],
-  ministryNames: [],
-  ministryIds: [],
-};
 
 const PERSON_WITH_PROFILE_COLUMNS =
   '*, person_small_groups!person_small_groups_person_id_fkey(small_group:small_groups!person_small_groups_small_group_id_fkey(id, name)), person_ministries(ministry:ministries!person_ministries_ministry_id_fkey(id, name)), enrollments(created_at, cohort:cohorts(name)), coffee_attendance(attended, coffee_event:coffee_events(event_date))';
