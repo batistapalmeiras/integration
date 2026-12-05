@@ -91,7 +91,8 @@ export const SheetHeader = styled.button`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.md};
-  padding: ${({ theme }) => theme.spacing.md};
+  min-height: 72px;
+  padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
   border: 0;
   background: transparent;
   text-align: left;

@@ -22,7 +22,7 @@ export function NeighborhoodSheet({ stats, selected, onSelect, onShowMembers }: 
   return (
     <Sheet>
       <SheetHeader type="button" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
-        {selected ? <NeighborhoodRow stat={selected} /> : <SheetTitle>{`Bairros (${stats.length})`}</SheetTitle>}
+        {selected ? <NeighborhoodRow stat={selected} /> : <SheetTitle>{`${stats.length} bairros`}</SheetTitle>}
         <SheetChevron $open={open} aria-hidden="true">
           <ChevronUp size={20} />
         </SheetChevron>
