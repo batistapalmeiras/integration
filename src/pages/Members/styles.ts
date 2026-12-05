@@ -186,3 +186,49 @@ export const CheckboxColumns = styled.div`
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
 `;
+
+export const FloatingActions = styled.div<{ $hidden: boolean }>`
+  position: fixed;
+  left: 50%;
+  bottom: calc(${({ theme }) => theme.spacing.md} + 56px + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  border-radius: ${({ theme }) => theme.rounded.full};
+  background: ${({ theme }) => theme.colors.ink};
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  opacity: ${({ $hidden }) => ($hidden ? 0 : 1)};
+  pointer-events: ${({ $hidden }) => ($hidden ? 'none' : 'auto')};
+  transform: translate(-50%, ${({ $hidden }) => ($hidden ? '24px' : '0')});
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  @media ${({ theme }) => theme.media.aboveMobile} {
+    bottom: ${({ theme }) => theme.spacing.xl};
+  }
+`;
+
+export const FloatingAction = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+  padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.lg};
+  border: 0;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.canvas};
+  font-family: ${({ theme }) => theme.typography.fontFamily};
+  font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  & + & {
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+  }
+`;
+
+export const FloatingActionsClearance = styled.div`
+  height: calc(${({ theme }) => theme.spacing.xxl} + ${({ theme }) => theme.spacing.md});
+`;

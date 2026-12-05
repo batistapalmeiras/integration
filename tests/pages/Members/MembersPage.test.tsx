@@ -96,6 +96,7 @@ const row = (id: string, name: string, registrationConfirmed: boolean): MemberRo
   inSmallGroup: true,
   inMinistry: true,
   registrationConfirmed,
+  neighborhood: null,
 });
 
 describe('members page pending registrations toggle', () => {

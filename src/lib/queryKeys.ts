@@ -20,6 +20,7 @@ export const queryKeys = {
   adminDashboard: ['people', 'admin-dashboard'] as const,
   teacherDashboard: ['cohorts', 'teacher-dashboard'] as const,
   memberBirthdays: ['people', 'birthdays'] as const,
+  memberAddresses: ['people', 'addresses'] as const,
   consolidationQueue: ['people', 'consolidation-queue'] as const,
   consolidationHistory: ['people', 'consolidation-history'] as const,
 

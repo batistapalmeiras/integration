@@ -17,6 +17,7 @@ const member = (overrides: Partial<MemberRow>): MemberRow => ({
   inSmallGroup: true,
   registrationConfirmed: false,
   inMinistry: true,
+  neighborhood: null,
   ...overrides,
 });
 

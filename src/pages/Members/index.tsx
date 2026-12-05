@@ -2,13 +2,26 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Libs
-import { Button, Empty, BottomSheet, Pagination, SearchInput, Skeleton, Switch, text, theme, useMediaQuery, useModal } from 'bp-kit';
-import { ArrowUpDown, SlidersHorizontal, Users } from 'lucide-react';
+import {
+  Button,
+  Empty,
+  BottomSheet,
+  Pagination,
+  SearchInput,
+  Skeleton,
+  Switch,
+  text,
+  theme,
+  useMediaQuery,
+  useModal,
+} from 'bp-kit';
+import { ArrowUpDown, ListOrdered, MapPin, SlidersHorizontal, Users, X } from 'lucide-react';
 // Components
 import { CountBadge } from '../../components/CountBadge';
 import { CountRow } from '../../components/CountRow';
 import { PageHeader } from '../../components/PageHeader';
 import { useHideModuleBar } from '../../components/Layout/moduleBar';
+import { useHideOnScroll } from '../../lib/useHideOnScroll';
 import { useInView } from '../../lib/useInView';
 // Local
 import { useRole } from '../../features/access/useRole';
@@ -22,9 +35,10 @@ import { fullRowsPageSize, useGridColumns } from '../../lib/useGridColumns';
 import { CoupleCards, MemberTileContent } from './components/MemberEntries';
 import { MembersFiltersModal } from './components/MembersFiltersModal';
 import { MembersTopBar } from './components/MembersTopBar';
+import { NeighborhoodsModal } from './components/NeighborhoodsModal';
 import { useMembers } from './hooks/useMembers';
 import { MEMBER_SORT_OPTIONS } from './sort';
-import { CountGroup, MemberCard, MemberGrid } from './styles';
+import { CountGroup, MemberCard, FloatingAction, FloatingActions, FloatingActionsClearance, MemberGrid } from './styles';
 
 const GRID_PAGE_TARGET = 15;
 const GRID_MIN_ROWS = 3;
@@ -40,6 +54,7 @@ export function MembersPage() {
   const role = useRole();
   const { open, close, modal } = useModal('drawer');
   const [sorting, setSorting] = useState(false);
+  const actionsHidden = useHideOnScroll(true, AppRoute.Members);
   const mobile = useMediaQuery(theme.media.mobile);
   const withTopBar = useMediaQuery('(max-width: 1024px)');
   const [searchRowRef, searchRowVisible] = useInView<HTMLDivElement>(TOP_BAR_HEIGHT);
@@ -60,14 +75,12 @@ export function MembersPage() {
     setSearch,
     filters,
     activeFilterCount,
+    neighborhoodName,
     setFilters,
     hasFilter,
     loading,
     error,
-  } = useMembers(
-    () => fullRowsPageSize(gridColumns, GRID_PAGE_TARGET, GRID_MIN_ROWS),
-    canOpenRecord,
-  );
+  } = useMembers(() => fullRowsPageSize(gridColumns, GRID_PAGE_TARGET, GRID_MIN_ROWS), canOpenRecord);
   const coupled = grouping === 'couple';
   const photoSet = useMemberPhotoUrls(photoOwnersOf(coupled ? couples.flat() : members), ['photo']).data;
   const photoUrls = photoSet?.photo ?? {};
@@ -84,6 +97,12 @@ export function MembersPage() {
         onApply={setFilters}
       />,
     );
+
+  const filterNeighborhood = (key: string | undefined) =>
+    setFilters(grouping, { ...filters, neighborhood: key ? [key] : [] });
+
+  const openNeighborhoods = () =>
+    open(<NeighborhoodsModal close={close} selectedKey={filters.neighborhood[0]} onSelect={filterNeighborhood} />);
 
   return (
     <div>
@@ -107,6 +126,7 @@ export function MembersPage() {
         </Button>
       </SearchFiltersRow>
 
+
       {!loading && !error && (
         <CountRow>
           <CountGroup>
@@ -123,6 +143,12 @@ export function MembersPage() {
                   }
                 />
               </>
+            )}
+            {neighborhoodName && (
+              <Button variant="secondary" size="sm" onClick={() => filterNeighborhood(undefined)}>
+                {neighborhoodName}
+                <X size={16} aria-hidden="true" />
+              </Button>
             )}
           </CountGroup>
           <Button variant="secondary" size="sm" aria-label="Ordenar" onClick={() => setSorting(true)}>
@@ -181,6 +207,20 @@ export function MembersPage() {
           onClose={() => setSorting(false)}
         />
       )}
+
+      {canOpenRecord && (
+        <FloatingActions $hidden={actionsHidden}>
+          <FloatingAction type="button" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
+            <MapPin size={16} aria-hidden="true" />
+            Ver no mapa
+          </FloatingAction>
+          <FloatingAction type="button" onClick={openNeighborhoods}>
+            <ListOrdered size={16} aria-hidden="true" />
+            Ver bairros
+          </FloatingAction>
+        </FloatingActions>
+      )}
+      {canOpenRecord && <FloatingActionsClearance />}
 
       {modal}
     </div>

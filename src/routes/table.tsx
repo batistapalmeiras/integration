@@ -35,6 +35,7 @@ import {
   IntegrationSignupPage,
   MakeupAttendancePage,
   MemberProfilePage,
+  NeighborhoodMapPage,
   ConfirmMemberPage,
   MembersPage,
   MembershipInterestPage,
@@ -135,6 +136,13 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
 
   { path: `${AppRoute.Members}/*`, module: CHURCH, ...MEMBERS_LIST },
   { path: AppRoute.Birthdays, module: CHURCH, element: <BirthdaysPage />, roles: GENERAL_ADMIN },
+  {
+    path: AppRoute.NeighborhoodMap,
+    module: CHURCH,
+    element: <NeighborhoodMapPage />,
+    roles: GENERAL_ADMIN,
+    backShell: true,
+  },
   { path: AppRoute.Consolidation, module: CHURCH, element: <ConsolidationPage />, roles: GENERAL_ADMIN },
   {
     path: AppRoute.ConsolidationHistory,

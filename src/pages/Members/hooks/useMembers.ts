@@ -14,7 +14,14 @@ import { MISSING_COMMUNITY_LABELS } from '../../../domain/missingCommunity';
 import { REGISTRATION_FILTER_LABELS } from '../../../domain/registrationCampaign';
 import { ENTRY_TYPE_LABELS } from '../../../types/church';
 import { useFamilyTraits } from '../../../queries/person';
-import { activeFilterCountOf, DEFAULT_MEMBER_FILTERS, filtersFor, matchesCouple, matchesMember, MemberFilters } from '../filters';
+import {
+  activeFilterCountOf,
+  DEFAULT_MEMBER_FILTERS,
+  filtersFor,
+  matchesCouple,
+  matchesMember,
+  MemberFilters,
+} from '../filters';
 import { MEMBERS_FILTERS, membersFilters } from '../persistence';
 import { isMemberSort, MemberSort, memberSortStore, sortByName } from '../sort';
 import { listMemberRows } from '../../../repositories/memberRecords';
@@ -46,9 +53,12 @@ export function useMembers(pageSizeOf: (grouping: MemberGrouping) => number | un
     consolidation: pickKeys(list.filter('consolidation'), CONSOLIDATION_STATE_LABELS),
     missing: pickKeys(list.filter('missing'), MISSING_COMMUNITY_LABELS),
     registration: pickKeys(list.filter('registration'), REGISTRATION_FILTER_LABELS),
+    neighborhood: list.filter('neighborhood'),
   });
   const activeFilterCount = activeFilterCountOf(filters);
   const rows = query.data ?? [];
+  const neighborhoodName = rows.find((member) => member.neighborhood?.key === filters.neighborhood[0])?.neighborhood
+    ?.name;
   const today = todayKey();
   const traits = traitsQuery.data ?? {};
 
@@ -91,6 +101,7 @@ export function useMembers(pageSizeOf: (grouping: MemberGrouping) => number | un
     setSearch: list.setSearch,
     filters,
     activeFilterCount,
+    neighborhoodName,
     setFilters: (nextGrouping: MemberGrouping, next: MemberFilters) =>
       list.setFilters({ ...filtersFor(nextGrouping, next), grouping: nextGrouping === 'couple' ? ['couple'] : [] }),
     hasFilter: !!list.search.trim() || activeFilterCount > 0,

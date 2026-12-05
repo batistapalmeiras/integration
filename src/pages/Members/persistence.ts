@@ -21,7 +21,10 @@ export type MembersFilterKey =
   | 'flag'
   | 'consolidation'
   | 'missing'
-  | 'registration';
+  | 'registration'
+  | 'neighborhood';
+
+const NEIGHBORHOOD_PREFIX = 'bairro-';
 
 export const MEMBERS_FILTERS: PathFilter<MembersFilterKey>[] = [
   { key: 'grouping', slugs: slugTable(GROUPING_PATH_LABELS) },
@@ -34,6 +37,11 @@ export const MEMBERS_FILTERS: PathFilter<MembersFilterKey>[] = [
   { key: 'consolidation', slugs: slugTable(CONSOLIDATION_STATE_LABELS) },
   { key: 'missing', slugs: slugTable(MISSING_COMMUNITY_LABELS) },
   { key: 'registration', slugs: slugTable(REGISTRATION_FILTER_LABELS) },
+  {
+    key: 'neighborhood',
+    toSlug: (key) => `${NEIGHBORHOOD_PREFIX}${key}`,
+    fromSlug: (segment) => (segment.startsWith(NEIGHBORHOOD_PREFIX) ? segment.slice(NEIGHBORHOOD_PREFIX.length) : null),
+  },
 ];
 
 export const membersPath = (filters: ListFilters<MembersFilterKey>): string =>

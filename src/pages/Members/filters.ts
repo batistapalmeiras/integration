@@ -21,6 +21,7 @@ export interface MemberFilters {
   consolidation: ConsolidationState[];
   missing: MissingCommunity[];
   registration: RegistrationFilter[];
+  neighborhood: string[];
 }
 
 export const NO_MEMBER_FILTERS: MemberFilters = {
@@ -33,6 +34,7 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   consolidation: [],
   missing: [],
   registration: [],
+  neighborhood: [],
 };
 
 export const DEFAULT_MEMBER_FILTERS: MemberFilters = {
@@ -52,6 +54,7 @@ const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]> = {
     'maritalStatus',
     'ageGroup',
     'registration',
+    'neighborhood',
   ],
   couple: ['status', 'flag'],
 };
@@ -82,6 +85,7 @@ export function matchesMember(member: MemberRow, filters: MemberFilters, search:
     allows(filters.ageGroup, member.birthDate ? ageGroupOf(ageOn(member.birthDate, today)) : null) &&
     allows(filters.consolidation, member.consolidation) &&
     allows(filters.registration, member.registrationConfirmed ? 'confirmed' : 'pending') &&
+    allows(filters.neighborhood, member.neighborhood?.key ?? null) &&
     (filters.flag.length === 0 || member.flags.some((flag) => filters.flag.includes(flag))) &&
     (filters.missing.length === 0 || filters.missing.every((missing) => isMissingCommunity(member, missing)))
   );

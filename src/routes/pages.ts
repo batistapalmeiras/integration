@@ -47,6 +47,7 @@ export const ConsolidationHistoryPage = lazyPage(
   'ConsolidationHistoryPage',
 );
 export const BirthdaysPage = lazyPage(() => import('../pages/Birthdays'), 'BirthdaysPage');
+export const NeighborhoodMapPage = lazyPage(() => import('../pages/NeighborhoodMap'), 'NeighborhoodMapPage');
 export const MinistriesPage = lazyPage(() => import('../pages/CommunityGroups/Ministries'), 'MinistriesPage');
 export const SmallGroupsPage = lazyPage(() => import('../pages/CommunityGroups/SmallGroups'), 'SmallGroupsPage');
 export const CommunityGroupDetailPage = lazyPage(

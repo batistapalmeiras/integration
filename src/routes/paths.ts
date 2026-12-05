@@ -20,6 +20,7 @@ export enum AppRoute {
   MembershipSignup = '/cadastro-do-conselho',
   Members = '/membros',
   Birthdays = '/membros/aniversariantes',
+  NeighborhoodMap = '/bairros',
   Consolidation = '/consolidacao',
   ConsolidationHistory = '/consolidacao/historico',
   Membership = '/conselho',
