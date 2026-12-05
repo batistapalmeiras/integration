@@ -1,5 +1,7 @@
 // Libs
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+// Components
+import { ListItem } from '../List';
 
 export const NeighborhoodList = styled.ul`
   margin: 0;
@@ -41,4 +43,23 @@ export const NeighborhoodShare = styled.span`
 export const NeighborhoodDetail = styled.span`
   font-size: ${({ theme }) => theme.typography.captionSm.fontSize};
   color: ${({ theme }) => theme.colors.muted};
+`;
+
+export const RankingItem = styled(ListItem)<{ $selected: boolean }>`
+  ${({ $selected, theme }) =>
+    $selected &&
+    css`
+      background: ${theme.colors.primarySoft};
+      border-radius: ${theme.rounded.md};
+      border-top-color: transparent;
+
+      & + li {
+        border-top-color: transparent;
+      }
+
+      ${NeighborhoodName}, ${NeighborhoodShare} {
+        font-weight: 700;
+        color: ${theme.colors.luxe};
+      }
+    `}
 `;

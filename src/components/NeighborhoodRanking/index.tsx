@@ -1,7 +1,5 @@
-// Libs
-import { Check } from 'lucide-react';
 // Components
-import { ListItem, ListRowButton } from '../List';
+import { ListRowButton } from '../List';
 // Local
 import { formatPercent, NeighborhoodStat } from '../../domain/neighborhoods';
 import {
@@ -11,6 +9,7 @@ import {
   NeighborhoodName,
   NeighborhoodShare,
   NeighborhoodTop,
+  RankingItem,
 } from './styles';
 
 interface Props {
@@ -44,12 +43,11 @@ export function NeighborhoodRanking({ stats, selectedKey, onSelect }: Props) {
   return (
     <NeighborhoodList aria-label="Bairros">
       {stats.map((stat) => (
-        <ListItem key={stat.key}>
+        <RankingItem key={stat.key} $selected={stat.key === selectedKey}>
           <ListRowButton type="button" aria-pressed={stat.key === selectedKey} onClick={() => onSelect(stat.key)}>
             <NeighborhoodRow stat={stat} />
-            {stat.key === selectedKey && <Check size={16} aria-hidden="true" />}
           </ListRowButton>
-        </ListItem>
+        </RankingItem>
       ))}
     </NeighborhoodList>
   );

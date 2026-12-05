@@ -81,7 +81,7 @@ export function NeighborhoodMapPage() {
 
   return (
     <div>
-      <PageHeader title="Mapa dos membros" back />
+      <PageHeader title="Membros por bairro" back />
 
       {loading && <Skeleton $h="320px" />}
       {!loading && !!error && <Empty title={text.feedback.loadError} description={errorMessage(error) ?? ''} />}

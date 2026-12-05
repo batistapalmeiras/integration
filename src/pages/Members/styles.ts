@@ -204,10 +204,6 @@ export const FloatingActions = styled.div<{ $hidden: boolean }>`
   transition:
     opacity 0.2s ease,
     transform 0.2s ease;
-
-  @media ${({ theme }) => theme.media.aboveMobile} {
-    bottom: ${({ theme }) => theme.spacing.xl};
-  }
 `;
 
 export const FloatingAction = styled.button`
@@ -231,4 +227,14 @@ export const FloatingAction = styled.button`
 
 export const FloatingActionsClearance = styled.div`
   height: calc(${({ theme }) => theme.spacing.xxl} + ${({ theme }) => theme.spacing.md});
+`;
+
+export const CountActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+`;
+
+export const ModalListBleed = styled.div`
+  margin-inline: calc(${({ theme }) => theme.spacing.md} - var(--modal-x, 32px));
 `;

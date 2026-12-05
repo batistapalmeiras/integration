@@ -6,6 +6,7 @@ import { NeighborhoodRanking } from '../../../components/NeighborhoodRanking';
 // Local
 import { errorMessage } from '../../../lib/queryCache';
 import { useNeighborhoodSummary } from '../../../queries/neighborhoods';
+import { ModalListBleed } from '../styles';
 
 interface Props {
   close: () => void;
@@ -33,14 +34,16 @@ export function NeighborhoodsModal({ close, selectedKey, onSelect }: Props) {
             <TextBadge>{`${summary.neighborhoods.length} bairros`}</TextBadge>
             {summary.withoutNeighborhood > 0 && <TextBadge>{`${summary.withoutNeighborhood} sem bairro`}</TextBadge>}
           </BadgeRow>
-          <NeighborhoodRanking
-            stats={summary.neighborhoods}
-            selectedKey={selectedKey}
-            onSelect={(key) => {
-              onSelect(key === selectedKey ? undefined : key);
-              close();
-            }}
-          />
+          <ModalListBleed>
+            <NeighborhoodRanking
+              stats={summary.neighborhoods}
+              selectedKey={selectedKey}
+              onSelect={(key) => {
+                onSelect(key === selectedKey ? undefined : key);
+                close();
+              }}
+            />
+          </ModalListBleed>
         </>
       )}
     </>

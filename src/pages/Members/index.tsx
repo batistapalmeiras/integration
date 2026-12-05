@@ -38,7 +38,7 @@ import { MembersTopBar } from './components/MembersTopBar';
 import { NeighborhoodsModal } from './components/NeighborhoodsModal';
 import { useMembers } from './hooks/useMembers';
 import { MEMBER_SORT_OPTIONS } from './sort';
-import { CountGroup, MemberCard, FloatingAction, FloatingActions, FloatingActionsClearance, MemberGrid } from './styles';
+import { CountActions, CountGroup, MemberCard, FloatingAction, FloatingActions, FloatingActionsClearance, MemberGrid } from './styles';
 
 const GRID_PAGE_TARGET = 15;
 const GRID_MIN_ROWS = 3;
@@ -151,9 +151,23 @@ export function MembersPage() {
               </Button>
             )}
           </CountGroup>
-          <Button variant="secondary" size="sm" aria-label="Ordenar" onClick={() => setSorting(true)}>
-            <ArrowUpDown size={16} />
-          </Button>
+          <CountActions>
+            {canOpenRecord && !mobile && (
+              <>
+                <Button variant="secondary" size="sm" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
+                  <MapPin size={16} />
+                  Ver no mapa
+                </Button>
+                <Button variant="secondary" size="sm" onClick={openNeighborhoods}>
+                  <ListOrdered size={16} />
+                  Ver bairros
+                </Button>
+              </>
+            )}
+            <Button variant="secondary" size="sm" aria-label="Ordenar" onClick={() => setSorting(true)}>
+              <ArrowUpDown size={16} />
+            </Button>
+          </CountActions>
         </CountRow>
       )}
 
@@ -208,7 +222,7 @@ export function MembersPage() {
         />
       )}
 
-      {canOpenRecord && (
+      {canOpenRecord && mobile && (
         <FloatingActions $hidden={actionsHidden}>
           <FloatingAction type="button" onClick={() => navigate(AppRoute.NeighborhoodMap)}>
             <MapPin size={16} aria-hidden="true" />
@@ -220,7 +234,7 @@ export function MembersPage() {
           </FloatingAction>
         </FloatingActions>
       )}
-      {canOpenRecord && <FloatingActionsClearance />}
+      {canOpenRecord && mobile && <FloatingActionsClearance />}
 
       {modal}
     </div>
