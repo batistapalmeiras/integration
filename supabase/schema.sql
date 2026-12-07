@@ -1563,14 +1563,14 @@ begin
 
   select max(l.date) into v_last_lesson from public.lessons l where l.cohort_id = v_cohort_id;
 
-  if v_last_lesson >= (now() at time zone 'America/Sao_Paulo')::date
+  if v_last_lesson > (now() at time zone 'America/Sao_Paulo')::date
      and exists (
        select 1
          from public.lessons l
          left join public.lesson_attendance la on la.lesson_id = l.id and la.enrollment_id = v_enrollment_id
          where l.cohort_id = v_cohort_id and not coalesce(la.attended, false)
      ) then
-    raise exception 'A reposição fica disponível depois da última aula da turma (%).', to_char(v_last_lesson, 'DD/MM/YYYY');
+    raise exception 'A reposição fica disponível a partir do dia da última aula da turma (%).', to_char(v_last_lesson, 'DD/MM/YYYY');
   end if;
 
   return query

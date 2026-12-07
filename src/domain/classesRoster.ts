@@ -52,6 +52,7 @@ interface CohortBoardEnrollment {
     name: string;
     status: string;
     membership_interest_sent_at: string | null;
+    membership_form_at: string | null;
   };
 }
 

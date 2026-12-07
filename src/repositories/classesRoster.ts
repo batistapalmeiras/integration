@@ -108,7 +108,7 @@ export async function fetchCohortBoard(): Promise<CohortBoard> {
   const [enrollments, attendance] = await Promise.all([
     supabase
       .from('enrollments')
-      .select('id, cohort_id, person:people(id,name,status,membership_interest_sent_at)')
+      .select('id, cohort_id, person:people(id,name,status,membership_interest_sent_at,membership_form_at)')
       .in('cohort_id', cohortIds),
     lessonIds.length
       ? supabase.from('lesson_attendance').select('id, enrollment_id, lesson_id, attended').in('lesson_id', lessonIds)

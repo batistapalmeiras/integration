@@ -86,8 +86,20 @@ const AWAITING_MEMBERSHIP_INTEREST_META = {
   icon: Send,
 };
 
+export type ClassProgressStatus = 'awaiting_makeup' | 'awaiting_form' | 'form_filled';
+
+export const CLASS_PROGRESS_META: Record<
+  ClassProgressStatus,
+  { label: string; compactLabel: string; tone: StatusTone; icon: ComponentType<{ size?: number }> }
+> = {
+  awaiting_makeup: { label: 'Aguardando Reposição', compactLabel: 'Reposição', tone: 'warning', icon: RotateCcw },
+  awaiting_form: { label: 'Aguardando Ficha', compactLabel: 'Ficha pendente', tone: 'warning', icon: ClipboardList },
+  form_filled: { label: 'Ficha Preenchida', compactLabel: 'Ficha preenchida', tone: 'success', icon: ClipboardList },
+};
+
 export interface DisplayStatusInput {
   status: PersonStatus;
+  class_progress?: ClassProgressStatus | null;
   whatsapp_opened_at?: string | null;
   class_invite_sent_at?: string | null;
   membership_interest_sent_at?: string | null;
@@ -106,6 +118,7 @@ function isAwaitingMembershipInterest(person: DisplayStatusInput): boolean {
 }
 
 export function getDisplayStatusMeta(person: DisplayStatusInput) {
+  if (person.class_progress) return CLASS_PROGRESS_META[person.class_progress];
   if (isAwaitingReply(person)) return AWAITING_REPLY_META;
   if (isAwaitingClassSignup(person)) return AWAITING_CLASS_SIGNUP_META;
   if (isAwaitingMembershipInterest(person)) return AWAITING_MEMBERSHIP_INTEREST_META;

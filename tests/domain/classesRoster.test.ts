@@ -14,17 +14,17 @@ const board: CohortBoard = {
     {
       id: 'e1',
       cohort_id: 'c1',
-      person: { id: 'p1', name: 'Bruno', status: 'integration', membership_interest_sent_at: null },
+      person: { id: 'p1', name: 'Bruno', status: 'integration', membership_interest_sent_at: null, membership_form_at: null },
     },
     {
       id: 'e2',
       cohort_id: 'c1',
-      person: { id: 'p2', name: 'Ana', status: 'integration', membership_interest_sent_at: null },
+      person: { id: 'p2', name: 'Ana', status: 'integration', membership_interest_sent_at: null, membership_form_at: null },
     },
     {
       id: 'e3',
       cohort_id: 'c1',
-      person: { id: 'p3', name: 'Caio', status: 'archived', membership_interest_sent_at: null },
+      person: { id: 'p3', name: 'Caio', status: 'archived', membership_interest_sent_at: null, membership_form_at: null },
     },
   ],
   attendance: [

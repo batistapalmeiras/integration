@@ -27,4 +27,5 @@ export interface EnrollmentRow {
   person: Pick<Person, 'id' | 'name' | 'status' | 'membership_interest_sent_at'>;
   attendanceByLesson: Record<string, LessonAttendance | undefined>;
   attendedCount: number;
+  formFilled: boolean;
 }

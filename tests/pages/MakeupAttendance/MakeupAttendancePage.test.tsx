@@ -91,7 +91,7 @@ describe('makeup attendance page', () => {
   });
 
   it('shows the reason when the makeup is not available yet', async () => {
-    checkMakeupPhone.mockRejectedValue(new Error('A reposição fica disponível depois da última aula da turma (11/10/2026).'));
+    checkMakeupPhone.mockRejectedValue(new Error('A reposição fica disponível a partir do dia da última aula da turma (11/10/2026).'));
     await identify();
 
     expect(await screen.findByText(/\(11\/10\/2026\)/)).toBeInTheDocument();

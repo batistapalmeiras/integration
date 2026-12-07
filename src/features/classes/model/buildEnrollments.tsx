@@ -14,6 +14,7 @@ export function buildEnrollments(board: CohortBoard, cohortId: string): Enrollme
         person: enrollment.person as EnrollmentRow['person'],
         attendanceByLesson: Object.fromEntries(own.map((a) => [a.lesson_id, a as LessonAttendance])),
         attendedCount: own.filter((a) => a.attended).length,
+        formFilled: !!enrollment.person.membership_form_at,
       };
     })
     .sort((a, b) => comparePeopleByPipeline(a.person, b.person));

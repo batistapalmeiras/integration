@@ -139,25 +139,6 @@ describe('members filters modal', () => {
     expect(screen.getByRole('button', { name: 'Limpar' })).toBeDisabled();
   });
 
-  it('filters by registration status with the pills', async () => {
-    const onApply = vi.fn();
-    renderScreen(
-      <MembersFiltersModal
-        close={vi.fn()}
-        grouping="individual"
-        couplesAllowed
-        filters={NO_MEMBER_FILTERS}
-        onApply={onApply}
-      />,
-      { role: UserRole.GeneralAdmin },
-    );
-
-    await userEvent.click(screen.getByRole('radio', { name: 'Pendentes' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
-
-    expect(onApply).toHaveBeenCalledWith('individual', { ...NO_MEMBER_FILTERS, registration: ['pending'] });
-  });
-
   it('picks the member status with chips, any number of them', async () => {
     const onApply = vi.fn();
     renderScreen(

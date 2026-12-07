@@ -16,8 +16,9 @@ import {
 } from "../../../../components/List";
 import { NameWithAvatar } from "../../../../components/NameWithAvatar";
 import { StatusPill } from "../../../../components/StatusPill";
+import { classProgressStatus } from "../../../../domain/classProgress";
 import { currentLesson } from "../../../../domain/cohortSchedule";
-import { formatDate, todayKey } from "../../../../domain/dates";
+import { currentHour, formatDate, todayKey } from "../../../../domain/dates";
 import { EnrollmentRow, Lesson } from "../../model/types";
 import { LessonTab, LessonTabs, StudentText } from "../../styles/LessonAttendanceList";
 
@@ -48,6 +49,8 @@ export function LessonAttendanceList({
   const today = todayKey();
   const lesson = lessons.find((l) => l.id === lessonId) ?? lessons[0];
   if (!lesson) return null;
+
+  const lastLesson = lessons.reduce((last, l) => (l.date > last.date ? l : last));
 
   const progressPill = (row: EnrollmentRow) => (
     <LessonProgressPill attended={row.attendedCount} total={lessons.length}>
@@ -121,7 +124,21 @@ export function LessonAttendanceList({
                     </ListSlot>
                   )}
                   <ListStatusCell>
-                    <StatusPill person={row.person} compact />
+                    <StatusPill
+                      person={{
+                        ...row.person,
+                        class_progress: classProgressStatus({
+                          status: row.person.status,
+                          attendedCount: row.attendedCount,
+                          lessonDates: lessons.map((l) => l.date),
+                          formFilled: row.formFilled,
+                          attendedLastLesson: !!row.attendanceByLesson[lastLesson.id]?.attended,
+                          today,
+                          hour: currentHour(),
+                        }),
+                      }}
+                      compact
+                    />
                   </ListStatusCell>
                   <ListChevron
                     label={`Abrir perfil de ${row.person.name}`}

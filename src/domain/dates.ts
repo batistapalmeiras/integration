@@ -31,6 +31,11 @@ export function todayKey(): string {
   return timestampDateKey(new Date().toISOString());
 }
 
+export function currentHour(): number {
+  const hour = new Intl.DateTimeFormat("en-GB", { ...SAO_PAULO, hour: "numeric", hourCycle: "h23" }).format(new Date());
+  return Number(hour);
+}
+
 export function monthsBefore(dateKey: string, months: number): string {
   const [year, month, day] = dateKey.split("-").map(Number);
   const target = new Date(Date.UTC(year, month - 1 - months, 1));

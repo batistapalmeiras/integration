@@ -34,7 +34,7 @@ export function IntegrationStagePanel({
 
   const { lessons, attendanceByLesson, attendedCount } = integrationClass;
   const lastLesson = lessons[lessons.length - 1];
-  const makeupUnlocked = !!lastLesson && lastLesson.date < todayKey();
+  const makeupUnlocked = !!lastLesson && lastLesson.date <= todayKey();
   const eligible = hasCompletedLessons(attendedCount, lessons.length);
   const missedNumbers = lessons.filter((lesson) => !attendanceByLesson[lesson.id]?.attended).map((lesson) => lesson.number);
   const needsMakeup = canRecordAttendance && makeupUnlocked && missedNumbers.length > 0;

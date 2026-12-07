@@ -34,8 +34,8 @@ export function IdentificationStep({ onFound }: IIdentificationStepProps) {
   return (
     <Form onSubmit={onSubmit}>
       <Typography type="p">
-        Aqui você repõe as aulas da Classe de Integração que perdeu. A reposição fica disponível depois da última aula
-        da sua turma.
+        Aqui você repõe as aulas da Classe de Integração que perdeu. A reposição fica disponível a partir do dia da
+        última aula da sua turma.
       </Typography>
       <VisitorPhoneField
         control={control}

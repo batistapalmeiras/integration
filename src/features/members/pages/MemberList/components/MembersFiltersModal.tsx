@@ -17,7 +17,6 @@ import {
 } from '../../../../../domain/memberFlags';
 import { MISSING_COMMUNITY_LABELS } from '../../../../../domain/missingCommunity';
 import { pickKeys } from '../../../../../lib/useListParams';
-import { REGISTRATION_FILTER_LABELS } from '../../../../../domain/registrationCampaign';
 import { DEFAULT_MEMBER_FILTERS } from '../../../model/constants';
 import { filtersFor, isDefaultMemberFilters } from '../../../model/filters';
 import { MemberFilters } from '../../../model/types';
@@ -35,8 +34,6 @@ import { CheckboxFilter } from './CheckboxFilter';
 const STATUS_OPTIONS = toOptions(MEMBERSHIP_STATUS_LABELS);
 const ENTRY_TYPE_OPTIONS = toOptions(ENTRY_TYPE_LABELS);
 const ALL_GENDERS = 'all';
-const ALL_REGISTRATIONS = 'all';
-const REGISTRATION_CHOICES = [{ value: ALL_REGISTRATIONS, label: 'Todos' }, ...toOptions(REGISTRATION_FILTER_LABELS)];
 const GENDER_CHOICES = [{ value: ALL_GENDERS, label: 'Todos' }, ...GENDER_OPTIONS];
 const AGE_GROUP_OPTIONS = AGE_GROUPS.map((group) => ({ value: group, label: ageGroupLabel(group) }));
 const MISSING_COMMUNITY_OPTIONS = toOptions(MISSING_COMMUNITY_LABELS);
@@ -54,7 +51,6 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
   const [draftGrouping, setDraftGrouping] = useState(grouping);
   const [draft, setDraft] = useState(filters);
   const coupled = draftGrouping === 'couple';
-  const registration = draft.registration.length === 1 ? draft.registration[0] : ALL_REGISTRATIONS;
   const flagHints = coupled ? COUPLE_FLAG_FILTER_HINTS : MEMBER_FLAG_FILTER_HINTS;
 
   const change = <K extends keyof MemberFilters>(key: K, values: MemberFilters[K]) =>
@@ -112,16 +108,6 @@ export function MembersFiltersModal({ close, grouping, couplesAllowed, filters, 
 
       {!coupled && (
         <>
-          <FilterGroup title="Cadastro">
-            <SegmentedControl
-              label="Status do cadastro"
-              tone="primary"
-              options={REGISTRATION_CHOICES}
-              value={registration}
-              onChange={(value) => change('registration', pickKeys([value], REGISTRATION_FILTER_LABELS))}
-            />
-          </FilterGroup>
-
           <FilterGroup title="Comunidade">
             <CheckboxFilter
               options={MISSING_COMMUNITY_OPTIONS}
