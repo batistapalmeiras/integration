@@ -36,7 +36,7 @@ describe('membership form personal step', () => {
   it('does not move on without a profession from the list', () => {
     expect(personal.safeParse({ ...filled, profession: '' }).success).toBe(false);
     expect(personal.safeParse({ ...filled, profession: 'Dentista' }).success).toBe(false);
-    expect(personal.safeParse({ ...filled, profession: 'health' }).success).toBe(true);
+    expect(personal.safeParse({ ...filled, profession: 'dentist' }).success).toBe(true);
   });
 });
 

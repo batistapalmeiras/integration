@@ -62,7 +62,7 @@ describe('prefilledForm', () => {
   });
 
   it('fills the profession from the member record', () => {
-    expect(prefilledForm(PHONE, check({ profession: 'health' })).profession).toBe('health');
+    expect(prefilledForm(PHONE, check({ profession: 'dentist' })).profession).toBe('dentist');
   });
 
   it('suggests membership by baptism to who said they are not baptized', () => {
@@ -134,7 +134,7 @@ describe('toMembershipFormAnswers', () => {
   });
 
   it('sends the profession typed in the form', () => {
-    expect(toMembershipFormAnswers({ ...filled, profession: 'health' }, '').profession).toBe('health');
+    expect(toMembershipFormAnswers({ ...filled, profession: 'dentist' }, '').profession).toBe('dentist');
   });
 
   it('keeps the details of the answers that ask for them', () => {
