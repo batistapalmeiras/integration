@@ -33,7 +33,7 @@ const phoneEmailSchema = (optionalPhone: boolean) =>
       .string()
       .refine(
         (value) => (optionalPhone && value === '') || isCompletePhone(value),
-        optionalPhone ? text.validation.phoneIncomplete : text.validation.required('um WhatsApp válido'),
+        optionalPhone ? text.validation.phoneIncomplete : text.validation.required('um telefone válido'),
       ),
     email: required('seu e-mail').refine(whenFilled(isEmail), text.validation.emailInvalid),
   });
