@@ -6,6 +6,7 @@ describe('recordFieldLabel', () => {
     expect(recordFieldLabel('cpf')).toBe('CPF');
     expect(recordFieldLabel('address_zip')).toBe('CEP');
     expect(recordFieldLabel('registration_confirmed_at')).toBe('Cadastro confirmado');
+    expect(recordFieldLabel('member_update_at')).toBe('Atualização cadastral');
   });
 
   it('keeps the column when the screen has no field for it', () => {

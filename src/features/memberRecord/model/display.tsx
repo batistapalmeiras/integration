@@ -27,6 +27,7 @@ const FIELD_LABELS: Record<string, string> = Object.fromEntries(
 
 const COLUMN_LABELS: Record<string, string> = {
   registration_confirmed_at: 'Cadastro confirmado',
+  member_update_at: 'Atualização cadastral',
 };
 
 export const recordFieldLabel = (column: string): string =>

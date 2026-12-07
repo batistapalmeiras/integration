@@ -47,7 +47,7 @@ export function IntegrationStagePanel({
           person={person}
           defaultMessage={makeupLessonMessage(person.name, missedNumbers)}
           buttonLabel="Enviar pelo WhatsApp"
-          rows={16}
+          rows={26}
           bare
           onOpen={close}
         />

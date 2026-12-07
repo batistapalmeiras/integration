@@ -14,12 +14,12 @@ describe('makeupLessonMessage', () => {
     const message = makeupLessonMessage('Felipe da Silva', [3]);
 
     expect(message).toContain('Olá, Felipe!');
-    expect(message).toContain('não pôde participar da Aula 3 da Integração');
+    expect(message).toContain('não pôde participar da Aula 3 da Classe de Integração da nossa igreja');
     expect(message).toContain(`${window.location.origin}/turmas/reposicao\n`);
   });
 
   it('lists every missed lesson', () => {
-    expect(makeupLessonMessage('Ana', [1, 2, 4])).toContain('das Aulas 1, 2 e 4 da Integração');
+    expect(makeupLessonMessage('Ana', [1, 2, 4])).toContain('das Aulas 1, 2 e 4 da Classe de Integração');
   });
 
   it('does not depend on the person beyond the greeting', () => {

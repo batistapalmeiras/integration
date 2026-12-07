@@ -51,12 +51,16 @@ export function makeupLessonMessage(name: string, lessonNumbers: number[]): stri
   return [
     `Olá, ${firstName}!`,
     '',
-    `Notamos que você não pôde participar ${missed} da Integração.`,
+    `Notamos que você não pôde participar ${missed} da Classe de Integração da nossa igreja.`,
     '',
-    'Para repor, é só acessar o link abaixo, informar o seu WhatsApp, assistir ao vídeo da aula e confirmar sua presença:',
+    'Para repor esta aula, basta acessar o link abaixo, informar o número do seu WhatsApp, acessar o vídeo e confirmar que assistiu à aula até o final:',
     '',
     makeupUrl,
     '',
-    'A reposição é necessária para concluir o processo do Conselho.',
+    'Na sequência, você poderá deixar uma mensagem com dúvidas ou algum tema que tenha chamado a sua atenção.',
+    '',
+    'A reposição é necessária para concluir o processo de membresia da nossa igreja.',
+    '',
+    'Quando terminar, avise em nosso grupo do WhatsApp, por favor.',
   ].join('\n');
 }
