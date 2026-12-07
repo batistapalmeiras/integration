@@ -1,7 +1,7 @@
 // React
 import { ReactNode } from 'react';
 // Local
-import icon from '../../assets/icon.png';
+import logo from '../../assets/palmeiras-horizontal-verde.png';
 import {
   Body,
   BrandRow,
@@ -12,24 +12,21 @@ import {
   StepCount,
   TopBar,
   TopBarInner,
-  TopTitle,
 } from './styles';
 
 interface IPublicPageProps {
   title?: string;
-  barTitle?: string;
   progress?: { current: number; total: number };
   children: ReactNode;
 }
 
-export function PublicPage({ title, barTitle = 'Igreja Batista Palmeiras', progress, children }: IPublicPageProps) {
+export function PublicPage({ title, progress, children }: IPublicPageProps) {
   return (
     <Shell>
       <TopBar>
         <TopBarInner>
           <BrandRow>
-            <img src={icon} alt="" />
-            <TopTitle>{barTitle}</TopTitle>
+            <img src={logo} alt="Palmeiras Igreja Batista" />
             {progress && (
               <StepCount>
                 Etapa {progress.current} de {progress.total}

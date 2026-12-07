@@ -1,5 +1,4 @@
 // React
-import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 // Libs
@@ -13,14 +12,15 @@ import { makeupAttendanceSchema, MakeupAttendanceFormValues } from '../validator
 
 interface ILessonStepProps {
   lessonNumbers: number[];
+  step: number;
+  onStepChange: (step: number) => void;
   submitting: boolean;
   submitError: string | null;
   onConfirm: (notes: string | undefined) => void;
 }
 
-export function LessonStep({ lessonNumbers, submitting, submitError, onConfirm }: ILessonStepProps) {
+export function LessonStep({ lessonNumbers, step, onStepChange, submitting, submitError, onConfirm }: ILessonStepProps) {
   const videos = getMakeupVideos(lessonNumbers);
-  const [step, setStep] = useState(0);
   const video = videos[step];
   const showForm = !video;
   const {
@@ -39,7 +39,7 @@ export function LessonStep({ lessonNumbers, submitting, submitError, onConfirm }
       {video && (
         <>
           <Typography type="p">
-            Etapa {step + 1} de {videos.length}: assista a <strong>{video.title}</strong> e siga para a próxima.
+            Assista a <strong>{video.title}</strong> e siga para a próxima.
           </Typography>
 
           <VideoWrapper>
@@ -52,12 +52,12 @@ export function LessonStep({ lessonNumbers, submitting, submitError, onConfirm }
             />
           </VideoWrapper>
 
-          <Button type="button" variant="primary" size="lg" fullWidth onClick={() => setStep(step + 1)}>
+          <Button type="button" variant="primary" size="lg" fullWidth onClick={() => onStepChange(step + 1)}>
             Próximo
           </Button>
 
           {step > 0 && (
-            <Button type="button" variant="secondary" size="lg" fullWidth onClick={() => setStep(step - 1)}>
+            <Button type="button" variant="secondary" size="lg" fullWidth onClick={() => onStepChange(step - 1)}>
               Voltar
             </Button>
           )}
@@ -98,7 +98,7 @@ export function LessonStep({ lessonNumbers, submitting, submitError, onConfirm }
           size="lg"
           fullWidth
           disabled={submitting}
-          onClick={() => setStep(videos.length - 1)}
+          onClick={() => onStepChange(videos.length - 1)}
         >
           Voltar
         </Button>

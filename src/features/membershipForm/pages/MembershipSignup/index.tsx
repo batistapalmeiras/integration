@@ -15,8 +15,6 @@ import { signupFormProgress, signupPhase } from '../../services/signupProgress';
 import { CpfStep } from './components/CpfStep';
 import { SignupDone } from './components/SignupDone';
 
-const BAR_TITLE = 'Cadastro do Conselho';
-
 export function MembershipSignupPage() {
   const [phase, setPhase] = useState<SignupPhase>(() => signupPhase.load() ?? 'cpf');
   const [initialValues, setInitialValues] = useState(() => signupFormProgress.load()?.values);
@@ -41,7 +39,6 @@ export function MembershipSignupPage() {
   if (phase === 'form' && initialValues) {
     return (
       <MembershipFormFlow
-        barTitle={BAR_TITLE}
         progress={signupFormProgress}
         initialValues={initialValues}
         optionalPhone
@@ -59,7 +56,7 @@ export function MembershipSignupPage() {
   }
 
   return (
-    <PublicPage barTitle={BAR_TITLE} title="Cadastro do Conselho">
+    <PublicPage title="Cadastro do Conselho">
       {phase === 'done' ? <SignupDone /> : <CpfStep initialCpf={initialValues?.cpf ?? ''} onAvailable={start} />}
     </PublicPage>
   );

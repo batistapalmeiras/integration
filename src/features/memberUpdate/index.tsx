@@ -10,8 +10,6 @@ import { UpdateForm } from './components/UpdateForm';
 import { prefilledValues } from './model/form';
 import { memberUpdateProgress } from './services/progress';
 
-const BAR_TITLE = 'Atualização cadastral';
-
 const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
 export function MemberUpdatePage() {
@@ -38,16 +36,16 @@ export function MemberUpdatePage() {
 
   if (sent) {
     return (
-      <PublicPage barTitle={BAR_TITLE} title="Atualização cadastral">
+      <PublicPage title="Atualização cadastral">
         <UpdateDone />
       </PublicPage>
     );
   }
 
-  if (session) return <UpdateForm session={session} barTitle={BAR_TITLE} onLeave={leave} onSent={finish} />;
+  if (session) return <UpdateForm session={session} onLeave={leave} onSent={finish} />;
 
   return (
-    <PublicPage barTitle={BAR_TITLE} title="Atualização cadastral">
+    <PublicPage title="Atualização cadastral">
       <CpfStep onFound={start} />
     </PublicPage>
   );

@@ -17,8 +17,6 @@ import { interestFormProgress, interestProgress } from '../../services/interestP
 import { ConfirmationStep } from './components/ConfirmationStep';
 import { IdentificationStep } from './components/IdentificationStep';
 
-const BAR_TITLE = 'Ficha do Conselho';
-
 export function MembershipInterestPage() {
   const [saved] = useState(() => interestProgress.load());
   const [phase, setPhase] = useState<InterestPhase>(saved?.phase ?? 'identification');
@@ -53,7 +51,6 @@ export function MembershipInterestPage() {
   if (phase === 'form' && initialValues) {
     return (
       <MembershipFormFlow
-        barTitle={BAR_TITLE}
         progress={interestFormProgress}
         initialValues={initialValues}
         optionalPhone={false}
@@ -73,7 +70,7 @@ export function MembershipInterestPage() {
   }
 
   return (
-    <PublicPage barTitle={BAR_TITLE} title="Ficha de Interesse do Conselho">
+    <PublicPage title="Ficha de Interesse do Conselho">
       {phase === 'done' ? <ConfirmationStep eligibility={eligibility} /> : <IdentificationStep onFound={open} />}
     </PublicPage>
   );

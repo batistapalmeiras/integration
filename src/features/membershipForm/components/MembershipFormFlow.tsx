@@ -34,7 +34,6 @@ export interface MembershipFlowProgress {
 }
 
 interface IMembershipFormFlowProps {
-  barTitle: string;
   progress: StoredValue<MembershipFlowProgress>;
   initialValues: MembershipFormValues;
   optionalPhone: boolean;
@@ -45,7 +44,6 @@ interface IMembershipFormFlowProps {
 }
 
 export function MembershipFormFlow({
-  barTitle,
   progress,
   initialValues,
   optionalPhone,
@@ -100,7 +98,6 @@ export function MembershipFormFlow({
 
   return (
     <PublicPage
-      barTitle={barTitle}
       title={typeof step === 'number' ? STEP_TITLES[step] : undefined}
       progress={typeof step === 'number' ? { current: step + 1, total: STEP_TITLES.length } : undefined}
     >

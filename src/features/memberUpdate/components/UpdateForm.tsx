@@ -25,12 +25,11 @@ import { ProfessionStep } from './ProfessionStep';
 
 interface IUpdateFormProps {
   session: MemberUpdateSession;
-  barTitle: string;
   onLeave: () => void;
   onSent: () => void;
 }
 
-export function UpdateForm({ session, barTitle, onLeave, onSent }: IUpdateFormProps) {
+export function UpdateForm({ session, onLeave, onSent }: IUpdateFormProps) {
   const [step, setStep] = useState(session.step);
   const stepRef = useRef(session.step);
   const steps = updateSteps(session.confirmed);
@@ -67,7 +66,6 @@ export function UpdateForm({ session, barTitle, onLeave, onSent }: IUpdateFormPr
 
   return (
     <PublicPage
-      barTitle={barTitle}
       title={UPDATE_STEP_TITLES[steps[step]]}
       progress={steps.length > 1 ? { current: step + 1, total: steps.length } : undefined}
     >

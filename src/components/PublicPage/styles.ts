@@ -40,36 +40,19 @@ export const TopBarInner = styled.div`
 export const BrandRow = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.sm};
 
   & > img {
-    width: 28px;
-    height: 28px;
+    height: 32px;
+    width: auto;
     flex-shrink: 0;
   }
 
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    gap: ${({ theme }) => theme.spacing.md};
-
     & > img {
-      width: 32px;
-      height: 32px;
+      height: 40px;
     }
-  }
-`;
-
-export const TopTitle = styled.span`
-  flex: 1;
-  min-width: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.ink};
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    font-size: 17px;
   }
 `;
 
