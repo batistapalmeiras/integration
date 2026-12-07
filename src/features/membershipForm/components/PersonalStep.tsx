@@ -11,9 +11,10 @@ import { isFutureDate } from '../../../domain/dates';
 
 interface IPersonalStepProps {
   control: Control<MembershipFormValues>;
+  cpfReadOnly?: boolean;
 }
 
-export function PersonalStep({ control }: IPersonalStepProps) {
+export function PersonalStep({ control, cpfReadOnly = false }: IPersonalStepProps) {
   return (
     <>
       <TextInput label="Nome completo" control={control} name="name" autoComplete="name" />
@@ -23,6 +24,7 @@ export function PersonalStep({ control }: IPersonalStepProps) {
           control={control}
           name="cpf"
           mask="cpf"
+          readOnly={cpfReadOnly}
           inputMode="numeric"
           placeholder="000.000.000-00"
         />

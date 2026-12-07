@@ -27,33 +27,34 @@ const personalSchema = z.object({
   profession: choice(PROFESSIONS, 'Selecione a profissão'),
 });
 
-const contactSchema = (optionalPhone: boolean) =>
-  z
-    .object({
-      phone: z
-        .string()
-        .refine(
-          (value) => (optionalPhone && value === '') || isCompletePhone(value),
-          optionalPhone ? text.validation.phoneIncomplete : text.validation.required('um WhatsApp válido'),
-        ),
-      email: required('seu e-mail').refine(
-        whenFilled(isEmail),
-        text.validation.emailInvalid,
+const phoneEmailSchema = (optionalPhone: boolean) =>
+  z.object({
+    phone: z
+      .string()
+      .refine(
+        (value) => (optionalPhone && value === '') || isCompletePhone(value),
+        optionalPhone ? text.validation.phoneIncomplete : text.validation.required('um WhatsApp válido'),
       ),
-      zip: required('o CEP').refine(
-        whenFilled((value) => onlyDigits(value).length === 8),
-        'O CEP tem 8 dígitos',
-      ),
-      street: required('a rua'),
-      number: required('o número'),
-      complement: z.string(),
-      neighborhood: required('o bairro'),
-      city: required('a cidade'),
-      state: required('o estado').refine(
-        whenFilled((value) => /^[A-Za-z]{2}$/.test(value.trim())),
-        'Use a sigla, ex.: MG',
-      ),
-    });
+    email: required('seu e-mail').refine(whenFilled(isEmail), text.validation.emailInvalid),
+  });
+
+const addressSchema = z.object({
+  zip: required('o CEP').refine(
+    whenFilled((value) => onlyDigits(value).length === 8),
+    'O CEP tem 8 dígitos',
+  ),
+  street: required('a rua'),
+  number: required('o número'),
+  complement: z.string(),
+  neighborhood: required('o bairro'),
+  city: required('a cidade'),
+  state: required('o estado').refine(
+    whenFilled((value) => /^[A-Za-z]{2}$/.test(value.trim())),
+    'Use a sigla, ex.: MG',
+  ),
+});
+
+const contactSchema = (optionalPhone: boolean) => phoneEmailSchema(optionalPhone).extend(addressSchema.shape);
 
 const photoFrameSchema = z.object({
   imageWidth: z.number(),
@@ -118,8 +119,15 @@ const serveSchema = z
     when: () => true,
   });
 
-type StepSchema = z.ZodType<Record<string, unknown>, Record<string, unknown>>;
+export type StepSchema = z.ZodType<Record<string, unknown>, Record<string, unknown>>;
 
 export function stepSchemas(optionalPhone: boolean): StepSchema[] {
   return [personalSchema, photoSchema, contactSchema(optionalPhone), journeySchema, statuteSchema, serveSchema];
 }
+
+export const memberUpdateSchemas: Record<'personal' | 'contact' | 'address' | 'profession', StepSchema> = {
+  personal: personalSchema,
+  contact: phoneEmailSchema(true),
+  address: addressSchema,
+  profession: personalSchema.pick({ profession: true }),
+};

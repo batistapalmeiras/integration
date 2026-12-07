@@ -1,5 +1,6 @@
 // Local
 import { supabase } from '../lib/supabase';
+import { MemberUpdateAnswers, SavedMemberData } from '../domain/memberUpdate';
 import {
   MembershipEligibility,
   MembershipFormAnswers,
@@ -169,6 +170,54 @@ export async function checkMembershipSignupCpf(cpf: string): Promise<void> {
 
 export async function submitMembershipSignup(answers: MembershipFormAnswers): Promise<void> {
   const { error } = await supabase.rpc('submit_membership_signup', membershipAnswerParams(answers));
+  if (error) throw error;
+}
+
+export async function checkMemberUpdateCpf(cpf: string): Promise<SavedMemberData> {
+  const { data, error } = await supabase.rpc('check_member_update_cpf', { p_cpf: cpf }).single();
+  if (error) throw error;
+  return {
+    name: data.person_name,
+    gender: data.gender,
+    birthDate: data.birth_date,
+    maritalStatus: data.marital_status,
+    profession: data.profession,
+    phone: data.phone,
+    email: data.email,
+    zip: data.address_zip,
+    street: data.address_street,
+    number: data.address_number,
+    complement: data.address_complement,
+    neighborhood: data.address_neighborhood,
+    city: data.address_city,
+    state: data.address_state,
+    confirmed: data.confirmed,
+  };
+}
+
+export async function submitMemberUpdate(answers: MemberUpdateAnswers): Promise<void> {
+  const { error } = await supabase.rpc('submit_member_update', {
+    p_cpf: answers.cpf,
+    p_name: answers.name,
+    p_gender: answers.gender,
+    p_birth_date: answers.birthDate,
+    p_marital_status: answers.maritalStatus,
+    p_profession: answers.profession,
+    p_phone: answers.phone,
+    p_email: answers.email,
+    p_address_zip: answers.zip,
+    p_address_street: answers.street,
+    p_address_number: answers.number,
+    p_address_complement: answers.complement,
+    p_address_neighborhood: answers.neighborhood,
+    p_address_city: answers.city,
+    p_address_state: answers.state,
+  });
+  if (error) throw error;
+}
+
+export async function submitMemberProfession(cpf: string, profession: string): Promise<void> {
+  const { error } = await supabase.rpc('submit_member_profession', { p_cpf: cpf, p_profession: profession });
   if (error) throw error;
 }
 

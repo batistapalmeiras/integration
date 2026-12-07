@@ -1,7 +1,6 @@
 // React
 import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Resolver, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 // Libs
 import { Button } from 'bp-kit';
 import { ArrowLeft, ArrowRight, Send } from 'lucide-react';
@@ -12,6 +11,7 @@ import { ActionBar, Form, PageHeading, PageLead, PageTitle } from '../../../comp
 import { StoredValue } from '../../../lib/storage';
 import { usePublicGroups } from '../hooks/usePublicGroups';
 import { STEP_TITLES } from '../model/constants';
+import { partialResolver } from '../model/resolver';
 import { MembershipFormValues } from '../model/types';
 import { stepSchemas } from '../model/schemas';
 import { AddressStep } from './AddressStep';
@@ -62,22 +62,7 @@ export function MembershipFormFlow({
 
   const stepRef = useRef(typeof saved?.step === 'number' ? saved.step : 0);
 
-  const resolver: Resolver<MembershipFormValues> = async (values, context, options) => {
-    const { criteriaMode, fields, names, shouldUseNativeValidation } = options;
-
-    const { errors } = await zodResolver(stepSchemas(optionalPhone)[stepRef.current], undefined, { raw: true })(
-      values,
-      context,
-      {
-        criteriaMode,
-        fields,
-        names,
-        shouldUseNativeValidation,
-      },
-    );
-
-    return Object.keys(errors).length > 0 ? { values: {}, errors } : { values, errors: {} };
-  };
+  const resolver = partialResolver(() => stepSchemas(optionalPhone)[stepRef.current]);
 
   const { control, setValue, handleSubmit, getValues, reset, watch } = useForm<MembershipFormValues>({
     resolver,

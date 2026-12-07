@@ -600,6 +600,7 @@ export type Database = {
           cpf: string | null
           gender: string | null
           marital_status: string | null
+          member_update_at: string | null
           person_id: string
           photo_folder: string | null
           photo_updated_at: string | null
@@ -619,6 +620,7 @@ export type Database = {
           cpf?: string | null
           gender?: string | null
           marital_status?: string | null
+          member_update_at?: string | null
           person_id: string
           photo_folder?: string | null
           photo_updated_at?: string | null
@@ -638,6 +640,7 @@ export type Database = {
           cpf?: string | null
           gender?: string | null
           marital_status?: string | null
+          member_update_at?: string | null
           person_id?: string
           photo_folder?: string | null
           photo_updated_at?: string | null
@@ -1425,6 +1428,26 @@ export type Database = {
           person_name: string
         }[]
       }
+      check_member_update_cpf: {
+        Args: { p_cpf: string }
+        Returns: {
+          address_city: string
+          address_complement: string
+          address_neighborhood: string
+          address_number: string
+          address_state: string
+          address_street: string
+          address_zip: string
+          birth_date: string
+          confirmed: boolean
+          email: string
+          gender: string
+          marital_status: string
+          person_name: string
+          phone: string
+          profession: string
+        }[]
+      }
       check_membership_interest_phone: {
         Args: { p_phone: string }
         Returns: {
@@ -1514,6 +1537,7 @@ export type Database = {
       }
       family_parent_gender: { Args: { p_person_id: string }; Returns: string }
       family_relation_gender: { Args: { p_relation: string }; Returns: string }
+      find_active_member_by_cpf: { Args: { p_cpf: string }; Returns: string }
       find_membership_interest_person: {
         Args: { p_phone: string }
         Returns: string
@@ -1748,6 +1772,30 @@ export type Database = {
           cohort_name: string
           lesson_dates: string[]
         }[]
+      }
+      submit_member_profession: {
+        Args: { p_cpf: string; p_profession: string }
+        Returns: undefined
+      }
+      submit_member_update: {
+        Args: {
+          p_address_city: string
+          p_address_complement: string
+          p_address_neighborhood: string
+          p_address_number: string
+          p_address_state: string
+          p_address_street: string
+          p_address_zip: string
+          p_birth_date: string
+          p_cpf: string
+          p_email: string
+          p_gender: string
+          p_marital_status: string
+          p_name: string
+          p_phone: string
+          p_profession: string
+        }
+        Returns: undefined
       }
       submit_membership_form: {
         Args: {
