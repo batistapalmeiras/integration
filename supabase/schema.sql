@@ -407,7 +407,7 @@ $function$
 ;
 
 CREATE OR REPLACE FUNCTION public.check_member_update_cpf(p_cpf text)
- RETURNS TABLE(person_name text, gender text, birth_date text, marital_status text, profession text, phone text, email text, address_zip text, address_street text, address_number text, address_complement text, address_neighborhood text, address_city text, address_state text, confirmed boolean)
+ RETURNS TABLE(person_name text, confirmed boolean)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -419,23 +419,9 @@ begin
 
   return query
     select p.name,
-           coalesce(m.gender, ''),
-           coalesce(s.birth_date::text, ''),
-           coalesce(m.marital_status, ''),
-           coalesce(m.profession, ''),
-           coalesce(p.phone, ''),
-           coalesce(p.email, ''),
-           coalesce(m.address_zip, ''),
-           coalesce(m.address_street, ''),
-           coalesce(m.address_number, ''),
-           coalesce(m.address_complement, ''),
-           coalesce(m.address_neighborhood, ''),
-           coalesce(m.address_city, ''),
-           coalesce(m.address_state, ''),
            m.registration_confirmed_at is not null
       from public.people p
       left join public.member_profiles m on m.person_id = p.id
-      left join public.person_sensitive s on s.person_id = p.id
      where p.id = v_person_id;
 end;
 $function$

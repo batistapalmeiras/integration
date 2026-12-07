@@ -1431,21 +1431,8 @@ export type Database = {
       check_member_update_cpf: {
         Args: { p_cpf: string }
         Returns: {
-          address_city: string
-          address_complement: string
-          address_neighborhood: string
-          address_number: string
-          address_state: string
-          address_street: string
-          address_zip: string
-          birth_date: string
           confirmed: boolean
-          email: string
-          gender: string
-          marital_status: string
           person_name: string
-          phone: string
-          profession: string
         }[]
       }
       check_membership_interest_phone: {

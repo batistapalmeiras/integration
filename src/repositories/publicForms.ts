@@ -179,23 +179,7 @@ export async function checkMemberUpdateCpf(cpf: string): Promise<SavedMemberData
   const { data, error } = await supabase.rpc('check_member_update_cpf', { p_cpf: cpf }).single();
   if (error?.hint === MEMBER_UPDATE_DONE_HINT) return null;
   if (error) throw error;
-  return {
-    name: data.person_name,
-    gender: data.gender,
-    birthDate: data.birth_date,
-    maritalStatus: data.marital_status,
-    profession: data.profession,
-    phone: data.phone,
-    email: data.email,
-    zip: data.address_zip,
-    street: data.address_street,
-    number: data.address_number,
-    complement: data.address_complement,
-    neighborhood: data.address_neighborhood,
-    city: data.address_city,
-    state: data.address_state,
-    confirmed: data.confirmed,
-  };
+  return { name: data.person_name, confirmed: data.confirmed };
 }
 
 export async function submitMemberUpdate(answers: MemberUpdateAnswers): Promise<void> {

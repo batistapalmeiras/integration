@@ -12,13 +12,7 @@ export interface MemberUpdateAnswers extends Address {
   email: string;
 }
 
-export interface SavedMemberData extends Address {
+export interface SavedMemberData {
   name: string;
-  gender: string;
-  birthDate: string;
-  maritalStatus: string;
-  profession: string;
-  phone: string;
-  email: string;
   confirmed: boolean;
 }
