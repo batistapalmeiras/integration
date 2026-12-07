@@ -2442,14 +2442,13 @@ declare
   v_person_id uuid := public.find_active_member_by_cpf(p_cpf);
   v_phone     text := nullif(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g'), '');
 begin
-  if v_phone is not null and length(v_phone) not in (10, 11) then
-    raise exception 'Informe um telefone válido, com DDD, ou deixe o campo em branco.';
+  if v_phone is null or length(v_phone) not in (10, 11) then
+    raise exception 'Informe um telefone válido, com DDD.';
   end if;
 
   perform public.open_member_update(v_person_id, true);
 
-  if v_phone is not null
-     and exists (
+  if exists (
        select 1 from public.people o
         where o.id <> v_person_id
           and o.status <> 'archived'

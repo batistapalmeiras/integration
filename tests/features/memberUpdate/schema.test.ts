@@ -8,7 +8,7 @@ const filled = {
   birthDate: '1990-05-10',
   maritalStatus: 'single',
   profession: 'dentist',
-  phone: '',
+  phone: '(31) 99999-8888',
   email: 'ana@example.com',
   zip: '30110-000',
   street: 'Rua A',
@@ -23,8 +23,12 @@ const both = (values: Record<string, unknown>) =>
   Object.values(memberUpdateSchemas).every((schema) => schema.safeParse(values).success);
 
 describe('member update schema', () => {
-  it('accepts the data without a phone', () => {
+  it('accepts the complete data', () => {
     expect(both(filled)).toBe(true);
+  });
+
+  it('requires the phone', () => {
+    expect(both({ ...filled, phone: '' })).toBe(false);
   });
 
   it('rejects an incomplete phone', () => {

@@ -72,11 +72,11 @@ export function UpdateForm({ session, onLeave, onSent }: IUpdateFormProps) {
       <Form onSubmit={advance} noValidate>
         {steps[step] === 'personal' && (
           <>
-            <PageLead>Confira as informações, corrija o que mudou e continue.</PageLead>
+            <PageLead>Confira seu nome e preencha os demais dados para atualizar o seu cadastro.</PageLead>
             <PersonalStep control={control} cpfReadOnly />
           </>
         )}
-        {steps[step] === 'contact' && <ContactFields control={control} optionalPhone />}
+        {steps[step] === 'contact' && <ContactFields control={control} optionalPhone={false} />}
         {steps[step] === 'address' && <AddressFields control={control} setValue={setValue} />}
         {steps[step] === 'profession' && <ProfessionStep control={control} />}
 

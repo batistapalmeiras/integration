@@ -127,7 +127,7 @@ export function stepSchemas(optionalPhone: boolean): StepSchema[] {
 
 export const memberUpdateSchemas: Record<'personal' | 'contact' | 'address' | 'profession', StepSchema> = {
   personal: personalSchema,
-  contact: phoneEmailSchema(true),
+  contact: phoneEmailSchema(false),
   address: addressSchema,
   profession: personalSchema.pick({ profession: true }),
 };
