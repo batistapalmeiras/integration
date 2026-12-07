@@ -173,8 +173,11 @@ export async function submitMembershipSignup(answers: MembershipFormAnswers): Pr
   if (error) throw error;
 }
 
-export async function checkMemberUpdateCpf(cpf: string): Promise<SavedMemberData> {
+const MEMBER_UPDATE_DONE_HINT = 'member_update_done';
+
+export async function checkMemberUpdateCpf(cpf: string): Promise<SavedMemberData | null> {
   const { data, error } = await supabase.rpc('check_member_update_cpf', { p_cpf: cpf }).single();
+  if (error?.hint === MEMBER_UPDATE_DONE_HINT) return null;
   if (error) throw error;
   return {
     name: data.person_name,

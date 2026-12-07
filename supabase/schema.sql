@@ -1733,7 +1733,7 @@ begin
   end if;
 
   if not v_open then
-    raise exception 'Você já atualizou o seu cadastro. Obrigado!';
+    raise exception 'Você já atualizou o seu cadastro. Obrigado!' using hint = 'member_update_done';
   end if;
 end;
 $function$

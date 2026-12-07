@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { PublicPage } from '../../components/PublicPage';
 // Local
 import { SavedMemberData } from '../../domain/memberUpdate';
+import { AlreadyUpdated } from './components/AlreadyUpdated';
 import { CpfStep } from './components/CpfStep';
 import { UpdateDone } from './components/UpdateDone';
 import { UpdateForm } from './components/UpdateForm';
@@ -14,7 +15,7 @@ const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
 export function MemberUpdatePage() {
   const [session, setSession] = useState(() => memberUpdateProgress.load());
-  const [sent, setSent] = useState(false);
+  const [done, setDone] = useState<'sent' | 'already' | null>(null);
 
   const start = (cpf: string, saved: SavedMemberData) => {
     setSession({ cpf, confirmed: saved.confirmed, step: 0, values: prefilledValues(cpf, saved) });
@@ -30,15 +31,13 @@ export function MemberUpdatePage() {
   const finish = () => {
     memberUpdateProgress.clear();
     setSession(null);
-    setSent(true);
+    setDone('sent');
     scrollToTop();
   };
 
-  if (sent) {
+  if (done) {
     return (
-      <PublicPage title="Atualização cadastral">
-        <UpdateDone />
-      </PublicPage>
+      <PublicPage title="Atualização cadastral">{done === 'sent' ? <UpdateDone /> : <AlreadyUpdated />}</PublicPage>
     );
   }
 
@@ -46,7 +45,7 @@ export function MemberUpdatePage() {
 
   return (
     <PublicPage title="Atualização cadastral">
-      <CpfStep onFound={start} />
+      <CpfStep onFound={start} onAlreadyUpdated={() => setDone('already')} />
     </PublicPage>
   );
 }

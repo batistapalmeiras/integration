@@ -18,9 +18,10 @@ const cpfSchema = z.object({
 
 interface ICpfStepProps {
   onFound: (cpf: string, saved: SavedMemberData) => void;
+  onAlreadyUpdated: () => void;
 }
 
-export function CpfStep({ onFound }: ICpfStepProps) {
+export function CpfStep({ onFound, onAlreadyUpdated }: ICpfStepProps) {
   const { run, running: checking, error } = useAsyncAction();
 
   const { control, handleSubmit } = useForm<z.infer<typeof cpfSchema>>({
@@ -31,6 +32,7 @@ export function CpfStep({ onFound }: ICpfStepProps) {
   const onSubmit = handleSubmit(async ({ cpf }) => {
     const saved = await run(() => checkMemberUpdateCpf(cpf));
     if (saved) onFound(cpf, saved);
+    else if (saved === null) onAlreadyUpdated();
   });
 
   return (
