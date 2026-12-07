@@ -6,26 +6,26 @@ import { Camera, ImagePlus, HeartHandshake, Pencil, UsersRound } from 'lucide-re
 import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../../components/MemberPhoto';
 import { NotesPanel } from '../../../../components/NotesPanel';
 import { PageHeader } from '../../../../components/PageHeader';
-import { Field, FieldLabel, Fields, FieldValue, Panel, PanelHeader, PanelTitle } from '../../../../components/Panel';
+import { Panel } from '../../../../components/Panel';
 // Local
 import { InfoLine, InfoPanel } from '../../../../components/InfoLine';
 import { MembershipAlerts } from '../../../../components/MembershipAlerts';
-import { CouncilDate } from '../../../../domain/councils';
 import { DirectSignupFlag } from '../../../../components/DirectSignupFlag';
 import { TonePill } from '../../../../components/StatusPill';
-import { isDirectSignup } from '../../../../domain/origin';
+import { isDirectSignup, isFromIntegration } from '../../../../domain/origin';
 import {
   canLeavePhoneEmpty,
-  MemberRecord,
   MEMBERSHIP_STATUS_LABELS,
   MEMBERSHIP_STATUS_TONES,
 } from '../../../../domain/memberRecords';
-import { displayValue, MEMBER_RECORD_SECTIONS, RecordSection } from '../../../memberRecord';
+import { MEMBER_RECORD_SECTIONS, RecordSection } from '../../../memberRecord';
 import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
 import { useFamily, useMemberPage, usePersonNotes } from '../../../../queries/person';
 import { useMinistries, useSmallGroups } from '../../../../queries/reference';
 import { useMemberActions } from '../../hooks/useMemberActions';
-import { HeroCards, HeroFrame, HeroGrid, HeroStatus, HeroTitle, PhotoBadge, PhotoButton, RecordBlock, RecordColumn, RecordColumns, RecordContent } from '../../styles/MemberProfile';
+import { CHURCH_RECORD_SECTION } from '../../model/constants';
+import { HeroCards, HeroFrame, HeroGrid, HeroStatus, HeroTitle, PhotoBadge, PhotoButton, RecordColumn, RecordColumns, RecordContent } from '../../styles/MemberProfile';
+import { RecordPanelBlock } from '../RecordPanelBlock';
 import { GroupChecklistModal } from './components/GroupChecklistModal';
 import { MemberFlagsCard } from './components/MemberFlagsCard';
 import { EditSectionModal } from './components/EditSectionModal';
@@ -39,11 +39,10 @@ import { RegistrationConfirmation } from './components/RegistrationConfirmation'
 
 const MEMBERSHIP_SECTION = 'membership';
 const CADASTRO_SECTIONS = ['contact', 'personal', 'address'];
-const CHURCH_SECTION = 'church';
 
 const MEMBERSHIP = MEMBER_RECORD_SECTIONS.find((section) => section.id === MEMBERSHIP_SECTION);
+const CHURCH = CHURCH_RECORD_SECTION;
 const CADASTRO = MEMBER_RECORD_SECTIONS.filter((section) => CADASTRO_SECTIONS.includes(section.id));
-const CHURCH = MEMBER_RECORD_SECTIONS.find((section) => section.id === CHURCH_SECTION);
 
 interface IMemberProfileProps {
   id: string;
@@ -220,7 +219,7 @@ export function MemberProfile({ id }: IMemberProfileProps) {
       <RecordColumns>
         <RecordColumn>
           <Panel aria-label="Cadastro">{CADASTRO.map(blockOf)}</Panel>
-          {CHURCH && <Panel aria-label={CHURCH.title}>{blockOf(CHURCH)}</Panel>}
+          {CHURCH && !isFromIntegration(info.origin) && <Panel aria-label={CHURCH.title}>{blockOf(CHURCH)}</Panel>}
         </RecordColumn>
         <RecordColumn>
           {family && (
@@ -237,63 +236,5 @@ export function MemberProfile({ id }: IMemberProfileProps) {
       {modal}
       {familyModal.modal}
     </RecordContent>
-  );
-}
-
-interface InfoField {
-  label: string;
-  value: string;
-  wide?: boolean;
-}
-
-interface IRecordPanelBlockProps {
-  section: RecordSection;
-  record: MemberRecord;
-  councils: CouncilDate[];
-  onEdit: () => void;
-}
-
-function RecordPanelBlock({ section, record, councils, onEdit }: IRecordPanelBlockProps) {
-  const fields: InfoField[] = section.fields.map((field) => ({
-    label: field.label,
-    value: displayValue(record, field, councils),
-    wide: field.wide || field.kind === 'textarea',
-  }));
-
-  return (
-    <RecordBlock>
-      <PanelHeader>
-        <PanelTitle>{section.title}</PanelTitle>
-        <LinkButton icon={<Pencil size={14} />} onClick={onEdit}>
-          Editar
-        </LinkButton>
-      </PanelHeader>
-      {section.summary ? (
-        <SummaryLines lines={section.summary(record)} />
-      ) : (
-        <Fields>
-          {fields.map((field) => (
-            <Field key={field.label} $wide={!!field.wide}>
-              <FieldLabel>{field.label}</FieldLabel>
-              <FieldValue $empty={!field.value}>{field.value || '—'}</FieldValue>
-            </Field>
-          ))}
-        </Fields>
-      )}
-    </RecordBlock>
-  );
-}
-
-function SummaryLines({ lines }: { lines: string[] }) {
-  if (lines.length === 0)
-    return (
-      <FieldValue as="p" $empty>
-        —
-      </FieldValue>
-    );
-  return (
-    <FieldValue as="p" $empty={false}>
-      {lines.join(' · ')}
-    </FieldValue>
   );
 }

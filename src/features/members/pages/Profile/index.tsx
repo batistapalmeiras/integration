@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton, useAuthCtx } from 'bp-kit';
 // Local
-import { useRole } from '../../../access';
+import { PERSON_SECTIONS, useRole } from '../../../access';
 import { AppRoute, profilePath } from '../../../../routes/paths';
 import { hasRole, LEADERSHIP_ROLES, MEMBER_RECORD_ROLES } from '../../../../types/enums';
 import { MemberProfile } from '../../components/MemberProfile';
@@ -11,8 +11,6 @@ import { useVolunteerDetail } from '../../../volunteers';
 import { AccessSection } from '../../components/AccessSection';
 import { ProfileShell } from '../../components/ProfileShell';
 import { AccountForm } from './components/AccountForm';
-
-const ACCESS_SECTION = 'acesso';
 
 export function ProfilePage() {
   const { id = '', section } = useParams<{ id: string; section: string }>();
@@ -22,7 +20,7 @@ export function ProfilePage() {
   const { volunteer, loading, error } = useVolunteerDetail(id);
   const ownProfile = id === user?.id;
   const opensRecord = hasRole(user?.role, MEMBER_RECORD_ROLES);
-  const sectionAllowed = section === undefined || (section === ACCESS_SECTION && opensRecord && !ownProfile);
+  const sectionAllowed = section === undefined || (section === PERSON_SECTIONS.access && opensRecord && !ownProfile);
 
   if (user && !ownProfile && !hasRole(role, LEADERSHIP_ROLES)) return <Navigate to={profilePath(user.id)} replace />;
   if (!sectionAllowed) return <Navigate to={profilePath(id)} replace />;
@@ -35,7 +33,7 @@ export function ProfilePage() {
       return ownProfile ? <AccountForm /> : <Empty title="Usuário não encontrado" description={error ?? ''} />;
     }
 
-    if (section === ACCESS_SECTION || !opensRecord) {
+    if (section === PERSON_SECTIONS.access || !opensRecord) {
       return <AccessSection personId={volunteer.personId} onRemoved={() => navigate(AppRoute.Volunteers)} />;
     }
 

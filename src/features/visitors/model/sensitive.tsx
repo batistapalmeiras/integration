@@ -69,14 +69,23 @@ function recordSectionEntries(section: RecordSection, record: Partial<MemberReco
   return [...entries.filter((item) => !item.wide), ...entries.filter((item) => item.wide)];
 }
 
+export function interestEntries(data: PersonSensitive | null, smallGroupNames: string[]): InfoEntry[] {
+  const [, ministryInterests] = membershipCommunityEntries(data);
+
+  return [
+    entry(MEMBERSHIP_ANSWER_LABELS.secretSociety, data?.secret_society),
+    wideEntry(MEMBERSHIP_ANSWER_LABELS.wantsSmallGroup, smallGroupAnswer(data, smallGroupNames)),
+    { ...ministryInterests, wide: true },
+    wideEntry(MEMBERSHIP_ANSWER_LABELS.membershipNote, data?.membership_note),
+  ];
+}
+
 export function membershipSections(
   person: Person,
   data: PersonSensitive | null,
   profile: MemberProfile | null,
   smallGroupNames: string[],
 ): InfoSection[] {
-  const [, ministryInterests] = membershipCommunityEntries(data);
-
   const record: Partial<MemberRecord> = {
     ...profile,
     name: person.name,
@@ -96,12 +105,7 @@ export function membershipSections(
     ...recordSections,
     {
       title: SERVE_STEP_TITLE,
-      entries: [
-        entry(MEMBERSHIP_ANSWER_LABELS.secretSociety, data?.secret_society),
-        wideEntry(MEMBERSHIP_ANSWER_LABELS.wantsSmallGroup, smallGroupAnswer(data, smallGroupNames)),
-        { ...ministryInterests, wide: true },
-        wideEntry(MEMBERSHIP_ANSWER_LABELS.membershipNote, data?.membership_note),
-      ],
+      entries: interestEntries(data, smallGroupNames),
     },
   ];
 }
