@@ -6,22 +6,23 @@ import { Controller, useForm } from 'react-hook-form';
 import { Button, Checkbox, Textarea, Typography } from 'bp-kit';
 import { Check } from 'lucide-react';
 // Local
-import { getMakeupVideoId } from '../../../domain/lessonMakeups';
+import { getMakeupVideos, lessonsLabel } from '../../../domain/lessonMakeups';
 import { ErrorMsg, Form } from '../../../components/PublicPage/styles';
 import { ConfirmBlock, VideoWrapper } from '../styles';
 import { makeupAttendanceSchema, MakeupAttendanceFormValues } from '../validators/schema';
 
 interface ILessonStepProps {
-  lessonNumber: number;
+  lessonNumbers: number[];
   submitting: boolean;
   submitError: string | null;
   onConfirm: (notes: string | undefined) => void;
-  onBack: () => void;
 }
 
-export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, onBack }: ILessonStepProps) {
-  const [showForm, setShowForm] = useState(false);
-  const videoId = getMakeupVideoId(lessonNumber);
+export function LessonStep({ lessonNumbers, submitting, submitError, onConfirm }: ILessonStepProps) {
+  const videos = getMakeupVideos(lessonNumbers);
+  const [step, setStep] = useState(0);
+  const video = videos[step];
+  const showForm = !video;
   const {
     control,
     handleSubmit,
@@ -35,30 +36,31 @@ export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, o
 
   return (
     <Form onSubmit={onSubmit}>
-      <Typography type="p">
-        Assista abaixo à <strong>Aula {lessonNumber}</strong> e confirme ao final.
-      </Typography>
-
-      {!showForm && (
+      {video && (
         <>
-          {videoId && (
-            <VideoWrapper>
-              <iframe
-                src={`https://www.youtube.com/embed/${videoId}`}
-                title={`Aula ${lessonNumber}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </VideoWrapper>
-          )}
+          <Typography type="p">
+            Etapa {step + 1} de {videos.length}: assista a <strong>{video.title}</strong> e siga para a próxima.
+          </Typography>
 
-          <Button type="button" variant="primary" size="lg" fullWidth onClick={() => setShowForm(true)}>
+          <VideoWrapper>
+            <iframe
+              key={video.videoId}
+              src={`https://www.youtube.com/embed/${video.videoId}`}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </VideoWrapper>
+
+          <Button type="button" variant="primary" size="lg" fullWidth onClick={() => setStep(step + 1)}>
             Próximo
           </Button>
 
-          <Button type="button" variant="secondary" size="lg" fullWidth onClick={onBack}>
-            Voltar
-          </Button>
+          {step > 0 && (
+            <Button type="button" variant="secondary" size="lg" fullWidth onClick={() => setStep(step - 1)}>
+              Voltar
+            </Button>
+          )}
         </>
       )}
 
@@ -68,7 +70,7 @@ export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, o
           name="declaration"
           render={({ field }) => (
             <Checkbox
-              label={`Declaro que assisti a Aula ${lessonNumber} até o final.`}
+              label={`Declaro que assisti ${lessonsLabel(lessonNumbers, true)} até o final.`}
               checked={field.value ?? false}
               onChange={(e) => field.onChange(e.target.checked)}
             />
@@ -96,7 +98,7 @@ export function LessonStep({ lessonNumber, submitting, submitError, onConfirm, o
           size="lg"
           fullWidth
           disabled={submitting}
-          onClick={() => setShowForm(false)}
+          onClick={() => setStep(videos.length - 1)}
         >
           Voltar
         </Button>

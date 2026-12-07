@@ -4,32 +4,34 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, LinkButton, Skeleton, text, useModal } from 'bp-kit';
 import { CalendarDays, History, Plus } from 'lucide-react';
 // Components
-import { EntryTypeTable } from '../../components/EntryTypeTable';
-import { PageHeader } from '../../components/PageHeader';
-import { PeopleCount } from '../../components/PeopleCount';
-import { currentCouncil } from '../../domain/councils';
-import { CouncilModal } from '../../features/councils';
-import { formatDate } from '../../domain/dates';
-import { useCouncils } from '../../queries/councils';
-import { useMemberPhotoUrls } from '../../queries/memberPhotos';
-import { photoOwnersOf } from '../../domain/memberPhotos';
-import { AppRoute } from '../../routes/paths';
-import { UserRole } from '../../types/enums';
+import { EntryTypeTable } from '../../../../components/EntryTypeTable';
+import { PageHeader } from '../../../../components/PageHeader';
+import { PeopleCount } from '../../../../components/PeopleCount';
+import { currentCouncil } from '../../../../domain/councils';
+import { CouncilModal } from '../../components/CouncilModal';
+import { formatDate } from '../../../../domain/dates';
+import { useCouncils } from '../../../../queries/councils';
+import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
+import { photoOwnersOf } from '../../../../domain/memberPhotos';
+import { AppRoute } from '../../../../routes/paths';
+import { UserRole } from '../../../../types/enums';
 // Local
-import { useRole } from '../../features/access';
-import { useMembershipQueue } from './hooks/useMembershipQueue';
+import { useRole } from '../../../access';
+import { useQueue } from '../../hooks/useQueue';
 import { CouncilBar, CouncilLabel } from './styles';
 
-export function MembershipPage() {
+export function CouncilQueuePage() {
   const navigate = useNavigate();
   const role = useRole();
   const { open, close, modal } = useModal('drawer');
-  const { rows, loading, error } = useMembershipQueue();
+  const { rows, loading, error } = useQueue();
+
   const photoUrls =
     useMemberPhotoUrls(
       photoOwnersOf(rows),
       ['thumb'],
     ).data?.thumb ?? {};
+
   const council = currentCouncil(useCouncils().data ?? []);
   const isGeneralAdmin = role === UserRole.GeneralAdmin;
 

@@ -1,9 +1,14 @@
+// React
+import { useNavigate } from 'react-router-dom';
 // Libs
-import { InfoBox, Typography } from 'bp-kit';
+import { Button, InfoBox, Typography } from 'bp-kit';
 import { CheckCircle2 } from 'lucide-react';
 // Local
-import { hasCompletedLessons } from '../../../domain/membership';
-import { MembershipEligibility } from '../../../domain/publicMembership';
+import { hasCompletedLessons } from '../../../../../domain/membership';
+import { lessonsLabel } from '../../../../../domain/lessonMakeups';
+import { MembershipEligibility } from '../../../../../domain/publicMembership';
+import { AppRoute } from '../../../../../routes/paths';
+import { useMakeupPending } from '../../../hooks/useMakeupPending';
 
 interface IConfirmationStepProps {
   eligibility: MembershipEligibility | null;
@@ -11,6 +16,8 @@ interface IConfirmationStepProps {
 
 export function ConfirmationStep({ eligibility }: IConfirmationStepProps) {
   const pending = !!eligibility && !hasCompletedLessons(eligibility.lessonsAttended, eligibility.lessonsTotal);
+  const navigate = useNavigate();
+  const makeup = useMakeupPending(pending);
   const missingCount = eligibility ? eligibility.lessonsTotal - eligibility.lessonsAttended : 0;
 
   return (
@@ -33,10 +40,22 @@ export function ConfirmationStep({ eligibility }: IConfirmationStepProps) {
             e nossa equipe entrará em contato para orientar você.
           </Typography>
           <Typography type="p">A reposição é obrigatória para a conclusão do processo do Conselho.</Typography>
+
+          {makeup && makeup.lessonNumbers.length > 0 && (
+            <>
+              <Typography type="p">
+                <strong>Para repor:</strong>{' '}
+                {lessonsLabel(makeup.lessonNumbers)}
+              </Typography>
+              <Button type="button" variant="primary" size="lg" fullWidth onClick={() => navigate(AppRoute.MakeupAttendance)}>
+                Fazer a reposição agora
+              </Button>
+            </>
+          )}
+
+          {makeup?.unavailableReason && <Typography type="p">{makeup.unavailableReason}</Typography>}
         </>
       )}
-
-      <Typography type="p">Deus te abençoe</Typography>
     </>
   );
 }

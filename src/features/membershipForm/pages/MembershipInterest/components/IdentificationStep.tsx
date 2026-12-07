@@ -5,14 +5,14 @@ import { useForm } from 'react-hook-form';
 import { maskPhone } from 'bp-kit';
 import { z } from 'zod';
 // Local
-import { MembershipIntro, MembershipStartButton } from '../../../features/membershipForm';
-import { Form } from '../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
-import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
-import { useAsyncAction } from '../../../lib/useAsyncAction';
-import { completePhone } from '../../../lib/validation';
-import { checkMembershipInterestPhone } from '../../../repositories/publicForms';
-import { MembershipInterestCheck } from '../../../domain/publicMembership';
+import { MembershipIntro, MembershipStartButton } from '../../..';
+import { Form } from '../../../../../components/PublicPage/styles';
+import { TeamContactError } from '../../../../../components/PublicPage/TeamContactError';
+import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../../../components/PublicPage/VisitorPhoneField';
+import { useAsyncAction } from '../../../../../lib/useAsyncAction';
+import { completePhone } from '../../../../../lib/validation';
+import { checkMembershipInterestPhone } from '../../../services/publicMembership';
+import { MembershipInterestCheck } from '../../../../../domain/publicMembership';
 
 const identificationSchema = z.object({ phone: completePhone });
 
@@ -22,10 +22,12 @@ interface IIdentificationStepProps {
 
 export function IdentificationStep({ onFound }: IIdentificationStepProps) {
   const { known, forget } = useKnownVisitor();
+
   const { control, handleSubmit, setValue } = useForm<z.infer<typeof identificationSchema>>({
     resolver: zodResolver(identificationSchema),
     defaultValues: { phone: known ? maskPhone(known.phone) : '' },
   });
+
   const { run, running: checking, error } = useAsyncAction();
 
   const onSubmit = handleSubmit(async ({ phone }) => {

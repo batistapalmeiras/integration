@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { MembershipInterestPage } from '../../../src/pages/MembershipInterest';
+import { MembershipInterestPage } from '../../../src/features/membershipForm/pages/MembershipInterest';
 import { MembershipInterestCheck } from '../../../src/domain/publicMembership';
 import { renderScreen } from '../../support/render';
 
@@ -40,7 +40,7 @@ const found = (alreadySubmitted: boolean): MembershipInterestCheck => ({
 
 let next: MembershipInterestCheck = found(false);
 
-vi.mock('../../../src/pages/MembershipInterest/components/IdentificationStep', () => ({
+vi.mock('../../../src/features/membershipForm/pages/MembershipInterest/components/IdentificationStep', () => ({
   IdentificationStep: ({ onFound }: { onFound: (phone: string, check: MembershipInterestCheck) => void }) => (
     <button type="button" onClick={() => onFound('31999990000', next)}>
       Entrar
@@ -48,8 +48,7 @@ vi.mock('../../../src/pages/MembershipInterest/components/IdentificationStep', (
   ),
 }));
 
-vi.mock('../../../src/features/membershipForm', async (importOriginal) => ({
-  ...(await importOriginal<object>()),
+vi.mock('../../../src/features/membershipForm/components/MembershipFormFlow', () => ({
   MembershipFormFlow: () => <p>Formulário aberto</p>,
 }));
 

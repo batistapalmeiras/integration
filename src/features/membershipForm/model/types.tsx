@@ -1,4 +1,5 @@
 // Local
+import { MembershipEligibility } from '../../../domain/publicMembership';
 import { MaritalStatus } from '../../../domain/memberRecords';
 import { Address } from '../../../types/address';
 import { ChosenPhoto } from '../../memberPhoto';
@@ -30,4 +31,13 @@ export interface LastChurchPrompt {
   review: string;
   placeholder: string;
   hint?: string;
+}
+
+export type InterestPhase = 'identification' | 'form' | 'done';
+
+export type SignupPhase = 'cpf' | 'form' | 'done';
+
+export interface InterestProgress {
+  phase: InterestPhase;
+  eligibility: MembershipEligibility | null;
 }

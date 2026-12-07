@@ -7,26 +7,28 @@ import { confirmMakeupLesson, MakeupLessons } from '../../../repositories/public
 export function useMakeupAttendance() {
   const [phone, setPhone] = useState('');
   const [lessons, setLessons] = useState<MakeupLessons | null>(null);
-  const [lastConfirmed, setLastConfirmed] = useState<number | null>(null);
+  const [lastConfirmed, setLastConfirmed] = useState<number[]>([]);
   const { run, running: submitting, error: submitError } = useAsyncAction();
 
   const identify = (identifiedPhone: string, found: MakeupLessons) => {
     setPhone(identifiedPhone);
     setLessons(found);
-    setLastConfirmed(null);
+    setLastConfirmed([]);
   };
 
-  const confirm = async (lessonNumber: number, notes: string | undefined): Promise<boolean> => {
+  const confirm = async (lessonNumbers: number[], notes: string | undefined): Promise<boolean> => {
+    const lastLesson = lessonNumbers[lessonNumbers.length - 1];
     const saved = await run(async () => {
-      await confirmMakeupLesson(phone, lessonNumber, notes?.trim() || null);
+      for (const lessonNumber of lessonNumbers) {
+        await confirmMakeupLesson(phone, lessonNumber, lessonNumber === lastLesson ? notes?.trim() || null : null);
+        setLessons((current) =>
+          current && { ...current, lessonNumbers: current.lessonNumbers.filter((number) => number !== lessonNumber) },
+        );
+        setLastConfirmed((current) => [...current, lessonNumber]);
+      }
       return true;
     });
-    if (!saved) return false;
-    setLessons((current) =>
-      current && { ...current, lessonNumbers: current.lessonNumbers.filter((number) => number !== lessonNumber) },
-    );
-    setLastConfirmed(lessonNumber);
-    return true;
+    return !!saved;
   };
 
   return { lessons, identify, confirm, submitting, submitError, lastConfirmed };

@@ -39,30 +39,47 @@ describe('makeup attendance page', () => {
     confirmMakeupLesson.mockReset();
   });
 
-  it('lists the lessons the person still has to make up after identifying by phone', async () => {
+  it('goes straight to the introduction after identifying by phone', async () => {
     checkMakeupPhone.mockResolvedValue(lessons([2, 3]));
     await identify();
 
-    expect(await screen.findByText(/Olá, Ozenildo!/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Aula 2' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Aula 3' })).toBeInTheDocument();
+    expect(await screen.findByTitle('Introdução')).toBeInTheDocument();
     expect(checkMakeupPhone).toHaveBeenCalledWith(expect.stringMatching(/31\D*99999\D*0000/));
   });
 
-  it('confirms the chosen lesson with the typed phone and leaves only the remaining ones', async () => {
+  it('shows every missing lesson in one flow and confirms them all with the typed phone', async () => {
     checkMakeupPhone.mockResolvedValue(lessons([2, 3]));
     confirmMakeupLesson.mockResolvedValue(undefined);
     const user = await identify();
 
-    await user.click(await screen.findByRole('button', { name: 'Aula 3' }));
+    expect(await screen.findByTitle('Introdução')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Próximo' }));
+    expect(screen.getByTitle('Aula 2')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Próximo' }));
+    expect(screen.getByTitle('Aula 3')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Próximo' }));
+    expect(screen.getByTitle('Orientações finais')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Próximo' }));
+    expect(screen.getByText('Declaro que assisti as Aulas 2 e 3 até o final.')).toBeInTheDocument();
     await user.click(screen.getByRole('checkbox'));
+    await user.type(screen.getByRole('textbox'), 'Gostei');
     await user.click(screen.getByRole('button', { name: 'Confirmar presença' }));
 
-    expect(await screen.findByText(/Presença confirmada na Aula 3/)).toBeInTheDocument();
-    expect(confirmMakeupLesson).toHaveBeenCalledWith(expect.stringMatching(/31\D*99999\D*0000/), 3, null);
-    expect(screen.getByRole('button', { name: 'Aula 2' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Aula 3' })).not.toBeInTheDocument();
+    expect(await screen.findByText(/Presença confirmada nas Aulas 2 e 3/)).toBeInTheDocument();
+    expect(confirmMakeupLesson).toHaveBeenNthCalledWith(1, expect.stringMatching(/31\D*99999\D*0000/), 2, null);
+    expect(confirmMakeupLesson).toHaveBeenNthCalledWith(2, expect.stringMatching(/31\D*99999\D*0000/), 3, 'Gostei');
+  });
+
+  it('goes back one step at a time before the confirmation', async () => {
+    checkMakeupPhone.mockResolvedValue(lessons([3]));
+    const user = await identify();
+
+    expect(await screen.findByTitle('Introdução')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Próximo' }));
+    expect(screen.getByTitle('Aula 3')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Voltar' }));
+    expect(screen.getByTitle('Introdução')).toBeInTheDocument();
   });
 
   it('offers the membership form when nothing is left to make up', async () => {

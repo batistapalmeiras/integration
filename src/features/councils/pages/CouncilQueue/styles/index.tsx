@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { Callout } from '../../components/Callout';
+import { Callout } from '../../../../../components/Callout';
 
 export const CouncilBar = styled(Callout)`
   display: flex;

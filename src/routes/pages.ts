@@ -23,8 +23,8 @@ export const AuthPages = lazyPage(() => import('../pages/Auth'), 'AuthPages');
 
 export const IntegrationSignupPage = lazyPage(() => import('../pages/IntegrationSignup'), 'IntegrationSignupPage');
 export const MakeupAttendancePage = lazyPage(() => import('../pages/MakeupAttendance'), 'MakeupAttendancePage');
-export const MembershipInterestPage = lazyPage(() => import('../pages/MembershipInterest'), 'MembershipInterestPage');
-export const MembershipSignupPage = lazyPage(() => import('../pages/MembershipSignup'), 'MembershipSignupPage');
+export const MembershipInterestPage = lazyPage(() => import('../features/membershipForm/pages/MembershipInterest'), 'MembershipInterestPage');
+export const MembershipSignupPage = lazyPage(() => import('../features/membershipForm/pages/MembershipSignup'), 'MembershipSignupPage');
 
 export const DashboardPage = lazyPage(() => import('../pages/Dashboard'), 'DashboardPage');
 export const ProfilePage = lazyPage(() => import('../features/members/pages/Profile'), 'ProfilePage');
@@ -36,7 +36,7 @@ export const VisitorDetailPage = lazyPage(() => import('../features/visitors/pag
 export const VisitorInfoPage = lazyPage(() => import('../features/visitors/pages/VisitorInfo'), 'VisitorInfoPage');
 export const CoffeePage = lazyPage(() => import('../features/coffee/pages/Coffee'), 'CoffeePage');
 export const ClassesPage = lazyPage(() => import('../features/classes/pages/Classes'), 'ClassesPage');
-export const MembershipPage = lazyPage(() => import('../pages/Membership'), 'MembershipPage');
+export const CouncilQueuePage = lazyPage(() => import('../features/councils/pages/CouncilQueue'), 'CouncilQueuePage');
 export const ConfirmMemberPage = lazyPage(() => import('../features/visitors/pages/ConfirmMember'), 'ConfirmMemberPage');
 
 export const MembersPage = lazyPage(() => import('../features/members/pages/MemberList'), 'MembersPage');

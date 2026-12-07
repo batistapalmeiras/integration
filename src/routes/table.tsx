@@ -38,7 +38,7 @@ import {
   MembersPage,
   MembershipInterestPage,
   MembershipSignupPage,
-  MembershipPage,
+  CouncilQueuePage,
   MinistriesPage,
   ProfilePage,
   ReportsPage,
@@ -139,7 +139,7 @@ export const PRIVATE_ROUTES: RouteDefinition[] = [
   { path: AppRoute.Classes, element: <ClassesPage />, roles: TEACHING_ROLES },
   { path: AppRoute.ClassesHistory, element: <CohortsListPage />, roles: LEADERSHIP_ROLES, backShell: true },
   { path: `${AppRoute.ClassesHistory}/:id`, element: <CohortRosterPage />, roles: LEADERSHIP_ROLES, backShell: true },
-  { path: AppRoute.Membership, element: <MembershipPage />, roles: LEADERSHIP_ROLES },
+  { path: AppRoute.Membership, element: <CouncilQueuePage />, roles: LEADERSHIP_ROLES },
   {
     path: `${AppRoute.Membership}/:id/confirmar`,
     element: <ConfirmMemberPage />,

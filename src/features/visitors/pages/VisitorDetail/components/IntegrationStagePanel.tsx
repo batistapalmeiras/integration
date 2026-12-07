@@ -1,6 +1,6 @@
 // Libs
 import { GraduationCap, Send } from 'lucide-react';
-import { Checkbox, LinkButton, ModalTitle, Skeleton, useModal } from 'bp-kit';
+import { Button, Checkbox, ModalTitle, Skeleton, useModal } from 'bp-kit';
 // Local
 import { formatDate, todayKey } from '../../../../../domain/dates';
 import { hasCompletedLessons } from '../../../../../domain/membership';
@@ -81,10 +81,10 @@ export function IntegrationStagePanel({
       </LessonList>
 
       {needsMakeup && (
-        <LinkButton type="button" onClick={openMakeupMessage}>
-          <Send size={14} />
+        <Button type="button" variant="secondary" size="lg" fullWidth onClick={openMakeupMessage}>
+          <Send size={16} />
           Enviar link de reposição
-        </LinkButton>
+        </Button>
       )}
 
       {canRecordAttendance && (

@@ -1,16 +1,14 @@
-// React
-import { useState } from 'react';
 // Local
 import { PublicPage } from '../../components/PublicPage';
 import { saveVisitorIdentity } from '../../lib/visitorIdentity';
 import { IdentificationStep } from './components/IdentificationStep';
-import { LessonList } from './components/LessonList';
 import { LessonStep } from './components/LessonStep';
+import { MakeupDone } from './components/MakeupDone';
 import { useMakeupAttendance } from './hooks/useMakeupAttendance';
 
 export function MakeupAttendancePage() {
   const { lessons, identify, confirm, submitting, submitError, lastConfirmed } = useMakeupAttendance();
-  const [selected, setSelected] = useState<number | null>(null);
+  const pending = lessons?.lessonNumbers ?? [];
 
   return (
     <PublicPage title="Reposição de aula">
@@ -23,18 +21,14 @@ export function MakeupAttendancePage() {
         />
       )}
 
-      {lessons && selected === null && <LessonList lessons={lessons} lastConfirmed={lastConfirmed} onSelect={setSelected} />}
+      {lessons && pending.length === 0 && <MakeupDone lessons={lessons} lastConfirmed={lastConfirmed} />}
 
-      {lessons && selected !== null && (
+      {lessons && pending.length > 0 && (
         <LessonStep
-          key={selected}
-          lessonNumber={selected}
+          lessonNumbers={pending}
           submitting={submitting}
           submitError={submitError}
-          onConfirm={async (notes) => {
-            if (await confirm(selected, notes)) setSelected(null);
-          }}
-          onBack={() => setSelected(null)}
+          onConfirm={(notes) => confirm(pending, notes)}
         />
       )}
     </PublicPage>
