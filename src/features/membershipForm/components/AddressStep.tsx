@@ -14,7 +14,7 @@ interface IAddressStepProps {
 export function AddressStep({ control, setValue, optionalPhone }: IAddressStepProps) {
   return (
     <>
-      <ContactFields control={control} optionalPhone={optionalPhone} />
+      <ContactFields control={control} phone={optionalPhone ? 'optional' : 'hidden'} />
       <AddressFields control={control} setValue={setValue} />
     </>
   );

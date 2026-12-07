@@ -34,6 +34,8 @@ export interface LastChurchPrompt {
   hint?: string;
 }
 
+export type PhoneField = 'hidden' | 'optional' | 'required';
+
 export type InterestPhase = 'identification' | 'form' | 'done';
 
 export type SignupPhase = 'cpf' | 'form' | 'done';

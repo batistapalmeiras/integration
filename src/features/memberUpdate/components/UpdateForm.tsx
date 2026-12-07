@@ -76,7 +76,7 @@ export function UpdateForm({ session, onLeave, onSent }: IUpdateFormProps) {
             <PersonalStep control={control} cpfReadOnly />
           </>
         )}
-        {steps[step] === 'contact' && <ContactFields control={control} optionalPhone={false} />}
+        {steps[step] === 'contact' && <ContactFields control={control} phone="required" />}
         {steps[step] === 'address' && <AddressFields control={control} setValue={setValue} />}
         {steps[step] === 'profession' && <ProfessionStep control={control} />}
 
