@@ -11,6 +11,7 @@ const nothingSaved: SavedMembershipAnswers = {
   gender: '',
   cpf: '',
   maritalStatus: '',
+  profession: '',
   zip: '',
   street: '',
   number: '',
@@ -58,6 +59,10 @@ describe('prefilledForm', () => {
       entryType: '',
       statuteAgreed: false,
     });
+  });
+
+  it('fills the profession from the member record', () => {
+    expect(prefilledForm(PHONE, check({ profession: 'health' })).profession).toBe('health');
   });
 
   it('suggests membership by baptism to who said they are not baptized', () => {
@@ -126,6 +131,10 @@ describe('toMembershipFormAnswers', () => {
       smallGroupId: null,
       secretSociety: 'Não',
     });
+  });
+
+  it('sends the profession typed in the form', () => {
+    expect(toMembershipFormAnswers({ ...filled, profession: 'health' }, '').profession).toBe('health');
   });
 
   it('keeps the details of the answers that ask for them', () => {

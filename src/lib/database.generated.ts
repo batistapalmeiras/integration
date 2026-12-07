@@ -603,6 +603,7 @@ export type Database = {
           person_id: string
           photo_folder: string | null
           photo_updated_at: string | null
+          profession: string | null
           registration_confirmed_at: string | null
         }
         Insert: {
@@ -621,6 +622,7 @@ export type Database = {
           person_id: string
           photo_folder?: string | null
           photo_updated_at?: string | null
+          profession?: string | null
           registration_confirmed_at?: string | null
         }
         Update: {
@@ -639,6 +641,7 @@ export type Database = {
           person_id?: string
           photo_folder?: string | null
           photo_updated_at?: string | null
+          profession?: string | null
           registration_confirmed_at?: string | null
         }
         Relationships: [
@@ -1449,6 +1452,7 @@ export type Database = {
           origin_church: string
           person_name: string
           previous_church: string
+          profession: string
           secret_society: string
           small_group_id: string
           wants_small_group: string
@@ -1687,6 +1691,7 @@ export type Database = {
           p_ministry_interests: string[]
           p_name: string
           p_person_id: string
+          p_profession?: string
           p_secret_society: string
           p_small_group_id: string
           p_wants_small_group: string
@@ -1766,6 +1771,7 @@ export type Database = {
           p_name: string
           p_phone: string
           p_photo_token: string
+          p_profession?: string
           p_secret_society: string
           p_small_group_id: string
           p_wants_small_group: string
@@ -1797,6 +1803,7 @@ export type Database = {
           p_name: string
           p_phone: string
           p_photo_token: string
+          p_profession?: string
           p_secret_society: string
           p_small_group_id: string
           p_wants_small_group: string

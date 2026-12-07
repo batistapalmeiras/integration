@@ -16,6 +16,7 @@ const record: MemberRecord = {
   birthDate: '',
   gender: '',
   maritalStatus: '',
+  profession: '',
   addressZip: '',
   addressStreet: '',
   addressNumber: '',

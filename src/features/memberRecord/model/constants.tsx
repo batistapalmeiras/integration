@@ -2,7 +2,12 @@
 import { text } from 'bp-kit';
 // Local
 import { COUNCIL_APPROVAL_LABEL } from '../../../domain/councils';
-import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../../domain/memberRecords';
+import {
+  GENDER_LABELS,
+  MARITAL_STATUS_LABELS,
+  MEMBERSHIP_STATUS_LABELS,
+  PROFESSION_LABELS,
+} from '../../../domain/memberRecords';
 import { ENTRY_TYPE_LABELS, MEMBERSHIP_ANSWER_LABELS } from '../../../types/church';
 import { addressLines } from './address';
 import { RecordSection } from './types';
@@ -35,6 +40,14 @@ export const MEMBER_RECORD_SECTIONS: RecordSection[] = [
         kind: 'select',
         labels: MARITAL_STATUS_LABELS,
         emptyLabel: 'Não informado',
+      },
+      {
+        name: 'profession',
+        label: 'Profissão',
+        kind: 'select',
+        labels: PROFESSION_LABELS,
+        emptyLabel: 'Não informado',
+        searchable: true,
       },
     ],
   },

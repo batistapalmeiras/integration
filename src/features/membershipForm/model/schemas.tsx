@@ -3,6 +3,7 @@ import { isCompletePhone, isValidCpf, onlyDigits, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
 import { todayKey } from '../../../domain/dates';
+import { PROFESSIONS } from '../../../domain/memberRecords';
 import { BAPTISM_CHURCH } from '../../../domain/signupAnswers';
 import { choice, isEmail } from '../../../lib/validation';
 
@@ -23,6 +24,7 @@ const personalSchema = z.object({
   cpf: required('seu CPF').refine(whenFilled(isValidCpf), text.validation.cpfInvalid),
   birthDate: required('sua data de nascimento').refine(whenFilled(pastDate), 'Escolha uma data que já passou.'),
   maritalStatus: choice(['single', 'married', 'divorced', 'widowed', 'stable_union'], 'Selecione o estado civil'),
+  profession: choice(PROFESSIONS, 'Selecione a profissão'),
 });
 
 const contactSchema = (optionalPhone: boolean) =>

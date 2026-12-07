@@ -17,6 +17,7 @@ const found = (alreadySubmitted: boolean): MembershipInterestCheck => ({
     gender: '',
     cpf: '',
     maritalStatus: '',
+    profession: '',
     zip: '',
     street: '',
     number: '',

@@ -120,7 +120,8 @@ create table public.member_profiles (
   cpf text,
   photo_updated_at timestamp with time zone,
   photo_folder text,
-  registration_confirmed_at timestamp with time zone
+  registration_confirmed_at timestamp with time zone,
+  profession text
 );
 
 create table public.membership_alert_resolutions (
@@ -405,7 +406,7 @@ $function$
 ;
 
 CREATE OR REPLACE FUNCTION public.check_membership_interest_phone(p_phone text)
- RETURNS TABLE(person_name text, already_submitted boolean, lessons_attended integer, lessons_total integer, email text, birth_date text, gender text, cpf text, marital_status text, address_zip text, address_street text, address_number text, address_complement text, address_neighborhood text, address_city text, address_state text, entry_type text, baptism_church text, origin_church text, previous_church text, baptism_info text, marital_status_story text, ministry_interests text[], wants_small_group text, small_group_id text, secret_society text, membership_note text)
+ RETURNS TABLE(person_name text, already_submitted boolean, lessons_attended integer, lessons_total integer, email text, birth_date text, gender text, cpf text, marital_status text, address_zip text, address_street text, address_number text, address_complement text, address_neighborhood text, address_city text, address_state text, entry_type text, baptism_church text, origin_church text, previous_church text, baptism_info text, marital_status_story text, ministry_interests text[], wants_small_group text, small_group_id text, secret_society text, membership_note text, profession text)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -449,7 +450,8 @@ begin
              ''
            ),
            coalesce(s.secret_society, ''),
-           coalesce(s.membership_note, '')
+           coalesce(s.membership_note, ''),
+           coalesce(m.profession, '')
       from public.people p
       cross join public.membership_lesson_progress(p.id) g
       left join public.member_profiles m on m.person_id = p.id
@@ -1888,7 +1890,7 @@ end;
 $function$
 ;
 
-CREATE OR REPLACE FUNCTION public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text)
+CREATE OR REPLACE FUNCTION public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_profession text DEFAULT NULL::text)
  RETURNS void
  LANGUAGE plpgsql
  SET search_path TO 'public'
@@ -1924,7 +1926,7 @@ begin
   insert into public.member_profiles (
     person_id, gender, cpf, marital_status,
     address_zip, address_street, address_number, address_complement, address_neighborhood, address_city, address_state,
-    baptism_church
+    baptism_church, profession
   )
   values (
     p_person_id,
@@ -1938,7 +1940,8 @@ begin
     nullif(btrim(p_address_neighborhood), ''),
     nullif(btrim(p_address_city), ''),
     nullif(upper(btrim(p_address_state)), ''),
-    nullif(btrim(p_baptism_church), '')
+    nullif(btrim(p_baptism_church), ''),
+    nullif(btrim(p_profession), '')
   )
   on conflict (person_id) do update
     set gender = excluded.gender,
@@ -1951,7 +1954,8 @@ begin
         address_neighborhood = excluded.address_neighborhood,
         address_city = excluded.address_city,
         address_state = excluded.address_state,
-        baptism_church = excluded.baptism_church;
+        baptism_church = excluded.baptism_church,
+        profession = excluded.profession;
 
   insert into public.person_sensitive (
     person_id, birth_date, origin_church, ministry_interests, secret_society, wants_small_group, membership_note
@@ -2328,7 +2332,7 @@ end;
 $function$
 ;
 
-CREATE OR REPLACE FUNCTION public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text)
+CREATE OR REPLACE FUNCTION public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text DEFAULT NULL::text)
  RETURNS TABLE(lessons_attended integer, lessons_total integer)
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -2346,7 +2350,7 @@ AS $function$
       v_person_id, p_name, p_gender, p_cpf, p_birth_date, p_marital_status, p_email,
       p_address_zip, p_address_street, p_address_number, p_address_complement, p_address_neighborhood,
       p_address_city, p_address_state, p_entry_type, p_baptism_church, p_last_church,
-      p_ministry_interests, p_wants_small_group, p_small_group_id, p_secret_society, p_membership_note
+      p_ministry_interests, p_wants_small_group, p_small_group_id, p_secret_society, p_membership_note, p_profession
     );
 
     perform public.attach_membership_photo(v_person_id, p_photo_token);
@@ -2368,7 +2372,7 @@ AS $function$
   $function$
 ;
 
-CREATE OR REPLACE FUNCTION public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text)
+CREATE OR REPLACE FUNCTION public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text DEFAULT NULL::text)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -2397,7 +2401,7 @@ AS $function$
       v_person_id, p_name, p_gender, p_cpf, p_birth_date, p_marital_status, p_email,
       p_address_zip, p_address_street, p_address_number, p_address_complement, p_address_neighborhood,
       p_address_city, p_address_state, p_entry_type, p_baptism_church, p_last_church,
-      p_ministry_interests, p_wants_small_group, p_small_group_id, p_secret_society, p_membership_note
+      p_ministry_interests, p_wants_small_group, p_small_group_id, p_secret_society, p_membership_note, p_profession
     );
 
     perform public.attach_membership_photo(v_person_id, p_photo_token);
@@ -3547,8 +3551,8 @@ revoke all on function public.run_pipeline_maintenance() from public, anon, auth
 grant execute on function public.run_pipeline_maintenance() to authenticated;
 grant execute on function public.run_pipeline_maintenance() to service_role;
 
-revoke all on function public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text) from public, anon, authenticated;
-grant execute on function public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text) to service_role;
+revoke all on function public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_profession text) from public, anon, authenticated;
+grant execute on function public.save_membership_answers(p_person_id uuid, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_profession text) to service_role;
 
 revoke all on function public.service_sunday(p_at timestamp with time zone) from public, anon, authenticated;
 grant execute on function public.service_sunday(p_at timestamp with time zone) to anon;
@@ -3584,15 +3588,15 @@ grant execute on function public.submit_integration_signup(p_phone text, p_atten
 grant execute on function public.submit_integration_signup(p_phone text, p_attending_since text, p_previous_church text, p_baptism_info text, p_conversion_testimony text, p_marital_status_story text) to service_role;
 
 
-revoke all on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) from public, anon, authenticated;
-grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to anon;
-grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to authenticated;
-grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to service_role;
+revoke all on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) from public, anon, authenticated;
+grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to anon;
+grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to authenticated;
+grant execute on function public.submit_membership_form(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to service_role;
 
-revoke all on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) from public, anon, authenticated;
-grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to anon;
-grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to authenticated;
-grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text) to service_role;
+revoke all on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) from public, anon, authenticated;
+grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to anon;
+grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to authenticated;
+grant execute on function public.submit_membership_signup(p_phone text, p_name text, p_gender text, p_cpf text, p_birth_date date, p_marital_status text, p_email text, p_address_zip text, p_address_street text, p_address_number text, p_address_complement text, p_address_neighborhood text, p_address_city text, p_address_state text, p_entry_type text, p_baptism_church text, p_last_church text, p_ministry_interests text[], p_wants_small_group text, p_small_group_id uuid, p_secret_society text, p_membership_note text, p_photo_token text, p_profession text) to service_role;
 
 revoke all on function public.suggest_family_links(p_person_id uuid, p_links jsonb) from public, anon, authenticated;
 grant execute on function public.suggest_family_links(p_person_id uuid, p_links jsonb) to authenticated;

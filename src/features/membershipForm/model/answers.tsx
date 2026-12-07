@@ -1,7 +1,7 @@
 // Libs
 import { formatCPF, maskCEP } from 'bp-kit';
 // Local
-import { GENDER_LABELS, MARITAL_STATUS_LABELS } from '../../../domain/memberRecords';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, toProfession } from '../../../domain/memberRecords';
 import { readBaptismAnswer, readMaritalStatusAnswer } from '../../../domain/signupAnswers';
 import { YES_NO_LABELS } from '../../../domain/text';
 import { MembershipFormAnswers, MembershipInterestCheck } from '../../../domain/publicMembership';
@@ -35,6 +35,7 @@ export function prefilledForm(phone: string, { name, saved }: MembershipInterest
     birthDate: saved.birthDate,
     maritalStatus:
       knownKey(MARITAL_STATUS_LABELS, saved.maritalStatus) || readMaritalStatusAnswer(saved.maritalStatusStory),
+    profession: toProfession(saved.profession),
     phone,
     email: saved.email,
     zip: saved.zip && maskCEP(saved.zip),
@@ -65,6 +66,7 @@ export function toMembershipFormAnswers(values: MembershipFormValues, photoToken
     cpf: values.cpf,
     birthDate: values.birthDate,
     maritalStatus: values.maritalStatus,
+    profession: values.profession,
     phone: values.phone,
     email: values.email,
     zip: values.zip,

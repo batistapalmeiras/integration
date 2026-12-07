@@ -12,6 +12,7 @@ export interface SavedMembershipAnswers extends Address {
   gender: string;
   cpf: string;
   maritalStatus: string;
+  profession: string;
   entryType: string;
   baptismChurch: string;
   originChurch: string;
@@ -37,6 +38,7 @@ export interface MembershipFormAnswers extends Address {
   cpf: string;
   birthDate: string;
   maritalStatus: string;
+  profession: string;
   phone: string;
   email: string;
   entryType: string;

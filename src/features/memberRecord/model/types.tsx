@@ -8,7 +8,7 @@ type FieldKind =
   | { kind: 'email' }
   | { kind: 'date' }
   | { kind: 'textarea'; rows: number }
-  | { kind: 'select'; labels: Record<string, string>; emptyLabel?: string }
+  | { kind: 'select'; labels: Record<string, string>; emptyLabel?: string; searchable?: boolean }
   | { kind: 'council' };
 
 export type RecordField = { name: keyof MemberRecord; label: string; wide?: boolean } & FieldKind;

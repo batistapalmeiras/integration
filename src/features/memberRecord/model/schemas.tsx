@@ -2,7 +2,7 @@
 import { isCompletePhone, isValidCpf, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
-import { MemberRecord } from '../../../domain/memberRecords';
+import { MemberRecord, PROFESSIONS } from '../../../domain/memberRecords';
 import { optionalEmail } from '../../../lib/validation';
 
 const optional = z.string();
@@ -22,6 +22,7 @@ export const memberRecordSchema = (optionalPhone: boolean) =>
       birthDate: optional,
       gender: z.enum(['male', 'female', '']),
       maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced', 'stable_union', '']),
+      profession: z.enum([...PROFESSIONS, '']),
       addressZip: optional,
       addressStreet: optional,
       addressNumber: optional,

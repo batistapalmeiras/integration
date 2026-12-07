@@ -41,6 +41,7 @@ const sensitive: PersonSensitive = {
 const profile: MemberProfile = {
   gender: 'male',
   maritalStatus: 'single',
+  profession: '',
   addressZip: '30000000',
   addressStreet: 'Rua A',
   addressNumber: '10',

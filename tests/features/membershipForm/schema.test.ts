@@ -1,6 +1,7 @@
 // Local
 import { stepSchemas } from '../../../src/features/membershipForm/model/schemas';
 
+const personal = stepSchemas(false)[0];
 const photo = stepSchemas(false)[1];
 const journey = stepSchemas(false)[3];
 
@@ -20,6 +21,22 @@ describe('membership form journey step', () => {
 
   it('does not ask it from who is joining by baptism', () => {
     expect(journey.safeParse(answers('baptism', '')).success).toBe(true);
+  });
+});
+
+describe('membership form personal step', () => {
+  const filled = {
+    name: 'Ana Lima',
+    gender: 'female',
+    cpf: '529.982.247-25',
+    birthDate: '1990-05-10',
+    maritalStatus: 'single',
+  };
+
+  it('does not move on without a profession from the list', () => {
+    expect(personal.safeParse({ ...filled, profession: '' }).success).toBe(false);
+    expect(personal.safeParse({ ...filled, profession: 'Dentista' }).success).toBe(false);
+    expect(personal.safeParse({ ...filled, profession: 'health' }).success).toBe(true);
   });
 });
 

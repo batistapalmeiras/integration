@@ -12,6 +12,7 @@ import {
   MemberRow,
   toGender,
   toMaritalStatus,
+  toProfession,
   toMembershipStatus,
 } from '../domain/memberRecords';
 import { toEntryType } from '../types/church';
@@ -35,6 +36,7 @@ export async function countMembers(): Promise<number> {
 const PROFILE_COLUMNS = {
   gender: 'gender',
   maritalStatus: 'marital_status',
+  profession: 'profession',
   addressZip: 'address_zip',
   addressStreet: 'address_street',
   addressNumber: 'address_number',
@@ -68,6 +70,7 @@ function toMemberProfile(row: Record<string, string | number | boolean | null> |
     addressZip: profileValues.addressZip && maskCEP(profileValues.addressZip),
     gender: profileValues.gender as Gender | '',
     maritalStatus: profileValues.maritalStatus as MaritalStatus | '',
+    profession: toProfession(profileValues.profession),
   };
 }
 

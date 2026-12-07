@@ -1,6 +1,6 @@
 // Local
 import { MembershipEligibility } from '../../../domain/publicMembership';
-import { MaritalStatus } from '../../../domain/memberRecords';
+import { MaritalStatus, Profession } from '../../../domain/memberRecords';
 import { Address } from '../../../types/address';
 import { ChosenPhoto } from '../../memberPhoto';
 
@@ -10,6 +10,7 @@ export type MembershipFormValues = Address & {
   cpf: string;
   birthDate: string;
   maritalStatus: MaritalStatus | '';
+  profession: Profession | '';
   phone: string;
   email: string;
   entryType: 'baptism' | 'transfer_letter' | 'acclamation' | 'reconciliation' | '';

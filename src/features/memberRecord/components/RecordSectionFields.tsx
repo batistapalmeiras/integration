@@ -31,7 +31,7 @@ function RecordFieldInput({ field, control, setValue }: IRecordFieldInputProps) 
       return <Textarea {...common} rows={field.rows} />;
     case 'select':
       return (
-        <Select {...common}>
+        <Select {...common} searchable={field.searchable}>
           {field.emptyLabel && <option value="">{field.emptyLabel}</option>}
           {Object.entries(field.labels).map(([value, label]) => (
             <option key={value} value={value}>

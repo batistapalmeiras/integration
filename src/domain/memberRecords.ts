@@ -42,9 +42,63 @@ export const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
   stable_union: 'União estável',
 };
 
+export const PROFESSIONS = [
+  'administration',
+  'agribusiness',
+  'arts_communication',
+  'commerce',
+  'construction_engineering',
+  'education',
+  'food_hospitality',
+  'health',
+  'homemaker',
+  'industry',
+  'law',
+  'public_safety',
+  'retired',
+  'self_employed',
+  'services',
+  'student',
+  'technology',
+  'transport',
+  'unemployed',
+  'other',
+] as const;
+
+export type Profession = (typeof PROFESSIONS)[number];
+
+export const PROFESSION_LABELS: Record<Profession, string> = {
+  administration: 'Administração e finanças',
+  agribusiness: 'Agropecuária',
+  arts_communication: 'Artes, comunicação e design',
+  commerce: 'Comércio e vendas',
+  construction_engineering: 'Construção civil e engenharia',
+  education: 'Educação',
+  food_hospitality: 'Alimentação e hotelaria',
+  health: 'Saúde',
+  homemaker: 'Do lar',
+  industry: 'Indústria',
+  law: 'Direito',
+  public_safety: 'Segurança pública',
+  retired: 'Aposentado(a)',
+  self_employed: 'Autônomo(a) ou empreendedor(a)',
+  services: 'Serviços gerais, limpeza e manutenção',
+  student: 'Estudante',
+  technology: 'Tecnologia',
+  transport: 'Transporte e logística',
+  unemployed: 'Desempregado(a)',
+  other: 'Outra',
+};
+
+export function toProfession(value: string): Profession | '' {
+  return PROFESSIONS.find((profession) => profession === value) ?? '';
+}
+
 export const GENDER_OPTIONS = toOptions(GENDER_LABELS);
 
 export const MARITAL_STATUS_OPTIONS = toOptions(MARITAL_STATUS_LABELS);
+
+export const PROFESSION_OPTIONS = toOptions(PROFESSION_LABELS);
 
 export interface MemberRecord {
   name: string;
@@ -54,6 +108,7 @@ export interface MemberRecord {
   birthDate: string;
   gender: Gender | '';
   maritalStatus: MaritalStatus | '';
+  profession: Profession | '';
   addressZip: string;
   addressStreet: string;
   addressNumber: string;
@@ -73,6 +128,7 @@ export type MemberProfile = Pick<
   MemberRecord,
   | 'gender'
   | 'maritalStatus'
+  | 'profession'
   | 'addressZip'
   | 'addressStreet'
   | 'addressNumber'

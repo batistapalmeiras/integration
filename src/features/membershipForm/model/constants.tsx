@@ -10,6 +10,7 @@ export const EMPTY_MEMBERSHIP_FORM: MembershipFormValues = {
   cpf: '',
   birthDate: '',
   maritalStatus: '',
+  profession: '',
   phone: '',
   email: '',
   zip: '',

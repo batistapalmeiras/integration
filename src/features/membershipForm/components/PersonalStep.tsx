@@ -4,7 +4,7 @@ import { Control } from 'react-hook-form';
 import { DatePicker, TextInput } from 'bp-kit';
 // Local
 import { FieldPair } from '../../../components/PublicPage/styles';
-import { GENDER_OPTIONS, MARITAL_STATUS_OPTIONS } from '../../../domain/memberRecords';
+import { GENDER_OPTIONS, MARITAL_STATUS_OPTIONS, PROFESSION_OPTIONS } from '../../../domain/memberRecords';
 import { MembershipFormValues } from '../model/types';
 import { SelectField } from '../../../components/SelectField';
 import { isFutureDate } from '../../../domain/dates';
@@ -32,6 +32,7 @@ export function PersonalStep({ control }: IPersonalStepProps) {
         <SelectField control={control} name="gender" label="Sexo" options={GENDER_OPTIONS} />
         <SelectField control={control} name="maritalStatus" label="Estado civil" options={MARITAL_STATUS_OPTIONS} />
       </FieldPair>
+      <SelectField control={control} name="profession" label="Profissão" options={PROFESSION_OPTIONS} searchable />
     </>
   );
 }

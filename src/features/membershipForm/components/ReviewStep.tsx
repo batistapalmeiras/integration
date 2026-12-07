@@ -2,7 +2,7 @@
 import { LinkButton } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Local
-import { GENDER_LABELS, MARITAL_STATUS_LABELS } from '../../../domain/memberRecords';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, PROFESSION_LABELS } from '../../../domain/memberRecords';
 import { YES_NO_LABELS } from '../../../domain/text';
 import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../types/church';
 import { SmallGroupOption } from '../../../domain/publicMembership';
@@ -56,6 +56,7 @@ function reviewRows(values: MembershipFormValues, smallGroups: SmallGroupOption[
       ['CPF', values.cpf],
       ['Data de nascimento', values.birthDate && formatDate(values.birthDate)],
       ['Estado civil', label(MARITAL_STATUS_LABELS, values.maritalStatus)],
+      ['Profissão', label(PROFESSION_LABELS, values.profession)],
     ],
     [],
     [
