@@ -12,7 +12,7 @@ import { InfoLine, InfoPanel } from '../../../../components/InfoLine';
 import { MembershipAlerts } from '../../../../components/MembershipAlerts';
 import { DirectSignupFlag } from '../../../../components/DirectSignupFlag';
 import { TonePill } from '../../../../components/StatusPill';
-import { isDirectSignup, isFromIntegration } from '../../../../domain/origin';
+import { isDirectSignup } from '../../../../domain/origin';
 import {
   canLeavePhoneEmpty,
   MEMBERSHIP_STATUS_LABELS,
@@ -23,7 +23,6 @@ import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
 import { useFamily, useMemberPage, usePersonNotes } from '../../../../queries/person';
 import { useMinistries, useSmallGroups } from '../../../../queries/reference';
 import { useMemberActions } from '../../hooks/useMemberActions';
-import { CHURCH_RECORD_SECTION } from '../../model/constants';
 import { HeroCards, HeroFrame, HeroGrid, HeroStatus, HeroTitle, PhotoBadge, PhotoButton, RecordColumn, RecordColumns, RecordContent } from '../../styles/MemberProfile';
 import { RecordPanelBlock } from '../RecordPanelBlock';
 import { GroupChecklistModal } from './components/GroupChecklistModal';
@@ -41,7 +40,6 @@ const MEMBERSHIP_SECTION = 'membership';
 const CADASTRO_SECTIONS = ['contact', 'personal', 'address'];
 
 const MEMBERSHIP = MEMBER_RECORD_SECTIONS.find((section) => section.id === MEMBERSHIP_SECTION);
-const CHURCH = CHURCH_RECORD_SECTION;
 const CADASTRO = MEMBER_RECORD_SECTIONS.filter((section) => CADASTRO_SECTIONS.includes(section.id));
 
 interface IMemberProfileProps {
@@ -219,7 +217,6 @@ export function MemberProfile({ id }: IMemberProfileProps) {
       <RecordColumns>
         <RecordColumn>
           <Panel aria-label="Cadastro">{CADASTRO.map(blockOf)}</Panel>
-          {CHURCH && !isFromIntegration(info.origin) && <Panel aria-label={CHURCH.title}>{blockOf(CHURCH)}</Panel>}
         </RecordColumn>
         <RecordColumn>
           {family && (

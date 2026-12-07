@@ -19,7 +19,7 @@ function isNegative(answer: string): boolean {
     .toLowerCase()
     .replace(/[.!]+$/, '');
 
-  return normalized === 'não' || normalized === 'nao';
+  return ['não', 'nao', 'nenhum', 'nenhuma'].includes(normalized);
 }
 
 export function prefilledForm(phone: string, { name, saved }: MembershipInterestCheck): MembershipFormValues {
@@ -47,7 +47,7 @@ export function prefilledForm(phone: string, { name, saved }: MembershipInterest
     state: saved.state,
     entryType: knownKey(ENTRY_TYPE_LABELS, saved.entryType) || (baptism.baptized === 'no' ? 'baptism' : ''),
     baptismChurch: saved.baptismChurch || baptism.church,
-    lastChurch: saved.originChurch || saved.previousChurch,
+    lastChurch: saved.originChurch || (isNegative(saved.previousChurch) ? '' : saved.previousChurch),
     wantsToServe: saved.ministryInterests.length > 0 ? 'yes' : '',
     ministryInterests: saved.ministryInterests,
     wantsSmallGroup: smallGroupChoice || (saved.smallGroupId ? 'already' : ''),

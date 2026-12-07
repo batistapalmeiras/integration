@@ -21,6 +21,15 @@ describe('baptism answer', () => {
 });
 
 describe('marital status answer', () => {
+  it('reads a baptism answer written in free form', () => {
+    expect(readBaptismAnswer('Batizada, Igreja Batista Bela Vista')).toEqual({
+      baptized: 'yes',
+      church: 'Igreja Batista Bela Vista',
+    });
+
+    expect(readBaptismAnswer('Sim, Igreja Batista Central')).toEqual({ baptized: 'yes', church: 'Igreja Batista Central' });
+  });
+
   it('reads back the status with or without the story', () => {
     expect(readMaritalStatusAnswer(maritalStatusAnswer('married', 'Casados há 5 anos.'))).toBe('married');
     expect(readMaritalStatusAnswer(maritalStatusAnswer('stable_union', ''))).toBe('stable_union');

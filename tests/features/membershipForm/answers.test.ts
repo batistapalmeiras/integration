@@ -65,6 +65,10 @@ describe('prefilledForm', () => {
     expect(prefilledForm(PHONE, check({ profession: 'dentist' })).profession).toBe('dentist');
   });
 
+  it('does not take a denial as the last church', () => {
+    expect(prefilledForm(PHONE, check({ previousChurch: 'Nenhuma' })).lastChurch).toBe('');
+  });
+
   it('suggests membership by baptism to who said they are not baptized', () => {
     expect(prefilledForm(PHONE, check({ baptismInfo: 'Não' })).entryType).toBe('baptism');
   });

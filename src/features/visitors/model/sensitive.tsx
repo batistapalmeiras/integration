@@ -20,14 +20,31 @@ function wideEntry(label: string, value: string | null | undefined): InfoEntry {
   return { ...entry(label, value), wide: true };
 }
 
+export { entry as answerEntry, wideEntry as wideAnswerEntry };
+
+const attendingSinceEntry = (data: PersonSensitive | null) => entry('Frequenta a igreja desde', data?.attending_since);
+
+const previousChurchEntry = (data: PersonSensitive | null) => entry('Igreja anterior', data?.previous_church);
+
+const baptismEntry = (data: PersonSensitive | null) => wideEntry('Batismo', data?.baptism_info);
+
+const testimonyEntry = (data: PersonSensitive | null) =>
+  wideEntry('Testemunho de conversão', data?.conversion_testimony);
+
+const maritalStoryEntry = (data: PersonSensitive | null) => wideEntry('Estado civil', data?.marital_status_story);
+
 export function integrationEntries(data: PersonSensitive | null): InfoEntry[] {
   return [
-    entry('Frequenta a igreja desde', data?.attending_since),
-    entry('Igreja anterior', data?.previous_church),
-    wideEntry('Batismo', data?.baptism_info),
-    wideEntry('Testemunho de conversão', data?.conversion_testimony),
-    wideEntry('Estado civil', data?.marital_status_story),
+    attendingSinceEntry(data),
+    previousChurchEntry(data),
+    baptismEntry(data),
+    testimonyEntry(data),
+    maritalStoryEntry(data),
   ];
+}
+
+export function integrationStoryEntries(data: PersonSensitive | null): InfoEntry[] {
+  return [attendingSinceEntry(data), testimonyEntry(data), maritalStoryEntry(data)];
 }
 
 export function membershipCommunityEntries(data: PersonSensitive | null): InfoEntry[] {

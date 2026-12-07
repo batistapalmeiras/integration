@@ -1,6 +1,5 @@
 // Local
 import { MemberGrouping } from '../../../domain/couples';
-import { MEMBER_RECORD_SECTIONS } from '../../memberRecord';
 import { MemberFilters, MemberSort } from './types';
 
 export const NO_MEMBER_FILTERS: MemberFilters = {
@@ -40,5 +39,3 @@ export const MEMBER_SORT_OPTIONS: { value: MemberSort; label: string }[] = [
   { value: 'name_asc', label: 'Nome (A–Z)' },
   { value: 'name_desc', label: 'Nome (Z–A)' },
 ];
-
-export const CHURCH_RECORD_SECTION = MEMBER_RECORD_SECTIONS.find((section) => section.id === 'church');

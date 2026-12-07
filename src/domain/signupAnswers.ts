@@ -24,10 +24,15 @@ export function baptismAnswer(baptized: YesNo | '', church: string): string {
   return baptized === 'no' ? YES_NO_LABELS.no : '';
 }
 
+const FREE_FORM_BAPTISM = /^(?:sim|batizad[oa])\b[\s,:—-]*(.*)$/i;
+
 export function readBaptismAnswer(answer: string): { baptized: YesNo | ''; church: string } {
   const { label, detail } = splitDetail(answer);
   const baptized = keyForLabel(YES_NO_LABELS, label);
-  return { baptized, church: baptized === 'yes' ? detail : '' };
+  if (baptized) return { baptized, church: baptized === 'yes' ? detail : '' };
+
+  const freeForm = answer.trim().match(FREE_FORM_BAPTISM);
+  return freeForm ? { baptized: 'yes', church: freeForm[1].trim() } : { baptized: '', church: '' };
 }
 
 export function maritalStatusAnswer(status: MaritalStatus | '', story: string): string {
