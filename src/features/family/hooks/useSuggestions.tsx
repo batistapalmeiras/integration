@@ -1,6 +1,6 @@
 // Local
-import { isFamilyRelation, Relative } from '../../../domain/family';
-import { suggestFamily } from '../../../repositories/family';
+import { isFamilyRelation, Relative } from '../../../shared/domain/family';
+import { suggestFamily } from '../../../shared/repositories/family';
 import { FamilyLinkValue } from '../model/types';
 
 export function useSuggestions(personId: string) {

@@ -1,7 +1,7 @@
 // Local
-import { pairCouples } from '../../src/domain/couples';
-import { FamilyTraits } from '../../src/domain/family';
-import { Gender } from '../../src/domain/memberRecords';
+import { pairCouples } from '../../src/shared/domain/couples';
+import { FamilyTraits } from '../../src/shared/domain/family';
+import { Gender } from '../../src/shared/domain/memberRecords';
 
 const traitsOf = (entries: Record<string, Partial<FamilyTraits>>): Record<string, FamilyTraits> =>
   Object.fromEntries(

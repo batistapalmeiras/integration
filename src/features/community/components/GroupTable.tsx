@@ -14,11 +14,11 @@ import {
   ListRowText,
   ListSlot,
   ListStatusCell,
-} from '../../../components/List';
-import { NameWithAvatar } from '../../../components/NameWithAvatar';
-import { PageHeader } from '../../../components/PageHeader';
+} from '../../../shared/components/List';
+import { NameWithAvatar } from '../../../shared/components/NameWithAvatar';
+import { PageHeader } from '../../../shared/components/PageHeader';
 // Local
-import { CommunityGroupWithCount, GroupInput, WEEK_DAY_LABELS, WeekDay } from '../../../domain/communityGroups';
+import { CommunityGroupWithCount, GroupInput, WEEK_DAY_LABELS, WeekDay } from '../../../shared/domain/communityGroups';
 import { CountPill, DaySuffix, HeaderCounts } from '../styles/GroupTable';
 import { GroupModal } from './GroupModal';
 

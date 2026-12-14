@@ -219,7 +219,9 @@ export const SideNavCount = styled.span`
 `;
 
 export const PROFILE_ROW_HEIGHT = '64px';
-export const PROFILE_ROW_TOP_GAP = '16px';
+export const PROFILE_ROW_TOP_GAP = '8px';
+
+const PAGE_TOP_PADDING = `calc(env(safe-area-inset-top) + ${PROFILE_ROW_TOP_GAP})`;
 
 const MODULE_BAR_HEIGHT = `calc(${PROFILE_ROW_HEIGHT} + ${PROFILE_ROW_TOP_GAP} + env(safe-area-inset-top))`;
 
@@ -255,10 +257,12 @@ export const ModuleBar = styled.div<{ $scrolled: boolean }>`
     gap: ${({ theme }) => theme.spacing.xs};
     box-sizing: border-box;
     height: ${MODULE_BAR_HEIGHT};
-    padding: calc(env(safe-area-inset-top) + ${PROFILE_ROW_TOP_GAP}) ${({ theme }) => theme.spacing.base} 0;
+    margin: calc(-1 * ${PAGE_TOP_PADDING}) calc(-1 * var(--page-gutter)) 0;
+    padding: ${PAGE_TOP_PADDING} var(--page-gutter) 0;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    margin-bottom: ${({ theme }) => theme.spacing.md};
     border-bottom: 1px solid ${({ theme, $scrolled }) => ($scrolled ? theme.colors.hairline : 'transparent')};
   }
 `;
@@ -311,8 +315,7 @@ export const MainInner = styled.div<{ $profileSlot: boolean }>`
 
   @media ${({ theme }) => theme.media.mobile} {
     --page-gutter: ${({ theme }) => theme.spacing.base};
-    padding: ${({ theme, $profileSlot }) => ($profileSlot ? 'calc(env(safe-area-inset-top) + ' + PROFILE_ROW_TOP_GAP + ')' : theme.spacing.lg)}
-      ${({ theme }) => theme.spacing.base} ${({ theme }) => theme.spacing.lg};
+    padding: ${PAGE_TOP_PADDING} ${({ theme }) => theme.spacing.base} ${({ theme }) => theme.spacing.lg};
   }
 
   @media ${SIDEMENU_MEDIA} {

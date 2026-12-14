@@ -21,8 +21,8 @@ import {
   UsersRound,
 } from 'lucide-react';
 // Local
-import { DEFAULT_VIEW_ROLE } from '../domain/access';
-import { EffectiveRole, SystemModule, UserRole } from '../types/enums';
+import { DEFAULT_VIEW_ROLE } from '../shared/domain/access';
+import { EffectiveRole, SystemModule, UserRole } from '../shared/types/enums';
 import { AppRoute, isEntityId } from './paths';
 
 export interface NavItem {

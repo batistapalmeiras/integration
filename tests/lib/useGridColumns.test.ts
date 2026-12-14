@@ -1,5 +1,5 @@
 // Local
-import { fullRowsPageSize } from '../../src/lib/useGridColumns';
+import { fullRowsPageSize } from '../../src/shared/lib/useGridColumns';
 
 describe('fullRowsPageSize', () => {
   it('rounds the page up to whole rows', () => {

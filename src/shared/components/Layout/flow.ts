@@ -1,7 +1,7 @@
 // React
 import { createContext, useContext } from 'react';
 // Local
-import { AppRoute } from '../../routes/paths';
+import { AppRoute } from '../../../routes/paths';
 
 export const FlowContext = createContext<{ current: string }>({ current: AppRoute.Dashboard });
 

@@ -5,11 +5,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Empty, IconButton, StatCard, StatLabel, StatsGrid, StatValue, Tab, TabBadge, TabBar, theme, useMediaQuery, useModal } from 'bp-kit';
 import { Link2, Pencil, Trash2 } from 'lucide-react';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
-import { formatDate, todayKey } from '../../../../domain/dates';
+import { formatDate, todayKey } from '../../../../shared/domain/dates';
 import { AppRoute, formPath } from '../../../../routes/paths';
-import { ConfirmDialog } from '../../../../components/ConfirmDialog';
+import { ConfirmDialog } from '../../../../shared/components/ConfirmDialog';
 import { FormStatusPill } from '../../components/FormStatusPill';
 import { confirmedResponses, responsesOf, sumSeats, waitlistResponses } from '../../model/responses';
 import { formStatus, hasLimit, typeOf } from '../../model/forms';

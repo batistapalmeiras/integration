@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Pagination, text } from 'bp-kit';
 // Components
-import { PaginationWrap } from '../../../../components/ListLayout';
-import { NameWithAvatar } from '../../../../components/NameWithAvatar';
+import { PaginationWrap } from '../../../../shared/components/ListLayout';
+import { NameWithAvatar } from '../../../../shared/components/NameWithAvatar';
 import {
   List,
   ListChevron,
@@ -15,8 +15,8 @@ import {
   ListRowText,
   ListSlot,
   ListStatusCell,
-} from '../../../../components/List';
-import { StatusPill } from '../../../../components/StatusPill';
+} from '../../../../shared/components/List';
+import { StatusPill } from '../../../../shared/components/StatusPill';
 // Local
 import { Person } from '../../model/types';
 import { AppRoute } from '../../../../routes/paths';

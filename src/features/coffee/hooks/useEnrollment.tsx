@@ -1,6 +1,6 @@
 // Local
-import { EnrollableCoffeePerson } from '../../../domain/cafeSchedule';
-import { listEnrollableCoffeePeople, placeInCoffee } from '../../../repositories/cafeSchedule';
+import { EnrollableCoffeePerson } from '../../../shared/domain/cafeSchedule';
+import { listEnrollableCoffeePeople, placeInCoffee } from '../../../shared/repositories/cafeSchedule';
 import { CoffeeBoardState } from './useBoard';
 
 export function useEnrollment({ selectedEventId, goToFirstPage, refresh }: CoffeeBoardState) {

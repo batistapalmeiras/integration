@@ -1,5 +1,5 @@
 // Local
-import { listRecentMakeupNotes } from '../../src/repositories/lessonMakeups';
+import { listRecentMakeupNotes } from '../../src/shared/repositories/lessonMakeups';
 
 const row = (name: string, number: number, date: string, notes: string) => ({
   notes,
@@ -26,7 +26,7 @@ const { supabase } = vi.hoisted(() => {
   return { supabase: { from: () => builder } };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listRecentMakeupNotes', () => {
   it('lists the doubts from the latest lessons first and keeps only the asked amount', async () => {

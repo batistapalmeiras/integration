@@ -1,5 +1,5 @@
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { CohortsList } from './components/CohortsList';
 

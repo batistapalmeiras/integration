@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { setViewRole, useViewRole } from '../../../src/features/access';
 import { ViewRolePage } from '../../../src/features/members/pages/ViewRole';
 import { AppRoute } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 function Probe() {

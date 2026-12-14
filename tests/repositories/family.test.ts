@@ -1,5 +1,5 @@
 // Local
-import { getFamily, setFamily } from '../../src/repositories/family';
+import { getFamily, setFamily } from '../../src/shared/repositories/family';
 
 const { calls, supabase } = vi.hoisted(() => {
   const calls: { fn: string; args: unknown }[] = [];
@@ -23,7 +23,7 @@ const { calls, supabase } = vi.hoisted(() => {
   };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('family repository', () => {
   beforeEach(() => calls.splice(0));

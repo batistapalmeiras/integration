@@ -5,9 +5,9 @@ import { useForm } from 'react-hook-form';
 import { Button, Form, ModalActions, ModalTitle, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Local
-import { errorMessage } from '../../../../../lib/queryCache';
+import { errorMessage } from '../../../../../shared/lib/queryCache';
 import { FamilyFields, FamilyFormValues, familyFormValues, saveFamily } from '../../../../family';
-import { Relative } from '../../../../../domain/family';
+import { Relative } from '../../../../../shared/domain/family';
 
 interface IFamilyModalProps {
   personId: string;

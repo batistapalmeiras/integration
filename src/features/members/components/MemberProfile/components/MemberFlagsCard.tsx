@@ -2,8 +2,8 @@
 import { InfoBox } from 'bp-kit';
 import { AlertTriangle, HeartPulse, LucideIcon } from 'lucide-react';
 // Local
-import { formatTimestampDate } from '../../../../../domain/dates';
-import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MemberFlag, MemberFlagMark } from '../../../../../domain/memberFlags';
+import { formatTimestampDate } from '../../../../../shared/domain/dates';
+import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MemberFlag, MemberFlagMark } from '../../../../../shared/domain/memberFlags';
 import { FlagDate } from '../../../styles/MemberFlagsCard';
 
 const FLAG_LOOK: Record<MemberFlag, { variant: 'warning' | 'info'; icon: LucideIcon }> = {

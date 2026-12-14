@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { toDateKey } from 'bp-kit';
 // Local
 import { CreateCohortModal } from '../../../src/features/classes/components/CreateCohortModal';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 const MONTHS = [

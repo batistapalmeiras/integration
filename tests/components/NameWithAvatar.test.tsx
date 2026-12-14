@@ -1,7 +1,7 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { NameWithAvatar } from '../../src/components/NameWithAvatar';
+import { NameWithAvatar } from '../../src/shared/components/NameWithAvatar';
 import { renderScreen } from '../support/render';
 
 describe('name with avatar', () => {

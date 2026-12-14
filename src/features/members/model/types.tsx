@@ -1,11 +1,11 @@
 // Local
-import { NeighborhoodStat } from '../../../domain/neighborhoods';
-import { AgeGroup } from '../../../domain/ageGroups';
-import { EntryType } from '../../../types/church';
-import { Gender, MaritalStatus, MembershipStatus } from '../../../domain/memberRecords';
-import { MemberFlag } from '../../../domain/memberFlags';
-import { MissingCommunity } from '../../../domain/missingCommunity';
-import { RegistrationFilter } from '../../../domain/registrationCampaign';
+import { NeighborhoodStat } from '../../../shared/domain/neighborhoods';
+import { AgeGroup } from '../../../shared/domain/ageGroups';
+import { EntryType } from '../../../shared/types/church';
+import { Gender, MaritalStatus, MembershipStatus } from '../../../shared/domain/memberRecords';
+import { MemberFlag } from '../../../shared/domain/memberFlags';
+import { MissingCommunity } from '../../../shared/domain/missingCommunity';
+import { RegistrationFilter } from '../../../shared/domain/registrationCampaign';
 
 export interface MemberFilters {
   status: MembershipStatus[];

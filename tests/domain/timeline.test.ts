@@ -1,5 +1,5 @@
 // Local
-import { previewTimeline } from '../../src/domain/timeline';
+import { previewTimeline } from '../../src/shared/domain/timeline';
 
 describe('previewTimeline', () => {
   const entries = (count: number) =>

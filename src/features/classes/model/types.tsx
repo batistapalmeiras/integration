@@ -1,6 +1,6 @@
 // Local
-import { CohortStatus } from '../../../domain/classesRoster';
-import { Person } from '../../../types/person';
+import { CohortStatus } from '../../../shared/domain/classesRoster';
+import { Person } from '../../../shared/types/person';
 
 export interface Cohort {
   id: string;

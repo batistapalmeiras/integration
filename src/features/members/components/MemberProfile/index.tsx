@@ -3,25 +3,25 @@
 import { Empty, LinkButton, Skeleton, useModal } from 'bp-kit';
 import { Camera, ImagePlus, HeartHandshake, Pencil, UsersRound } from 'lucide-react';
 // Components
-import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../../components/MemberPhoto';
-import { NotesPanel } from '../../../../components/NotesPanel';
-import { PageHeader } from '../../../../components/PageHeader';
-import { Panel } from '../../../../components/Panel';
+import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../../shared/components/MemberPhoto';
+import { NotesPanel } from '../../../../shared/components/NotesPanel';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { Panel } from '../../../../shared/components/Panel';
 // Local
-import { InfoLine, InfoPanel } from '../../../../components/InfoLine';
-import { MembershipAlerts } from '../../../../components/MembershipAlerts';
-import { DirectSignupFlag } from '../../../../components/DirectSignupFlag';
-import { TonePill } from '../../../../components/StatusPill';
-import { isDirectSignup } from '../../../../domain/origin';
+import { InfoLine, InfoPanel } from '../../../../shared/components/InfoLine';
+import { MembershipAlerts } from '../../../../shared/components/MembershipAlerts';
+import { DirectSignupFlag } from '../../../../shared/components/DirectSignupFlag';
+import { TonePill } from '../../../../shared/components/StatusPill';
+import { isDirectSignup } from '../../../../shared/domain/origin';
 import {
   canLeavePhoneEmpty,
   MEMBERSHIP_STATUS_LABELS,
   MEMBERSHIP_STATUS_TONES,
-} from '../../../../domain/memberRecords';
+} from '../../../../shared/domain/memberRecords';
 import { MEMBER_RECORD_SECTIONS, RecordSection } from '../../../memberRecord';
-import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
-import { useFamily, useMemberPage, usePersonNotes } from '../../../../queries/person';
-import { useMinistries, useSmallGroups } from '../../../../queries/reference';
+import { useMemberPhotoUrls } from '../../../../shared/queries/memberPhotos';
+import { useFamily, useMemberPage, usePersonNotes } from '../../../../shared/queries/person';
+import { useMinistries, useSmallGroups } from '../../../../shared/queries/reference';
 import { useMemberActions } from '../../hooks/useMemberActions';
 import { HeroCards, HeroFrame, HeroGrid, HeroStatus, HeroTitle, PhotoBadge, PhotoButton, RecordColumn, RecordColumns, RecordContent } from '../../styles/MemberProfile';
 import { RecordPanelBlock } from '../RecordPanelBlock';

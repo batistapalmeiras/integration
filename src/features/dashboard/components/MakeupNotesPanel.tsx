@@ -1,6 +1,6 @@
 // Components
-import { List, ListItem, ListName } from '../../../components/List';
-import { MakeupNote } from '../../../domain/lessonMakeups';
+import { List, ListItem, ListName } from '../../../shared/components/List';
+import { MakeupNote } from '../../../shared/domain/lessonMakeups';
 // Local
 import { Detail, Panel, PanelText, PanelTitle } from '../styles';
 

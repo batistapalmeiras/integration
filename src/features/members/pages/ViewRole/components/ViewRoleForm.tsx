@@ -1,11 +1,11 @@
 // Libs
 import { RawSelect } from 'bp-kit';
 // Components
-import { PageHeader } from '../../../../../components/PageHeader';
+import { PageHeader } from '../../../../../shared/components/PageHeader';
 // Local
 import { setViewRole, useViewRole } from '../../../../access';
-import { toViewRole, VIEW_ROLES } from '../../../../../domain/access';
-import { ROLE_LABELS } from '../../../../../types/enums';
+import { toViewRole, VIEW_ROLES } from '../../../../../shared/domain/access';
+import { ROLE_LABELS } from '../../../../../shared/types/enums';
 import { Form } from '../styles/ViewRoleForm';
 
 export function ViewRoleForm() {
@@ -13,7 +13,7 @@ export function ViewRoleForm() {
 
   return (
     <Form>
-      <PageHeader title="Visão dos módulos" />
+      <PageHeader title="Módulos" />
       <RawSelect
         label="Ver a Integração como"
         value={viewRole}

@@ -1,5 +1,5 @@
 // Local
-import { membershipTimeline, visitTimeline } from '../../src/domain/personTimeline';
+import { membershipTimeline, visitTimeline } from '../../src/shared/domain/personTimeline';
 
 const base = {
   visitedOn: '2026-10-04',

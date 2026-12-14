@@ -4,13 +4,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Button, Empty, Skeleton, text } from "bp-kit";
 import { Lock } from "lucide-react";
 // Components
-import { PageHeader } from "../../../../components/PageHeader";
+import { PageHeader } from "../../../../shared/components/PageHeader";
 // Local
-import { CohortStatusPill } from "../../../../components/CohortStatusPill";
-import { LessonProgressPill } from "../../../../components/LessonProgressPill";
-import { StatusPill } from "../../../../components/StatusPill";
-import { Table, TableWrapper, Td, Th, Tr } from "../../../../components/Table";
-import { cohortClosureText } from "../../../../domain/classesRoster";
+import { CohortStatusPill } from "../../../../shared/components/CohortStatusPill";
+import { LessonProgressPill } from "../../../../shared/components/LessonProgressPill";
+import { StatusPill } from "../../../../shared/components/StatusPill";
+import { Table, TableWrapper, Td, Th, Tr } from "../../../../shared/components/Table";
+import { cohortClosureText } from "../../../../shared/domain/classesRoster";
 import { AppRoute } from "../../../../routes/paths";
 import { useCohortRoster } from '../../hooks/useCohortRoster';
 import { NameCell, NamePrimary, NameSubtitle } from './styles';

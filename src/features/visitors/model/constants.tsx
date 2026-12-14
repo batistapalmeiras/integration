@@ -1,6 +1,6 @@
 // Local
-import { MemberRecord } from '../../../domain/memberRecords';
-import { PersonStatus } from '../../../types/person';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
+import { PersonStatus } from '../../../shared/types/person';
 import { ArchivedSort, ContactResult, DetailTab } from './types';
 
 export const ARCHIVED_SORT_OPTIONS: { value: ArchivedSort; label: string }[] = [

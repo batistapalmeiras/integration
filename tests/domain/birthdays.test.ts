@@ -8,7 +8,7 @@ import {
   isBirthdayToday,
   MemberBirthday,
   shiftMonth,
-} from '../../src/domain/birthdays';
+} from '../../src/shared/domain/birthdays';
 
 const birthday = (name: string, birthDate: string, phone: string | null = null): MemberBirthday => ({
   personId: name,

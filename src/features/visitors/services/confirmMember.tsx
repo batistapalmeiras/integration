@@ -1,7 +1,7 @@
 // Local
-import { savePersonCommunity } from '../../../repositories/communityGroups';
+import { savePersonCommunity } from '../../../shared/repositories/communityGroups';
 import { Person } from '../model/types';
-import { insertStatusHistory, updatePersonStatus } from '../../../repositories/people';
+import { insertStatusHistory, updatePersonStatus } from '../../../shared/repositories/people';
 
 export interface MemberConfirmation {
   councilId: string | null;

@@ -1,5 +1,5 @@
 // Components
-import { EntryGrid } from '../../../../components/FormLayout';
+import { EntryGrid } from '../../../../shared/components/FormLayout';
 // Local
 import { InfoEntry } from '../../model/types';
 import { DetailLabel, SensitiveBlock, SensitiveValue } from '../../styles/EntryList';

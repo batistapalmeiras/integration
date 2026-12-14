@@ -1,13 +1,13 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { pickFrom, useListParams } from '../../../lib/useListParams';
-import { matchesNameOrPhone } from '../../../domain/search';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { pickFrom, useListParams } from '../../../shared/lib/useListParams';
+import { matchesNameOrPhone } from '../../../shared/domain/search';
 import { VISITOR_FILTERS } from '../../../routes/visitorsPath';
 import { visitorFilters } from '../preferences';
 import { Person } from '../model/types';
-import { listVisitors } from '../../../repositories/people';
-import { VISITOR_QUEUE_STATUSES } from '../../../types/person';
+import { listVisitors } from '../../../shared/repositories/people';
+import { VISITOR_QUEUE_STATUSES } from '../../../shared/types/person';
 import { AppRoute } from '../../../routes/paths';
 
 export function useVisitorList() {

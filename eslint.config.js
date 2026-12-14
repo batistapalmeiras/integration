@@ -24,13 +24,13 @@ const featureZones = (feature) => {
       from: `${root}/pages`,
       except: [`./${page}`],
     })),
-    { target: [`${root}/pages`, `${root}/components`], from: ['./src/repositories', './src/lib/supabase.ts'] },
+    { target: [`${root}/pages`, `${root}/components`], from: ['./src/shared/repositories', './src/shared/lib/supabase.ts'] },
     {
       target: `${root}/model`,
-      from: [`${root}/hooks`, `${root}/components`, `${root}/pages`, `${root}/services`, './src/repositories', './src/queries'],
+      from: [`${root}/hooks`, `${root}/components`, `${root}/pages`, `${root}/services`, './src/shared/repositories', './src/shared/queries'],
     },
     {
-      target: ['./src/pages', './src/components', './src/routes', './src/queries', './src/repositories', './src/lib', './src/domain', './src/types', ...otherFeatures],
+      target: ['./src/shared', './src/routes', ...otherFeatures],
       from: root,
       except: ['./index.ts', './index.tsx', './pages'],
     },
@@ -38,7 +38,7 @@ const featureZones = (feature) => {
 };
 
 export default tseslint.config(
-  { ignores: ['build', 'dev-dist', 'node_modules', 'src/lib/database.generated.ts'] },
+  { ignores: ['build', 'dev-dist', 'node_modules', 'src/shared/lib/database.generated.ts'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,

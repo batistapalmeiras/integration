@@ -2,14 +2,14 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { clearQueries } from '../../../../../src/lib/queryCache';
+import { clearQueries } from '../../../../../src/shared/lib/queryCache';
 import { VisitHistory } from '../../../../../src/features/visitors/pages/VisitorDetail/components/VisitHistory';
-import { listStatusHistory } from '../../../../../src/repositories/people';
-import { EMPTY_PROFILE } from '../../../../../src/types/person';
+import { listStatusHistory } from '../../../../../src/shared/repositories/people';
+import { EMPTY_PROFILE } from '../../../../../src/shared/types/person';
 import { renderScreen } from '../../../../support/render';
 
-vi.mock('../../../../../src/repositories/people', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../../../src/repositories/people')>()),
+vi.mock('../../../../../src/shared/repositories/people', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../../src/shared/repositories/people')>()),
   listStatusHistory: vi.fn(),
 }));
 

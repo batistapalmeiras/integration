@@ -1,5 +1,5 @@
 // Local
-import { choice, isEmail, optionalEmail } from '../../src/lib/validation';
+import { choice, isEmail, optionalEmail } from '../../src/shared/lib/validation';
 
 describe('choice', () => {
   const schema = choice(['yes', 'no'], 'Selecione uma opção');

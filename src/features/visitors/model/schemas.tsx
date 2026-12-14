@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { text } from 'bp-kit';
 // Local
-import { optionalEmail } from '../../../lib/validation';
+import { optionalEmail } from '../../../shared/lib/validation';
 
 export const createVisitorSchema = z.object({
   name: z.string().min(1, text.validation.required('o nome')),

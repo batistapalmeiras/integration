@@ -1,8 +1,8 @@
 // Local
-import { invalidateQueries, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { closeCohort as closeCohortRow } from '../../../repositories/classesRoster';
-import { loadCohortRoster } from '../../../repositories/reports';
+import { invalidateQueries, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { closeCohort as closeCohortRow } from '../../../shared/repositories/classesRoster';
+import { loadCohortRoster } from '../../../shared/repositories/reports';
 
 export function useCohortRoster(cohortId: string) {
   const query = useQuery(queryKeys.cohortRoster(cohortId), () => loadCohortRoster(cohortId), { enabled: !!cohortId });

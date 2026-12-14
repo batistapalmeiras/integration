@@ -1,5 +1,5 @@
 // Components
-import { TonePill } from '../../../components/StatusPill';
+import { TonePill } from '../../../shared/components/StatusPill';
 // Local
 import { STATUS_LABELS } from '../model/constants';
 import { FormStatus } from '../model/types';

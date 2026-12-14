@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { GroupChecklistModal } from '../../../src/features/members/components/MemberProfile/components/GroupChecklistModal';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 const groups = [

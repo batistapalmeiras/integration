@@ -3,7 +3,7 @@ import { ChangeEvent, PointerEvent, useRef } from 'react';
 // Libs
 import { ZoomIn, ZoomOut } from 'lucide-react';
 // Local
-import { MAX_ZOOM, MIN_ZOOM, moveFrame, PhotoFrame, frameScale, zoomFrame } from '../../../lib/photoFrame';
+import { MAX_ZOOM, MIN_ZOOM, moveFrame, PhotoFrame, frameScale, zoomFrame } from '../../../shared/lib/photoFrame';
 import { CropImage } from '../styles/index';
 import { CropMask, CropViewport, ZoomRange, ZoomRow } from '../styles/PhotoCropper';
 

@@ -5,15 +5,15 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { MembersPage } from '../../../src/features/members/pages/MemberList';
-import { MemberRow } from '../../../src/domain/memberRecords';
-import { listMemberRows } from '../../../src/repositories/memberRecords';
+import { MemberRow } from '../../../src/shared/domain/memberRecords';
+import { listMemberRows } from '../../../src/shared/repositories/memberRecords';
 import { membersPath } from '../../../src/routes/membersPath';
 import { AppRoute } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/memberRecords', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../src/repositories/memberRecords')>()),
+vi.mock('../../../src/shared/repositories/memberRecords', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../src/shared/repositories/memberRecords')>()),
   listMemberRows: vi.fn(async () => []),
 }));
 

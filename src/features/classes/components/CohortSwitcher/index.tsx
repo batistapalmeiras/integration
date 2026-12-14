@@ -1,6 +1,6 @@
 // Components
-import { ArrowSwitcher } from '../../../../components/ArrowSwitcher';
-import { OptionsMenuButton } from '../../../../components/OptionsMenu';
+import { ArrowSwitcher } from '../../../../shared/components/ArrowSwitcher';
+import { OptionsMenuButton } from '../../../../shared/components/OptionsMenu';
 // Local
 import { Cohort } from '../../model/types';
 

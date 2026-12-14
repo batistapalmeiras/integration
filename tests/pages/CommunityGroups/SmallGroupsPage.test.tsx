@@ -1,15 +1,15 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { clearQueries } from '../../../src/lib/queryCache';
+import { clearQueries } from '../../../src/shared/lib/queryCache';
 import { SmallGroupsPage } from '../../../src/features/community/pages/SmallGroups';
-import { countSmallGroupPeople, listSmallGroupsWithCounts } from '../../../src/repositories/communityGroups';
-import { countMembers } from '../../../src/repositories/memberRecords';
-import { UserRole } from '../../../src/types/enums';
+import { countSmallGroupPeople, listSmallGroupsWithCounts } from '../../../src/shared/repositories/communityGroups';
+import { countMembers } from '../../../src/shared/repositories/memberRecords';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/memberRecords', () => ({ countMembers: vi.fn() }));
-vi.mock('../../../src/repositories/communityGroups', () => ({
+vi.mock('../../../src/shared/repositories/memberRecords', () => ({ countMembers: vi.fn() }));
+vi.mock('../../../src/shared/repositories/communityGroups', () => ({
   listSmallGroupsWithCounts: vi.fn(),
   countSmallGroupPeople: vi.fn(),
   createSmallGroup: vi.fn(),

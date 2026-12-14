@@ -1,14 +1,14 @@
 // Libs
 import { text } from 'bp-kit';
 // Local
-import { COUNCIL_APPROVAL_LABEL } from '../../../domain/councils';
+import { COUNCIL_APPROVAL_LABEL } from '../../../shared/domain/councils';
 import {
   GENDER_LABELS,
   MARITAL_STATUS_LABELS,
   MEMBERSHIP_STATUS_LABELS,
   PROFESSION_LABELS,
-} from '../../../domain/memberRecords';
-import { ENTRY_TYPE_LABELS, MEMBERSHIP_ANSWER_LABELS } from '../../../types/church';
+} from '../../../shared/domain/memberRecords';
+import { ENTRY_TYPE_LABELS, MEMBERSHIP_ANSWER_LABELS } from '../../../shared/types/church';
 import { addressLines } from './address';
 import { RecordSection } from './types';
 

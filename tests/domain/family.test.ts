@@ -1,5 +1,5 @@
 // Local
-import { availableRelations, FAMILY_RELATIONS, relationLabel } from '../../src/domain/family';
+import { availableRelations, FAMILY_RELATIONS, relationLabel } from '../../src/shared/domain/family';
 
 describe('family relations', () => {
   it('keeps father and mother apart, since they are different words', () => {

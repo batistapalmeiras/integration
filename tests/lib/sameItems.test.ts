@@ -1,5 +1,5 @@
 // Local
-import { sameItems } from '../../src/lib/sameItems';
+import { sameItems } from '../../src/shared/lib/sameItems';
 
 describe('sameItems', () => {
   it('ignores the order', () => {

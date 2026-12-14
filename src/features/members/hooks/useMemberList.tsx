@@ -1,25 +1,25 @@
 // React
 import { useState } from 'react';
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { pickKeys, useListParams } from '../../../lib/useListParams';
-import { AGE_GROUP_NAMES } from '../../../domain/ageGroups';
-import { MemberGrouping, pairCouples } from '../../../domain/couples';
-import { todayKey } from '../../../domain/dates';
-import { MEMBER_FLAG_LABELS } from '../../../domain/memberFlags';
-import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../../domain/memberRecords';
-import { MISSING_COMMUNITY_LABELS } from '../../../domain/missingCommunity';
-import { REGISTRATION_FILTER_LABELS } from '../../../domain/registrationCampaign';
-import { ENTRY_TYPE_LABELS } from '../../../types/church';
-import { useFamilyTraits } from '../../../queries/person';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { pickKeys, useListParams } from '../../../shared/lib/useListParams';
+import { AGE_GROUP_NAMES } from '../../../shared/domain/ageGroups';
+import { MemberGrouping, pairCouples } from '../../../shared/domain/couples';
+import { todayKey } from '../../../shared/domain/dates';
+import { MEMBER_FLAG_LABELS } from '../../../shared/domain/memberFlags';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../../shared/domain/memberRecords';
+import { MISSING_COMMUNITY_LABELS } from '../../../shared/domain/missingCommunity';
+import { REGISTRATION_FILTER_LABELS } from '../../../shared/domain/registrationCampaign';
+import { ENTRY_TYPE_LABELS } from '../../../shared/types/church';
+import { useFamilyTraits } from '../../../shared/queries/person';
 import { activeFilterCountOf, filtersFor, matchesCouple, matchesMember } from '../model/filters';
 import { DEFAULT_MEMBER_FILTERS } from '../model/constants';
 import { MemberFilters, MemberSort  } from '../model/types';
 import { MEMBERS_FILTERS } from '../../../routes/membersPath';
 import { isMemberSort, sortByName } from '../model/sort';
 import { membersFilters, memberSortStore } from '../preferences';
-import { listMemberRows } from '../../../repositories/memberRecords';
+import { listMemberRows } from '../../../shared/repositories/memberRecords';
 import { AppRoute } from '../../../routes/paths';
 
 export function useMemberList(pageSizeOf: (grouping: MemberGrouping) => number | undefined, couplesAllowed: boolean) {

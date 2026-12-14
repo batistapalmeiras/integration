@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { useModal, useToast } from 'bp-kit';
 import { XCircle } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../components/ConfirmDialog';
-import { EnrollPersonModal } from '../../../components/EnrollPersonModal';
+import { ConfirmDialog } from '../../../shared/components/ConfirmDialog';
+import { EnrollPersonModal } from '../../../shared/components/EnrollPersonModal';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
+import { errorMessage } from '../../../shared/lib/queryCache';
 import { ChangePresenceModal } from '../components/ChangePresenceModal';
 import { CreateEventModal } from '../components/CreateEventModal';
 import { PresenceChoice, AttendeeRow  } from '../model/types';

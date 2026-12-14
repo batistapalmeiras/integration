@@ -1,5 +1,5 @@
 // Local
-import { storedValue } from '../../src/lib/storage';
+import { storedValue } from '../../src/shared/lib/storage';
 
 describe('storedValue', () => {
   beforeEach(() => {

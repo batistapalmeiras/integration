@@ -1,8 +1,8 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { countMinistryVolunteers, createMinistry, listMinistriesWithCounts } from '../../../repositories/communityGroups';
-import { countMembers } from '../../../repositories/memberRecords';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { countMinistryVolunteers, createMinistry, listMinistriesWithCounts } from '../../../shared/repositories/communityGroups';
+import { countMembers } from '../../../shared/repositories/memberRecords';
 import { useGroupList } from './useGroupList';
 
 export function useMinistryList() {

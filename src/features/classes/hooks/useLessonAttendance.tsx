@@ -1,8 +1,8 @@
 // Local
-import { CohortBoard } from '../../../domain/classesRoster';
-import { setQueryData } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { toggleLessonAttendance } from '../../../repositories/classesRoster';
+import { CohortBoard } from '../../../shared/domain/classesRoster';
+import { setQueryData } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { toggleLessonAttendance } from '../../../shared/repositories/classesRoster';
 import { LessonAttendance } from '../model/types';
 import { CohortBoardState } from './useBoard';
 

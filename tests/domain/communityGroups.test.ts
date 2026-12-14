@@ -1,5 +1,5 @@
 // Local
-import { percentOf } from '../../src/domain/communityGroups';
+import { percentOf } from '../../src/shared/domain/communityGroups';
 
 describe('percentOf', () => {
   it('rounds to a whole percent', () => {

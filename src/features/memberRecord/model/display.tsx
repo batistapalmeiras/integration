@@ -1,7 +1,7 @@
 // Local
-import { CouncilDate } from '../../../domain/councils';
-import { formatDate } from '../../../domain/dates';
-import { MemberRecord } from '../../../domain/memberRecords';
+import { CouncilDate } from '../../../shared/domain/councils';
+import { formatDate } from '../../../shared/domain/dates';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
 import { MEMBER_RECORD_SECTIONS } from './constants';
 import { RecordField } from './types';
 

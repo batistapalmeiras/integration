@@ -1,5 +1,5 @@
 // Local
-import { clearSignedPhotoUrls, memberPhotoUrls } from '../../src/repositories/memberPhotos';
+import { clearSignedPhotoUrls, memberPhotoUrls } from '../../src/shared/repositories/memberPhotos';
 
 const { signed, supabase } = vi.hoisted(() => {
   const signed: string[][] = [];
@@ -17,7 +17,7 @@ const { signed, supabase } = vi.hoisted(() => {
   return { signed, supabase: { storage: { from: () => bucket } } };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 const DAY_MS = 24 * 60 * 60_000;
 const ana = { personId: 'a', folder: 'a', version: '2026-11-01' };

@@ -1,6 +1,6 @@
 // Local
-import { CoffeePresence } from '../../../domain/cafeSchedule';
-import { Person } from '../../../types/person';
+import { CoffeePresence } from '../../../shared/domain/cafeSchedule';
+import { Person } from '../../../shared/types/person';
 
 export type PresenceChoice = 'came' | 'missed';
 

@@ -1,9 +1,9 @@
 // Libs
 import { Button, InfoBox, Skeleton, Typography } from 'bp-kit';
 // Local
-import { formatDate } from '../../../domain/dates';
-import { LOAD_RETRY_MESSAGE } from '../../../domain/text';
-import { useActiveCohortSchedule } from '../../../queries/public';
+import { formatDate } from '../../../shared/domain/dates';
+import { LOAD_RETRY_MESSAGE } from '../../../shared/domain/text';
+import { useActiveCohortSchedule } from '../../../shared/queries/public';
 import { ConfirmationList, StepStack } from '../styles';
 
 interface IIntroStepProps {

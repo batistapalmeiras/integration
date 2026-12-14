@@ -1,5 +1,5 @@
 // Local
-import { slugify } from '../../../lib/pathFilters';
+import { slugify } from '../../../shared/lib/pathFilters';
 import { DEFAULT_SPOTS } from './constants';
 import { FormDefinition, FormField, FormOffering, FormStatus, FormType } from './types';
 

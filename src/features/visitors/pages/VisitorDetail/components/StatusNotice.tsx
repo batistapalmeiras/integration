@@ -2,7 +2,7 @@
 import { Button, Card, Typography } from 'bp-kit';
 import { RotateCcw } from 'lucide-react';
 // Components
-import { FormActions } from '../../../../../components/FormLayout';
+import { FormActions } from '../../../../../shared/components/FormLayout';
 // Local
 import { Hint } from '../../../components/Hint';
 import { NoticeBody, NoticeText } from '../styles/StatusNotice';

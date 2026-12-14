@@ -4,15 +4,15 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { clearQueries } from '../../../../../src/lib/queryCache';
+import { clearQueries } from '../../../../../src/shared/lib/queryCache';
 import { VisitorsPage } from '../../../../../src/features/visitors/pages/VisitorList';
 import { ArchivedVisitorsPage } from '../../../../../src/features/visitors/pages/ArchivedVisitors';
-import { listVisitors } from '../../../../../src/repositories/people';
-import { UserRole } from '../../../../../src/types/enums';
+import { listVisitors } from '../../../../../src/shared/repositories/people';
+import { UserRole } from '../../../../../src/shared/types/enums';
 import { renderScreen } from '../../../../support/render';
 
-vi.mock('../../../../../src/repositories/people', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../../../src/repositories/people')>()),
+vi.mock('../../../../../src/shared/repositories/people', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../../src/shared/repositories/people')>()),
   listVisitors: vi.fn(),
   listArchivedDates: vi.fn().mockResolvedValue({ '2': '2026-11-18T15:00:00Z' }),
 }));

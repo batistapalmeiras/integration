@@ -1,10 +1,10 @@
 // React
 import { ComponentType } from 'react';
 // Local
-import { UpcomingLesson } from '../../../domain/cohortSchedule';
-import { CohortProgress } from '../../../domain/classesRoster';
-import { MakeupNote } from '../../../domain/lessonMakeups';
-import { PersonStatus } from '../../../types/person';
+import { UpcomingLesson } from '../../../shared/domain/cohortSchedule';
+import { CohortProgress } from '../../../shared/domain/classesRoster';
+import { MakeupNote } from '../../../shared/domain/lessonMakeups';
+import { PersonStatus } from '../../../shared/types/person';
 
 export interface AgendaEntry {
   date: string;

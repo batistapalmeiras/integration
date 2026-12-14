@@ -1,7 +1,7 @@
 // Libs
 import { ProfilePage as SharedProfilePage, useAuthCtx } from 'bp-kit';
 // Local
-import { ROLE_LABELS, UserRole } from '../../../../../types/enums';
+import { ROLE_LABELS, UserRole } from '../../../../../shared/types/enums';
 
 export function AccountForm() {
   const { user } = useAuthCtx();

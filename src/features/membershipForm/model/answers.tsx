@@ -1,11 +1,11 @@
 // Libs
 import { formatCPF, maskCEP } from 'bp-kit';
 // Local
-import { GENDER_LABELS, MARITAL_STATUS_LABELS, toProfession } from '../../../domain/memberRecords';
-import { readBaptismAnswer, readMaritalStatusAnswer } from '../../../domain/signupAnswers';
-import { YES_NO_LABELS } from '../../../domain/text';
-import { MembershipFormAnswers, MembershipInterestCheck } from '../../../domain/publicMembership';
-import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../types/church';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, toProfession } from '../../../shared/domain/memberRecords';
+import { readBaptismAnswer, readMaritalStatusAnswer } from '../../../shared/domain/signupAnswers';
+import { YES_NO_LABELS } from '../../../shared/domain/text';
+import { MembershipFormAnswers, MembershipInterestCheck } from '../../../shared/domain/publicMembership';
+import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../shared/types/church';
 import { EMPTY_MEMBERSHIP_FORM } from './constants';
 import { MembershipFormValues } from './types';
 

@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from 'bp-kit';
 import { Check, UserCheck } from 'lucide-react';
 // Components
-import { FormActions } from '../../../../../components/FormLayout';
+import { FormActions } from '../../../../../shared/components/FormLayout';
 // Local
-import { isDirectSignup } from '../../../../../domain/origin';
+import { isDirectSignup } from '../../../../../shared/domain/origin';
 import { Person } from '../../../model/types';
 import { confirmMemberPath } from '../../../../../routes/paths';
 import { StageCard } from './StageCard';

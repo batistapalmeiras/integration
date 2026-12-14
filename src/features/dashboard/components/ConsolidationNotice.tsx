@@ -1,5 +1,5 @@
 // Local
-import { useConsolidationQueue } from '../../../queries/consolidations';
+import { useConsolidationQueue } from '../../../shared/queries/consolidations';
 import { NAV_ITEMS } from '../../../routes/navigation';
 import { CardLink, Panel, PanelText, PanelTitle } from '../styles';
 

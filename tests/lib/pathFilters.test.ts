@@ -6,7 +6,7 @@ import {
   PathFilter,
   slugify,
   slugTable,
-} from '../../src/lib/pathFilters';
+} from '../../src/shared/lib/pathFilters';
 import { MEMBERS_FILTERS } from '../../src/routes/membersPath';
 import { VISITOR_FILTERS } from '../../src/routes/visitorsPath';
 

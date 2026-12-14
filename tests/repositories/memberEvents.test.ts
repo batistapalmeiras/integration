@@ -1,5 +1,5 @@
 // Local
-import { listMemberEvents } from '../../src/repositories/memberEvents';
+import { listMemberEvents } from '../../src/shared/repositories/memberEvents';
 
 const { supabase } = vi.hoisted(() => ({
   supabase: {
@@ -30,7 +30,7 @@ const { supabase } = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listMemberEvents', () => {
   it('reads the detail of each event into plain fields', async () => {

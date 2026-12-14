@@ -1,7 +1,7 @@
 // Libs
 import { maskCEP } from 'bp-kit';
 // Local
-import { MemberProfile } from '../../../domain/memberRecords';
+import { MemberProfile } from '../../../shared/domain/memberRecords';
 
 const joinFilled = (parts: string[], separator: string) =>
   parts

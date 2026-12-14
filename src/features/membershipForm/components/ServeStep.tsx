@@ -3,12 +3,12 @@ import { Control, Controller, useWatch } from 'react-hook-form';
 // Libs
 import { InfoBox, MultiSelect, MultiSelectOption, Select, Textarea, TextInput } from 'bp-kit';
 // Local
-import { SmallGroupOption } from '../../../domain/publicMembership';
+import { SmallGroupOption } from '../../../shared/domain/publicMembership';
 import { smallGroupLabel } from '../model/groups';
-import { LOAD_RETRY_MESSAGE, YES_NO_OPTIONS } from '../../../domain/text';
+import { LOAD_RETRY_MESSAGE, YES_NO_OPTIONS } from '../../../shared/domain/text';
 import { WANTS_SMALL_GROUP_OPTIONS, WANTS_TO_SERVE_OPTIONS } from '../model/constants';
 import { MembershipFormValues } from '../model/types';
-import { SelectField } from '../../../components/SelectField';
+import { SelectField } from '../../../shared/components/SelectField';
 import { ChoiceField } from './ChoiceField';
 
 interface IServeStepProps {

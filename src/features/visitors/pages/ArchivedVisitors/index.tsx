@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { Button, Empty, BottomSheet, SearchInput, Skeleton, text } from 'bp-kit';
 import { ArrowUpDown } from 'lucide-react';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
 // Local
 import { ARCHIVED_SORT_OPTIONS } from '../../model/constants';
 import { useArchivedVisitorList } from '../../hooks/useArchivedVisitorList';

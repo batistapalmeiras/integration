@@ -1,7 +1,7 @@
 // React
 import { useState } from 'react';
 // Components
-import { TonePill } from '../../../../../components/StatusPill';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
 import { GroupName } from '../../../styles/MemberProfile';
 import { GroupNameList, MoreGroups } from '../../../styles/GroupNames';

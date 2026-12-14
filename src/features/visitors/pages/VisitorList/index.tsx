@@ -5,13 +5,13 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Plus, SlidersHorizontal } from 'lucide-react';
 import { BottomSheet, Button, Empty, SearchInput, Skeleton, text, useModal } from 'bp-kit';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
-import { SearchFiltersRow } from '../../../../components/ListLayout';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { SearchFiltersRow } from '../../../../shared/components/ListLayout';
 // Local
-import { CountLink, CountRow } from '../../../../components/CountRow';
-import { PeopleCount } from '../../../../components/PeopleCount';
+import { CountLink, CountRow } from '../../../../shared/components/CountRow';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
 import { AppRoute } from '../../../../routes/paths';
-import { STATUS_META, VISITOR_QUEUE_STATUSES } from '../../../../types/person';
+import { STATUS_META, VISITOR_QUEUE_STATUSES } from '../../../../shared/types/person';
 import { useVisitorList } from '../../hooks/useVisitorList';
 import { VisitorList } from '../../components/VisitorList';
 import { NewVisitorModal } from './components/NewVisitorModal';

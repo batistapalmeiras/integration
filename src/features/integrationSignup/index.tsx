@@ -1,8 +1,8 @@
 // React
 import { useEffect, useState } from 'react';
 // Local
-import { PublicPage } from '../../components/PublicPage';
-import { saveVisitorIdentity } from '../../lib/visitorIdentity';
+import { PublicPage } from '../../shared/components/PublicPage';
+import { saveVisitorIdentity } from '../../shared/lib/visitorIdentity';
 import { ConfirmationStep } from './components/ConfirmationStep';
 import { IntroStep } from './components/IntroStep';
 import { PhoneStep } from './components/PhoneStep';

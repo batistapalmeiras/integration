@@ -2,8 +2,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { MemberFlag } from '../../../src/domain/memberFlags';
-import { MemberRecord } from '../../../src/domain/memberRecords';
+import { MemberFlag } from '../../../src/shared/domain/memberFlags';
+import { MemberRecord } from '../../../src/shared/domain/memberRecords';
 import { MEMBER_RECORD_SECTIONS, saveAddress, saveRecord } from '../../../src/features/memberRecord';
 import { EditSectionModal } from '../../../src/features/members/components/MemberProfile/components/EditSectionModal';
 import {
@@ -11,8 +11,8 @@ import {
   listMemberFlags,
   removeMemberFlags,
   saveMemberFlags,
-} from '../../../src/repositories/memberFlags';
-import { UserRole } from '../../../src/types/enums';
+} from '../../../src/shared/repositories/memberFlags';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 vi.mock('../../../src/features/memberRecord', async (importOriginal) => ({
@@ -20,7 +20,7 @@ vi.mock('../../../src/features/memberRecord', async (importOriginal) => ({
   saveRecord: vi.fn().mockResolvedValue(undefined),
   saveAddress: vi.fn().mockResolvedValue(undefined),
 }));
-vi.mock('../../../src/repositories/memberFlags', () => ({
+vi.mock('../../../src/shared/repositories/memberFlags', () => ({
   addMemberFlags: vi.fn().mockResolvedValue(undefined),
   listMemberFlags: vi.fn().mockResolvedValue([]),
   removeMemberFlags: vi.fn().mockResolvedValue(undefined),

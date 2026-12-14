@@ -1,8 +1,8 @@
 // Local
-import { invalidateQueries, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { UserRole } from '../../../types/enums';
-import { listVolunteers, updateVolunteerRole } from '../../../repositories/volunteers';
+import { invalidateQueries, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { UserRole } from '../../../shared/types/enums';
+import { listVolunteers, updateVolunteerRole } from '../../../shared/repositories/volunteers';
 import { grantAccess } from '../services/grantAccess';
 
 export function useBoard() {

@@ -1,8 +1,8 @@
 // Libs
 import { StatCard, StatLabel } from 'bp-kit';
 // Components
-import { IconBadge } from '../../../components/MenuOptions';
-import { PersonStatus, STATUS_META } from '../../../types/person';
+import { IconBadge } from '../../../shared/components/MenuOptions';
+import { PersonStatus, STATUS_META } from '../../../shared/types/person';
 // Local
 import { INTEGRATION_FUNNEL } from '../model/constants';
 import { FunnelCounts } from '../model/types';

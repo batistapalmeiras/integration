@@ -3,7 +3,7 @@ import { ReactNode, useState } from "react";
 // Libs
 import { Checkbox, text, theme, Typography, useMediaQuery } from "bp-kit";
 // Local
-import { LessonProgressPill } from "../../../../components/LessonProgressPill";
+import { LessonProgressPill } from "../../../../shared/components/LessonProgressPill";
 import {
   List,
   ListChevron,
@@ -13,12 +13,12 @@ import {
   ListItemRow,
   ListSlot,
   ListStatusCell,
-} from "../../../../components/List";
-import { NameWithAvatar } from "../../../../components/NameWithAvatar";
-import { StatusPill } from "../../../../components/StatusPill";
-import { classProgressStatus } from "../../../../domain/classProgress";
-import { currentLesson } from "../../../../domain/cohortSchedule";
-import { currentHour, formatDate, todayKey } from "../../../../domain/dates";
+} from "../../../../shared/components/List";
+import { NameWithAvatar } from "../../../../shared/components/NameWithAvatar";
+import { StatusPill } from "../../../../shared/components/StatusPill";
+import { classProgressStatus } from "../../../../shared/domain/classProgress";
+import { currentLesson } from "../../../../shared/domain/cohortSchedule";
+import { currentHour, formatDate, todayKey } from "../../../../shared/domain/dates";
 import { EnrollmentRow, Lesson } from "../../model/types";
 import { LessonTab, LessonTabs, StudentText } from "../../styles/LessonAttendanceList";
 

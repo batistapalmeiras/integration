@@ -5,10 +5,10 @@ import { useNavigate } from 'react-router-dom';
 import { BottomSheet, Button, ModalTitle, useModal, useToast } from 'bp-kit';
 import { Archive, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../../components/ConfirmDialog';
-import { OptionsMenuActions } from '../../../../components/OptionsMenu';
+import { ConfirmDialog } from '../../../../shared/components/ConfirmDialog';
+import { OptionsMenuActions } from '../../../../shared/components/OptionsMenu';
 // Local
-import { errorMessage } from '../../../../lib/queryCache';
+import { errorMessage } from '../../../../shared/lib/queryCache';
 import { AppRoute } from '../../../../routes/paths';
 import { IUseDialogsProps } from './types';
 import { EditVisitorForm } from './components/EditVisitorForm';

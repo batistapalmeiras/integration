@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { Button } from 'bp-kit';
 import { ChevronUp } from 'lucide-react';
 // Components
-import { NeighborhoodRanking, NeighborhoodRow } from '../../../../../components/NeighborhoodRanking';
+import { NeighborhoodRanking, NeighborhoodRow } from '../../../../../shared/components/NeighborhoodRanking';
 // Local
-import { NeighborhoodStat } from '../../../../../domain/neighborhoods';
+import { NeighborhoodStat } from '../../../../../shared/domain/neighborhoods';
 import { Sheet, SheetAction, SheetBody, SheetChevron, SheetHeader, SheetTitle } from '../styles/NeighborhoodSheet';
 
 interface INeighborhoodSheetProps {

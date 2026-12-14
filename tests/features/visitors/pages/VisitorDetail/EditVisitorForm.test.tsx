@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { EditVisitorForm } from '../../../../../src/features/visitors/pages/VisitorDetail/components/EditVisitorForm';
-import { UserRole } from '../../../../../src/types/enums';
+import { UserRole } from '../../../../../src/shared/types/enums';
 import { renderScreen } from '../../../../support/render';
 
 const person = {

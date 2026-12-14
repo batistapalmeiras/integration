@@ -2,7 +2,7 @@
 import { LinkButton, maskPhone } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Local
-import { Field, FieldLabel, Fields, FieldValue, Panel, PanelHeader, PanelTitle } from '../../../../../components/Panel';
+import { Field, FieldLabel, Fields, FieldValue, Panel, PanelHeader, PanelTitle } from '../../../../../shared/components/Panel';
 import { Person } from '../../../model/types';
 
 interface IContactPanelProps {

@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Local
-import { ErrorMsg } from '../../../components/PublicPage/styles';
+import { ErrorMsg } from '../../../shared/components/PublicPage/styles';
 
 export const PhotoActions = styled.div`
   display: flex;

@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 import { LinkButton } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Components
-import { Field, FieldLabel, FieldValue, Panel, PanelHeader, PanelTitle } from '../../../../../components/Panel';
+import { Field, FieldLabel, FieldValue, Panel, PanelHeader, PanelTitle } from '../../../../../shared/components/Panel';
 // Local
-import { groupRelatives, Relative } from '../../../../../domain/family';
+import { groupRelatives, Relative } from '../../../../../shared/domain/family';
 import { AppRoute } from '../../../../../routes/paths';
 import { ChildLinks, RelativeGrid } from '../../../styles/FamilyPanel';
 

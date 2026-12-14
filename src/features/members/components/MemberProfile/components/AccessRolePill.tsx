@@ -1,10 +1,10 @@
 // Libs
 import { KeyRound } from 'lucide-react';
 // Components
-import { TonePill } from '../../../../../components/StatusPill';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
-import { usePersonAccessRole } from '../../../../../queries/person';
-import { ROLE_LABELS } from '../../../../../types/enums';
+import { usePersonAccessRole } from '../../../../../shared/queries/person';
+import { ROLE_LABELS } from '../../../../../shared/types/enums';
 
 export function AccessRolePill({ personId }: { personId: string }) {
   const role = usePersonAccessRole(personId).data;

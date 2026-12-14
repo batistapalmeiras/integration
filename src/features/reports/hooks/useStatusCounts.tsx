@@ -1,7 +1,7 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { loadStatusCounts } from '../../../repositories/reports';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { loadStatusCounts } from '../../../shared/repositories/reports';
 
 export function useStatusCounts() {
   const query = useQuery(queryKeys.statusCounts, loadStatusCounts);

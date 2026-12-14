@@ -4,14 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { Empty, Pagination, Skeleton, text } from 'bp-kit';
 import { Plus } from 'lucide-react';
 // Components
-import { AddButton } from '../../../../components/AddButton';
-import { ArrowSwitcher, SwitcherActionRow } from '../../../../components/ArrowSwitcher';
-import { PaginationWrap } from '../../../../components/ListLayout';
-import { OptionsMenuButton, ScheduleMenu } from '../../../../components/OptionsMenu';
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
+import { AddButton } from '../../../../shared/components/AddButton';
+import { ArrowSwitcher, SwitcherActionRow } from '../../../../shared/components/ArrowSwitcher';
+import { PaginationWrap } from '../../../../shared/components/ListLayout';
+import { OptionsMenuButton, ScheduleMenu } from '../../../../shared/components/OptionsMenu';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
 // Local
-import { formatDate, todayKey } from '../../../../domain/dates';
+import { formatDate, todayKey } from '../../../../shared/domain/dates';
 import { AppRoute } from '../../../../routes/paths';
 import { AttendeeList } from '../../components/AttendeeList';
 import { useBoard } from '../../hooks/useBoard';

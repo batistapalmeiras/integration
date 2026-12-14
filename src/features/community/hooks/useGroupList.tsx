@@ -1,7 +1,7 @@
 // Local
-import { CommunityGroupWithCount, GroupInput } from '../../../domain/communityGroups';
-import { invalidateQueries, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
+import { CommunityGroupWithCount, GroupInput } from '../../../shared/domain/communityGroups';
+import { invalidateQueries, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
 
 export type GroupType = 'small-groups' | 'ministries';
 

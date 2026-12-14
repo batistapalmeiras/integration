@@ -5,14 +5,14 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { VolunteersPage } from '../../../src/features/volunteers';
-import { VolunteerRow } from '../../../src/domain/volunteers';
-import { listVolunteers } from '../../../src/repositories/volunteers';
+import { VolunteerRow } from '../../../src/shared/domain/volunteers';
+import { listVolunteers } from '../../../src/shared/repositories/volunteers';
 import { AppRoute, profilePath } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/volunteers', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../src/repositories/volunteers')>()),
+vi.mock('../../../src/shared/repositories/volunteers', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../src/shared/repositories/volunteers')>()),
   listVolunteers: vi.fn(),
 }));
 

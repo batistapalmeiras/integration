@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button, InfoBox, Typography } from 'bp-kit';
 import { CheckCircle2 } from 'lucide-react';
 // Local
-import { hasCompletedLessons } from '../../../../../domain/membership';
-import { lessonsLabel } from '../../../../../domain/lessonMakeups';
-import { MembershipEligibility } from '../../../../../domain/publicMembership';
+import { hasCompletedLessons } from '../../../../../shared/domain/membership';
+import { lessonsLabel } from '../../../../../shared/domain/lessonMakeups';
+import { MembershipEligibility } from '../../../../../shared/domain/publicMembership';
 import { AppRoute } from '../../../../../routes/paths';
 import { useMakeupPending } from '../../../hooks/useMakeupPending';
 

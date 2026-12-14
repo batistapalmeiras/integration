@@ -4,15 +4,15 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Empty, IconButton, Skeleton, text } from 'bp-kit';
 import { CalendarDays, Crown, House, Pencil, Plus, UserMinus } from 'lucide-react';
 // Components
-import { AddButton } from '../../../../components/AddButton';
-import { ConsolidationPill } from '../../../../components/ConsolidationPill';
-import { InfoLine, InfoPanel } from '../../../../components/InfoLine';
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { TonePill } from '../../../../components/StatusPill';
-import { Table, TableWrapper, Td, Th, Tr } from '../../../../components/Table';
+import { AddButton } from '../../../../shared/components/AddButton';
+import { ConsolidationPill } from '../../../../shared/components/ConsolidationPill';
+import { InfoLine, InfoPanel } from '../../../../shared/components/InfoLine';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { TonePill } from '../../../../shared/components/StatusPill';
+import { Table, TableWrapper, Td, Th, Tr } from '../../../../shared/components/Table';
 // Local
-import { CommunityGroup, PersonInGroup, WEEK_DAY_LABELS } from '../../../../domain/communityGroups';
+import { CommunityGroup, PersonInGroup, WEEK_DAY_LABELS } from '../../../../shared/domain/communityGroups';
 import { AppRoute } from '../../../../routes/paths';
 import { ministryTile } from '../../components/GroupTile';
 import { useGroupActions } from '../../hooks/useGroupActions';

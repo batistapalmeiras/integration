@@ -4,7 +4,7 @@ import {
   hasFirstLessonStarted,
   selectUpcomingCohort,
   upcomingLessons,
-} from '../../src/domain/cohortSchedule';
+} from '../../src/shared/domain/cohortSchedule';
 
 const lessons = (first: string, id = first) => ({
   id,

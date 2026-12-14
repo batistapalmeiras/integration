@@ -1,7 +1,7 @@
 // Local
 import { prefilledForm, toMembershipFormAnswers } from '../../../src/features/membershipForm/model/answers';
 import { stepSchemas } from '../../../src/features/membershipForm/model/schemas';
-import { MembershipInterestCheck, SavedMembershipAnswers } from '../../../src/domain/publicMembership';
+import { MembershipInterestCheck, SavedMembershipAnswers } from '../../../src/shared/domain/publicMembership';
 
 const PHONE = '(31) 99999-8888';
 

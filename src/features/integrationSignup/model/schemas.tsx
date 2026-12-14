@@ -2,10 +2,10 @@
 import { z } from 'zod';
 import { text } from 'bp-kit';
 // Local
-import { MARITAL_STATUS_LABELS } from '../../../domain/memberRecords';
-import { BAPTISM_CHURCH } from '../../../domain/signupAnswers';
-import { YES_NO_LABELS } from '../../../domain/text';
-import { choice } from '../../../lib/validation';
+import { MARITAL_STATUS_LABELS } from '../../../shared/domain/memberRecords';
+import { BAPTISM_CHURCH } from '../../../shared/domain/signupAnswers';
+import { YES_NO_LABELS } from '../../../shared/domain/text';
+import { choice } from '../../../shared/lib/validation';
 import { filled } from './fields';
 
 export const phoneStepSchema = z.object({

@@ -5,7 +5,7 @@ import { TextInput } from 'bp-kit';
 // Local
 import { ENTRY_TYPE_OPTIONS, LAST_CHURCH_PROMPTS } from '../model/constants';
 import { MembershipFormValues } from '../model/types';
-import { Hint } from '../../../components/FormLayout';
+import { Hint } from '../../../shared/components/FormLayout';
 import { ChoiceField } from './ChoiceField';
 
 interface IJourneyStepProps {

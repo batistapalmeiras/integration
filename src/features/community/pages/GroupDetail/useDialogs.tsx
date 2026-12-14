@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Button, ModalActions, ModalTitle, Typography, useModal, useToast } from 'bp-kit';
 import { Trash2, UserMinus } from 'lucide-react';
 // Local
-import { CommunityGroup, PersonInGroup } from '../../../../domain/communityGroups';
-import { errorMessage } from '../../../../lib/queryCache';
+import { CommunityGroup, PersonInGroup } from '../../../../shared/domain/communityGroups';
+import { errorMessage } from '../../../../shared/lib/queryCache';
 import { AppRoute } from '../../../../routes/paths';
 import { AddMembersModal } from '../../components/AddMembersModal';
 import { GroupModal } from '../../components/GroupModal';

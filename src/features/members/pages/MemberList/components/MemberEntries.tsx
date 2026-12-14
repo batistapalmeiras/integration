@@ -1,9 +1,9 @@
 // Components
-import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../../../components/MemberPhoto';
-import { TonePill } from '../../../../../components/StatusPill';
+import { MEMBER_PHOTO_SIZE, MemberPhoto } from '../../../../../shared/components/MemberPhoto';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
-import { Couple } from '../../../../../domain/couples';
-import { MEMBERSHIP_STATUS_LABELS, MEMBERSHIP_STATUS_TONES, MemberRow  } from '../../../../../domain/memberRecords';
+import { Couple } from '../../../../../shared/domain/couples';
+import { MEMBERSHIP_STATUS_LABELS, MEMBERSHIP_STATUS_TONES, MemberRow  } from '../../../../../shared/domain/memberRecords';
 import { ConfirmedChip, CoupleCard, CoupleGrid, MemberCardName, PhotoFrame } from '../styles/MemberEntries';
 import { MemberCard } from '../styles';
 

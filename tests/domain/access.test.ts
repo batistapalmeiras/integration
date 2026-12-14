@@ -1,6 +1,6 @@
 // Local
-import { DEFAULT_VIEW_ROLE, resolveRole, toViewRole, VIEW_ROLES } from '../../src/domain/access';
-import { SystemModule, UserRole } from '../../src/types/enums';
+import { DEFAULT_VIEW_ROLE, resolveRole, toViewRole, VIEW_ROLES } from '../../src/shared/domain/access';
+import { SystemModule, UserRole } from '../../src/shared/types/enums';
 
 describe('resolveRole', () => {
   it('leaves every role but the developer exactly as it is', () => {

@@ -1,7 +1,7 @@
 // Libs
 import { useAuthCtx, usePasswordForm } from 'bp-kit';
 // Local
-import { clearMustChangePassword } from '../../../repositories/profiles';
+import { clearMustChangePassword } from '../../../shared/repositories/profiles';
 
 export function useForcedChange(onDone: () => void) {
   const { user } = useAuthCtx();

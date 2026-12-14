@@ -4,12 +4,12 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton, text } from 'bp-kit';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { TonePill } from '../../../../components/StatusPill';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { TonePill } from '../../../../shared/components/StatusPill';
 // Local
-import { CONSOLIDATION_OUTCOME_LABELS, ConsolidationKind, ConsolidationOutcome } from '../../../../domain/consolidation';
-import { useConsolidationHistory } from '../../../../queries/consolidations';
+import { CONSOLIDATION_OUTCOME_LABELS, ConsolidationKind, ConsolidationOutcome } from '../../../../shared/domain/consolidation';
+import { useConsolidationHistory } from '../../../../shared/queries/consolidations';
 import { memberPath } from '../../../../routes/paths';
 import { ConsolidationRows } from '../../components/ConsolidationRows';
 import { KindTabs } from '../../components/KindTabs';

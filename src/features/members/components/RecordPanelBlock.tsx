@@ -2,10 +2,10 @@
 import { LinkButton } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Components
-import { Field, FieldLabel, Fields, FieldValue, PanelHeader, PanelTitle } from '../../../components/Panel';
+import { Field, FieldLabel, Fields, FieldValue, PanelHeader, PanelTitle } from '../../../shared/components/Panel';
 // Local
-import { CouncilDate } from '../../../domain/councils';
-import { MemberRecord } from '../../../domain/memberRecords';
+import { CouncilDate } from '../../../shared/domain/councils';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
 import { displayValue, RecordSection } from '../../memberRecord';
 import { RecordBlock } from '../styles/MemberProfile';
 

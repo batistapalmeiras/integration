@@ -1,6 +1,6 @@
 // Local
-import { ListFilters } from '../../lib/pathFilters';
-import { storedValue } from '../../lib/storage';
+import { ListFilters } from '../../shared/lib/pathFilters';
+import { storedValue } from '../../shared/lib/storage';
 import { MembersFilterKey } from '../../routes/membersPath';
 
 export const membersFilters = storedValue<ListFilters<MembersFilterKey>>('members-list-filters-v2');

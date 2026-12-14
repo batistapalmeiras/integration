@@ -3,8 +3,8 @@ import {
   attachToNextWelcomeCoffee,
   getPersonAttendedCoffeeDate,
   leaveOpenCoffeeSeat,
-} from '../../../repositories/cafeSchedule';
-import { todayKey } from '../../../domain/dates';
+} from '../../../shared/repositories/cafeSchedule';
+import { todayKey } from '../../../shared/domain/dates';
 import { PersonStatus } from '../model/types';
 
 export async function hasAttendedCoffee(personId: string): Promise<boolean> {

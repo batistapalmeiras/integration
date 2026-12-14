@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { ConfirmDialog } from '../../src/components/ConfirmDialog';
+import { ConfirmDialog } from '../../src/shared/components/ConfirmDialog';
 import { renderScreen } from '../support/render';
 
 function renderDialog(props: Partial<Parameters<typeof ConfirmDialog>[0]> = {}) {

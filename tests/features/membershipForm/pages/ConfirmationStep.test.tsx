@@ -2,12 +2,12 @@
 import { screen } from '@testing-library/react';
 // Local
 import { ConfirmationStep } from '../../../../src/features/membershipForm/pages/MembershipInterest/components/ConfirmationStep';
-import { saveVisitorIdentity } from '../../../../src/lib/visitorIdentity';
+import { saveVisitorIdentity } from '../../../../src/shared/lib/visitorIdentity';
 import { renderScreen } from '../../../support/render';
 
 const { checkMakeupPhone } = vi.hoisted(() => ({ checkMakeupPhone: vi.fn() }));
 
-vi.mock('../../../../src/repositories/publicForms', () => ({ checkMakeupPhone }));
+vi.mock('../../../../src/shared/repositories/publicForms', () => ({ checkMakeupPhone }));
 
 describe('membership confirmation step', () => {
   beforeEach(() => {

@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import { UsersRound } from 'lucide-react';
 // Local
-import { CountBadge } from '../../src/components/CountBadge';
+import { CountBadge } from '../../src/shared/components/CountBadge';
 import { renderScreen } from '../support/render';
 
 describe('count badge', () => {

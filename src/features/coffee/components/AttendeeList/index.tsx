@@ -1,7 +1,7 @@
 // Libs
 import { text } from 'bp-kit';
 // Components
-import { List, ListGrow, ListHeader, ListSlot, ListStatusCell } from '../../../../components/List';
+import { List, ListGrow, ListHeader, ListSlot, ListStatusCell } from '../../../../shared/components/List';
 // Local
 import { hasRowActions } from '../../model/attendees';
 import { PresenceChoice, AttendeeRow as Attendee  } from '../../model/types';

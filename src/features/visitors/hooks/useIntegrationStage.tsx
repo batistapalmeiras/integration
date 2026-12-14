@@ -1,8 +1,8 @@
 // Local
-import { PersonIntegrationClass } from '../../../domain/classesRoster';
-import { setQueryData, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { getPersonIntegrationClass, toggleLessonAttendance } from '../../../repositories/classesRoster';
+import { PersonIntegrationClass } from '../../../shared/domain/classesRoster';
+import { setQueryData, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { getPersonIntegrationClass, toggleLessonAttendance } from '../../../shared/repositories/classesRoster';
 import { VisitorActions } from './useActions';
 import { VisitorProfileState } from './useProfile';
 

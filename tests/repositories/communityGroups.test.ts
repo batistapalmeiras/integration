@@ -1,5 +1,5 @@
 // Local
-import { listMembers } from '../../src/repositories/communityGroups';
+import { listMembers } from '../../src/shared/repositories/communityGroups';
 
 const { calls, supabase } = vi.hoisted(() => {
   const calls: string[] = [];
@@ -18,7 +18,7 @@ const { calls, supabase } = vi.hoisted(() => {
   return { calls, supabase: { from: () => builder } };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listMembers', () => {
   beforeEach(() => calls.splice(0));

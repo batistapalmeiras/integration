@@ -1,13 +1,13 @@
 // Libs
 import { onlyDigits, useAuthCtx } from 'bp-kit';
 // Local
-import { refreshMembershipPendingCount } from '../../../lib/queryCache';
+import { refreshMembershipPendingCount } from '../../../shared/lib/queryCache';
 import {
   deletePersonRow,
   insertStatusHistory,
   updatePersonFields,
   updatePersonStatus,
-} from '../../../repositories/people';
+} from '../../../shared/repositories/people';
 import { MEMBERSHIP_PENDING } from '../model/constants';
 import { PersonStatus, UpdatePersonInput } from '../model/types';
 import { confirmMember as confirmMemberUseCase, MemberConfirmation } from '../services/confirmMember';

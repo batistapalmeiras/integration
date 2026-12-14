@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 // Libs
 import { onlyDigits } from 'bp-kit';
 // Components
-import { PublicPage } from '../../../../components/PublicPage';
+import { PublicPage } from '../../../../shared/components/PublicPage';
 // Local
-import { TeamContactError } from '../../../../components/PublicPage/TeamContactError';
+import { TeamContactError } from '../../../../shared/components/PublicPage/TeamContactError';
 import { MembershipFormFlow } from '../../components/MembershipFormFlow';
 import { useSubmitMembershipAnswers } from '../../hooks/useSubmitMembershipAnswers';
 import { EMPTY_MEMBERSHIP_FORM } from '../../model/constants';

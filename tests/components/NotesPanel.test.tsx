@@ -2,13 +2,13 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { NotesPanel } from '../../src/components/NotesPanel';
-import { PersonNote } from '../../src/domain/personNotes';
-import { updatePersonNote } from '../../src/repositories/personNotes';
-import { UserRole } from '../../src/types/enums';
+import { NotesPanel } from '../../src/shared/components/NotesPanel';
+import { PersonNote } from '../../src/shared/domain/personNotes';
+import { updatePersonNote } from '../../src/shared/repositories/personNotes';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
-vi.mock('../../src/repositories/personNotes', () => ({
+vi.mock('../../src/shared/repositories/personNotes', () => ({
   addPersonNote: vi.fn(),
   deletePersonNote: vi.fn(),
   updatePersonNote: vi.fn(),

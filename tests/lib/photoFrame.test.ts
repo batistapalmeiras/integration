@@ -1,5 +1,5 @@
 // Local
-import { centeredFrame, frameCrop, moveFrame, zoomFrame } from '../../src/lib/photoFrame';
+import { centeredFrame, frameCrop, moveFrame, zoomFrame } from '../../src/shared/lib/photoFrame';
 
 describe('photo frame', () => {
   it('starts with the middle square of the photo', () => {

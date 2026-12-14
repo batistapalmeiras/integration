@@ -2,9 +2,9 @@
 import { GraduationCap, Send } from 'lucide-react';
 import { Button, Checkbox, ModalTitle, Skeleton, useModal } from 'bp-kit';
 // Local
-import { formatDate, todayKey } from '../../../../../domain/dates';
-import { hasCompletedLessons } from '../../../../../domain/membership';
-import { makeupLessonMessage, membershipInterestMessage } from '../../../../../domain/whatsapp';
+import { formatDate, todayKey } from '../../../../../shared/domain/dates';
+import { hasCompletedLessons } from '../../../../../shared/domain/membership';
+import { makeupLessonMessage, membershipInterestMessage } from '../../../../../shared/domain/whatsapp';
 import { Person } from '../../../model/types';
 import { LessonList, LessonRow } from '../styles/IntegrationStagePanel';
 import { IntegrationClassState } from '../types';

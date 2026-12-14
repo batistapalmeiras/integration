@@ -1,8 +1,8 @@
 // Local
-import { Council } from '../../../domain/councils';
-import { invalidateQueries } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { createCouncil, deleteCouncil, updateCouncil } from '../../../repositories/councils';
+import { Council } from '../../../shared/domain/councils';
+import { invalidateQueries } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { createCouncil, deleteCouncil, updateCouncil } from '../../../shared/repositories/councils';
 
 const refreshCouncils = () =>
   Promise.all([

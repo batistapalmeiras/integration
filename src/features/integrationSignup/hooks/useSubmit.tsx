@@ -1,8 +1,8 @@
 // React
 import { useState } from 'react';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
-import { CohortSchedule } from '../../../domain/publicClasses';
+import { errorMessage } from '../../../shared/lib/queryCache';
+import { CohortSchedule } from '../../../shared/domain/publicClasses';
 import { toSignupAnswers } from '../model/answers';
 import { SignupFormValues } from '../model/types';
 import { submitIntegrationSignup } from '../services/publicSignup';

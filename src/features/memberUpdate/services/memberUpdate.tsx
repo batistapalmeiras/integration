@@ -1,1 +1,1 @@
-export { checkMemberUpdateCpf, submitMemberProfession, submitMemberUpdate } from '../../../repositories/publicForms';
+export { checkMemberUpdateCpf, submitMemberProfession, submitMemberUpdate } from '../../../shared/repositories/publicForms';

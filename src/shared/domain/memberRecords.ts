@@ -62,7 +62,7 @@ export const PROFESSION_LABELS = {
   quality_analyst: 'Analista de qualidade',
   hr_analyst: 'Analista de RH',
   it_analyst: 'Analista de TI',
-  financial_analyst: 'Analista financeiro(a)',
+  financial_analyst: 'Analista financeiro',
   beekeeper: 'Apicultor(a)',
   retired: 'Aposentado(a)',
   concrete_worker: 'Armador(a) / Concreteiro(a)',

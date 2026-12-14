@@ -1,5 +1,5 @@
 // Local
-import { listCouncils } from '../../src/repositories/councils';
+import { listCouncils } from '../../src/shared/repositories/councils';
 
 const { orders, supabase } = vi.hoisted(() => {
   const orders: string[] = [];
@@ -19,7 +19,7 @@ const { orders, supabase } = vi.hoisted(() => {
   return { orders, supabase: { from: () => builder } };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listCouncils', () => {
   it('asks for the newest meeting first, for every screen that lists councils', async () => {

@@ -1,1 +1,1 @@
-export { checkMakeupPhone, confirmMakeupLesson } from '../../../repositories/publicForms';
+export { checkMakeupPhone, confirmMakeupLesson } from '../../../shared/repositories/publicForms';

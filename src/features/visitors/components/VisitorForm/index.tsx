@@ -4,7 +4,7 @@ import { Control } from 'react-hook-form';
 // Libs
 import { text, TextInput } from 'bp-kit';
 // Local
-import { PHONE_PLACEHOLDER } from '../../../../domain/text';
+import { PHONE_PLACEHOLDER } from '../../../../shared/domain/text';
 import { CreateVisitorFormValues } from '../../model/schemas';
 import { Form, InlineFields } from '../../styles/VisitorForm';
 

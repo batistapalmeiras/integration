@@ -1,10 +1,10 @@
 // Local
-import { Couple, MemberGrouping } from '../../../domain/couples';
-import { MemberRow } from '../../../domain/memberRecords';
-import { ageGroupOf, ageOn } from '../../../domain/ageGroups';
-import { isMissingCommunity } from '../../../domain/missingCommunity';
-import { matchesNameOrPhone } from '../../../domain/search';
-import { sameItems } from '../../../lib/sameItems';
+import { Couple, MemberGrouping } from '../../../shared/domain/couples';
+import { MemberRow } from '../../../shared/domain/memberRecords';
+import { ageGroupOf, ageOn } from '../../../shared/domain/ageGroups';
+import { isMissingCommunity } from '../../../shared/domain/missingCommunity';
+import { matchesNameOrPhone } from '../../../shared/domain/search';
+import { sameItems } from '../../../shared/lib/sameItems';
 import { MemberFilters } from './types';
 import { DEFAULT_MEMBER_FILTERS, FILTERS_BY_GROUPING, NO_MEMBER_FILTERS } from './constants';
 

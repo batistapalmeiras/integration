@@ -1,7 +1,7 @@
 // Libs
 import { SegmentedControl } from 'bp-kit';
 // Local
-import { CONSOLIDATION_KIND_SECTIONS, ConsolidationKind } from '../../../domain/consolidation';
+import { CONSOLIDATION_KIND_SECTIONS, ConsolidationKind } from '../../../shared/domain/consolidation';
 
 const KIND_OPTIONS: { value: ConsolidationKind; label: string }[] = [
   { value: 'small_group', label: CONSOLIDATION_KIND_SECTIONS.small_group },

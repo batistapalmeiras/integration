@@ -4,7 +4,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuthCtx } from 'bp-kit';
 // Local
 import { useRole } from '../features/access';
-import { UserRole } from '../types/enums';
+import { UserRole } from '../shared/types/enums';
 import { AppRoute } from './paths';
 
 interface IProtectedRouteProps {

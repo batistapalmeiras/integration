@@ -4,21 +4,21 @@ import { useNavigate } from 'react-router-dom';
 import { Button, capitalize, Empty, maskPhone, Skeleton, text, useMediaQuery, useToast } from 'bp-kit';
 import { Copy } from 'lucide-react';
 // Components
-import { ArrowSwitcher } from '../../components/ArrowSwitcher';
-import { DateBadge } from '../../components/DateBadge';
-import { ListChevron, ListGrow } from '../../components/List';
-import { PageHeader } from '../../components/PageHeader';
-import { CountRow } from '../../components/CountRow';
-import { PeopleCount } from '../../components/PeopleCount';
-import { TonePill } from '../../components/StatusPill';
+import { ArrowSwitcher } from '../../shared/components/ArrowSwitcher';
+import { DateBadge } from '../../shared/components/DateBadge';
+import { ListChevron, ListGrow } from '../../shared/components/List';
+import { PageHeader } from '../../shared/components/PageHeader';
+import { CountRow } from '../../shared/components/CountRow';
+import { PeopleCount } from '../../shared/components/PeopleCount';
+import { TonePill } from '../../shared/components/StatusPill';
 import {
   birthdayAgeLabel,
   birthdaysListText,
   isBirthdayToday,
   shiftMonth,
-} from '../../domain/birthdays';
-import { monthName, shortMonthName, todayKey } from '../../domain/dates';
-import { errorMessage } from '../../lib/queryCache';
+} from '../../shared/domain/birthdays';
+import { monthName, shortMonthName, todayKey } from '../../shared/domain/dates';
+import { errorMessage } from '../../shared/lib/queryCache';
 import { AppRoute } from '../../routes/paths';
 // Local
 import { MONTHS } from './model/constants';

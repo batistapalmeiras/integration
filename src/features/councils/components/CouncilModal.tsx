@@ -6,12 +6,12 @@ import { useForm } from 'react-hook-form';
 import { Button, DatePicker, Form, ModalActions, ModalTitle, useToast } from 'bp-kit';
 import { Save, Trash2 } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../components/ConfirmDialog';
+import { ConfirmDialog } from '../../../shared/components/ConfirmDialog';
 // Local
-import { Council } from '../../../domain/councils';
-import { formatDate, todayKey } from '../../../domain/dates';
-import { errorMessage } from '../../../lib/queryCache';
-import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { Council } from '../../../shared/domain/councils';
+import { formatDate, todayKey } from '../../../shared/domain/dates';
+import { errorMessage } from '../../../shared/lib/queryCache';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
 import { useActions } from '../hooks/useActions';
 import { CouncilFormValues, councilSchema } from '../model/schemas';
 

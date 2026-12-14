@@ -3,9 +3,9 @@ import { useState } from 'react';
 // Libs
 import { useModal } from 'bp-kit';
 // Components
-import { EnrollPersonModal } from '../../../components/EnrollPersonModal';
+import { EnrollPersonModal } from '../../../shared/components/EnrollPersonModal';
 // Local
-import { useUpcomingCoffeeEventDate } from '../../../queries/reference';
+import { useUpcomingCoffeeEventDate } from '../../../shared/queries/reference';
 import { CreateCohortModal } from '../components/CreateCohortModal';
 import { EditCohortModal } from '../components/EditCohortModal';
 import { CohortBoardState } from './useBoard';

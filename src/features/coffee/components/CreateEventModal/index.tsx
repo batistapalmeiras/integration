@@ -7,10 +7,10 @@ import { Button, DatePicker, Form, ModalTitle, text, useToast } from 'bp-kit';
 import { Save, Trash2 } from 'lucide-react';
 import { z } from 'zod';
 // Components
-import { ConfirmDialog } from '../../../../components/ConfirmDialog';
+import { ConfirmDialog } from '../../../../shared/components/ConfirmDialog';
 // Local
-import { formatDate } from '../../../../domain/dates';
-import { useAsyncAction } from '../../../../lib/useAsyncAction';
+import { formatDate } from '../../../../shared/domain/dates';
+import { useAsyncAction } from '../../../../shared/lib/useAsyncAction';
 import { FormButtons } from '../../styles/CreateEventModal';
 
 const schema = z.object({ eventDate: z.string().min(1, text.validation.required('a data')) });

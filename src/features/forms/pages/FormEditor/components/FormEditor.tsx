@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Button, RawTextarea, SegmentedControl, Switch, theme, useMediaQuery } from 'bp-kit';
 // Components
-import { Panel, PanelTitle } from '../../../../../components/Panel';
-import { HeaderAction } from '../../../../../components/SectionShell/headerAction';
+import { Panel, PanelTitle } from '../../../../../shared/components/Panel';
+import { HeaderAction } from '../../../../../shared/components/SectionShell/headerAction';
 // Local
-import { useWindowScrolled } from '../../../../../lib/useScrolled';
+import { useWindowScrolled } from '../../../../../shared/lib/useScrolled';
 import { formPath } from '../../../../../routes/paths';
 import { OfferingsEditor } from '../../../components/OfferingsEditor';
 import { QuestionsEditor } from '../../../components/QuestionsEditor';

@@ -1,8 +1,8 @@
 // React
 import { ReactNode } from 'react';
 // Components
-import { IconBadge } from '../../../../../components/MenuOptions';
-import { PanelTitle } from '../../../../../components/Panel';
+import { IconBadge } from '../../../../../shared/components/MenuOptions';
+import { PanelTitle } from '../../../../../shared/components/Panel';
 // Local
 import { Hint } from '../../../components/Hint';
 import { Eyebrow, StageStack, StageSummary, StageSummaryTitle, StageSurface } from '../styles/StageCard';

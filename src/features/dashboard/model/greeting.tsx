@@ -1,5 +1,5 @@
 // Local
-import { SAO_PAULO } from '../../../domain/dates';
+import { SAO_PAULO } from '../../../shared/domain/dates';
 
 export function greeting(): string {
   const hour = Number(new Date().toLocaleString('en-US', { ...SAO_PAULO, hour: 'numeric', hour12: false }));

@@ -1,5 +1,5 @@
 // Local
-import { duplicateMessage, isJwtClockError, isJwtExpiredError, supabase } from '../../src/lib/supabase';
+import { duplicateMessage, isJwtClockError, isJwtExpiredError, supabase } from '../../src/shared/lib/supabase';
 
 vi.stubGlobal('import.meta', { env: {} });
 

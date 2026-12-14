@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, firstNameOf, Skeleton, text, useAuthCtx, useMediaQuery } from 'bp-kit';
 import { ArrowRight } from 'lucide-react';
 // Components
-import { SIDEMENU_MEDIA } from '../../../components/Layout/styles';
-import { PageHeader } from '../../../components/PageHeader';
+import { SIDEMENU_MEDIA } from '../../../shared/components/Layout/styles';
+import { PageHeader } from '../../../shared/components/PageHeader';
 import { useNavAreas } from '../../access';
 import { NAV_ITEMS } from '../../../routes/navigation';
 // Local

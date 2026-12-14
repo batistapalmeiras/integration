@@ -5,8 +5,8 @@ import { useForm } from 'react-hook-form';
 import { Button } from 'bp-kit';
 import { ArrowLeft, ArrowRight, Send } from 'lucide-react';
 // Components
-import { PublicPage } from '../../../components/PublicPage';
-import { ActionBar, ErrorBlock, ErrorMsg, Form, PageLead } from '../../../components/PublicPage/styles';
+import { PublicPage } from '../../../shared/components/PublicPage';
+import { ActionBar, ErrorBlock, ErrorMsg, Form, PageLead } from '../../../shared/components/PublicPage/styles';
 // Local
 import {
   AddressFields,

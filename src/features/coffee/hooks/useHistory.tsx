@@ -1,11 +1,11 @@
 // React
 import { useMemo } from 'react';
 // Local
-import { coffeeHistory } from '../../../domain/cafeSchedule';
-import { fetchCoffeeHistoryBoard } from '../../../repositories/cafeSchedule';
-import { todayKey } from '../../../domain/dates';
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
+import { coffeeHistory } from '../../../shared/domain/cafeSchedule';
+import { fetchCoffeeHistoryBoard } from '../../../shared/repositories/cafeSchedule';
+import { todayKey } from '../../../shared/domain/dates';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
 
 export function useHistory() {
   const query = useQuery(queryKeys.coffeeHistory, fetchCoffeeHistoryBoard);

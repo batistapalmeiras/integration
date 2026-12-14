@@ -1,12 +1,12 @@
 // Local
-import { AGE_GROUP_NAMES } from '../domain/ageGroups';
-import { GROUPING_PATH_LABELS } from '../domain/couples';
-import { MEMBER_FLAG_LABELS } from '../domain/memberFlags';
-import { MISSING_COMMUNITY_LABELS } from '../domain/missingCommunity';
-import { REGISTRATION_FILTER_LABELS } from '../domain/registrationCampaign';
-import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../domain/memberRecords';
-import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../lib/pathFilters';
-import { ENTRY_TYPE_LABELS } from '../types/church';
+import { AGE_GROUP_NAMES } from '../shared/domain/ageGroups';
+import { GROUPING_PATH_LABELS } from '../shared/domain/couples';
+import { MEMBER_FLAG_LABELS } from '../shared/domain/memberFlags';
+import { MISSING_COMMUNITY_LABELS } from '../shared/domain/missingCommunity';
+import { REGISTRATION_FILTER_LABELS } from '../shared/domain/registrationCampaign';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../shared/domain/memberRecords';
+import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../shared/lib/pathFilters';
+import { ENTRY_TYPE_LABELS } from '../shared/types/church';
 import { AppRoute } from './paths';
 
 export type MembersFilterKey =

@@ -1,8 +1,8 @@
 // Local
-import { MemberFlag } from '../../../domain/memberFlags';
-import { invalidateQueries } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { addMemberFlags, listMemberFlags, removeMemberFlags, saveMemberFlags } from '../../../repositories/memberFlags';
+import { MemberFlag } from '../../../shared/domain/memberFlags';
+import { invalidateQueries } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { addMemberFlags, listMemberFlags, removeMemberFlags, saveMemberFlags } from '../../../shared/repositories/memberFlags';
 
 export function useFlagActions() {
   const saveFlags = async (personId: string, current: MemberFlag[], next: MemberFlag[]) => {

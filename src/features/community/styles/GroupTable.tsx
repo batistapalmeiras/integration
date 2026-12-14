@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { Badge } from '../../../components/CountBadge/styles';
+import { Badge } from '../../../shared/components/CountBadge/styles';
 
 export const CountPill = styled.span`
   display: inline-flex;

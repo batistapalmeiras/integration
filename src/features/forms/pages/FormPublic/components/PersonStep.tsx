@@ -3,7 +3,7 @@ import { useState } from 'react';
 // Libs
 import { Button, formatCPF, isCompletePhone, isValidCpf, maskPhone, text, Typography } from 'bp-kit';
 // Local
-import { isEmail } from '../../../../../lib/validation';
+import { isEmail } from '../../../../../shared/lib/validation';
 import { TextField } from '../../../components/TextField';
 import { Notice, PublicActions, PublicStack } from '../styles/index';
 import { FormPerson } from '../../../model/types';

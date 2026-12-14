@@ -1,7 +1,7 @@
 // Local
 import { statusAfterContact } from '../model/contactAttempt';
 import { ContactResult, Person } from '../model/types';
-import { insertStatusHistory, updateContactAttemptResult, updatePersonStatus } from '../../../repositories/people';
+import { insertStatusHistory, updateContactAttemptResult, updatePersonStatus } from '../../../shared/repositories/people';
 import { fieldsAfterContact, hasAttendedCoffee, placeAfterContact } from './contactFollowUp';
 
 export async function editLastContactAttempt(

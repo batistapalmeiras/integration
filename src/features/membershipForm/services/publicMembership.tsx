@@ -3,4 +3,4 @@ export {
   checkMembershipSignupCpf,
   submitMembershipForm,
   submitMembershipSignup,
-} from '../../../repositories/publicForms';
+} from '../../../shared/repositories/publicForms';

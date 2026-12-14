@@ -1,7 +1,7 @@
 // React
 import { matchRoutes } from 'react-router-dom';
 // Local
-import { resolveRole } from '../../src/domain/access';
+import { resolveRole } from '../../src/shared/domain/access';
 import { areaItems, navAreasFor } from '../../src/routes/navigation';
 import {
   AppRoute,
@@ -16,7 +16,7 @@ import {
   profilePath,
 } from '../../src/routes/paths';
 import { canAccess, hasBackShell, isStandalone, moduleOf, PRIVATE_ROUTES } from '../../src/routes/table';
-import { EffectiveRole, SystemModule, UserRole } from '../../src/types/enums';
+import { EffectiveRole, SystemModule, UserRole } from '../../src/shared/types/enums';
 
 const VIEWS: EffectiveRole[] = [UserRole.GeneralAdmin, UserRole.Admin, UserRole.IntegrationTeam, UserRole.Teacher];
 const ID = '5f3c2b1a-9d8e-4f7a-b6c5-1234567890ab';

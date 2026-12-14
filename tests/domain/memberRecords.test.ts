@@ -1,5 +1,5 @@
 // Local
-import { canLeavePhoneEmpty, genderOrNull } from '../../src/domain/memberRecords';
+import { canLeavePhoneEmpty, genderOrNull } from '../../src/shared/domain/memberRecords';
 
 describe('canLeavePhoneEmpty', () => {
   it('lets only people from the membership signup go without a phone', () => {

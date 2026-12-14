@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button, IconButton, LinkButton, RawTextarea, useAuthCtx, useModal, useToast } from 'bp-kit';
 import { Lock, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 // Local
-import { useRole } from '../../features/access';
+import { useRole } from '../../../features/access';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { formatTimestampDate } from '../../domain/dates';
 import { PersonNote } from '../../domain/personNotes';

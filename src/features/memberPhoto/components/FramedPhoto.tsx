@@ -1,5 +1,5 @@
 // Local
-import { frameScale, PhotoFrame } from '../../../lib/photoFrame';
+import { frameScale, PhotoFrame } from '../../../shared/lib/photoFrame';
 import { CropImage } from '../styles/index';
 import { FramedCircle } from '../styles/FramedPhoto';
 

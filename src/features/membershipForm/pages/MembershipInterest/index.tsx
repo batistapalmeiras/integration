@@ -3,15 +3,15 @@ import { useEffect, useState } from 'react';
 // Libs
 import { isSamePhone } from 'bp-kit';
 // Components
-import { PublicPage } from '../../../../components/PublicPage';
+import { PublicPage } from '../../../../shared/components/PublicPage';
 // Local
-import { TeamContactError } from '../../../../components/PublicPage/TeamContactError';
+import { TeamContactError } from '../../../../shared/components/PublicPage/TeamContactError';
 import { MembershipFormFlow } from '../../components/MembershipFormFlow';
 import { useSubmitMembershipAnswers } from '../../hooks/useSubmitMembershipAnswers';
 import { prefilledForm } from '../../model/answers';
 import { InterestPhase } from '../../model/types';
-import { saveVisitorIdentity } from '../../../../lib/visitorIdentity';
-import { MembershipEligibility, MembershipInterestCheck } from '../../../../domain/publicMembership';
+import { saveVisitorIdentity } from '../../../../shared/lib/visitorIdentity';
+import { MembershipEligibility, MembershipInterestCheck } from '../../../../shared/domain/publicMembership';
 import { submitMembershipForm } from '../../services/publicMembership';
 import { interestFormProgress, interestProgress } from '../../services/interestProgress';
 import { ConfirmationStep } from './components/ConfirmationStep';

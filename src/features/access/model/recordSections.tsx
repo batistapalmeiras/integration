@@ -1,7 +1,7 @@
 // Libs
 import { GraduationCap, KeyRound, User } from 'lucide-react';
 // Components
-import { SectionItem } from '../../../components/SectionShell';
+import { SectionItem } from '../../../shared/components/SectionShell';
 // Local
 import { PERSON_SECTIONS } from './constants';
 

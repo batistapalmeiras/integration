@@ -1,5 +1,5 @@
 // Components
-import { PanelTitle } from '../../../../../components/Panel';
+import { PanelTitle } from '../../../../../shared/components/Panel';
 // Local
 import { EditorMain, SectionHeading, SectionHint, Tile, TileGrid, TileHint, TileTitle } from '../../../styles/index';
 import { FormType } from '../../../model/types';

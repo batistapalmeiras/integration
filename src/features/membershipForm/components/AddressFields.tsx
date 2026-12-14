@@ -3,7 +3,7 @@ import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
 // Libs
 import { onlyDigits, TextInput } from 'bp-kit';
 // Local
-import { ZipField, ZipAddress } from '../../../components/ZipField';
+import { ZipField, ZipAddress } from '../../../shared/components/ZipField';
 import { MembershipFormValues } from '../model/types';
 import { FieldRow } from '../styles/AddressStep';
 

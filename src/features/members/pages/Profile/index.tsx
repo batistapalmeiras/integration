@@ -5,7 +5,7 @@ import { Empty, Skeleton, useAuthCtx } from 'bp-kit';
 // Local
 import { PERSON_SECTIONS, useRole } from '../../../access';
 import { AppRoute, profilePath } from '../../../../routes/paths';
-import { hasRole, LEADERSHIP_ROLES, MEMBER_RECORD_ROLES } from '../../../../types/enums';
+import { hasRole, LEADERSHIP_ROLES, MEMBER_RECORD_ROLES } from '../../../../shared/types/enums';
 import { MemberProfile } from '../../components/MemberProfile';
 import { useVolunteerDetail } from '../../../volunteers';
 import { AccessSection } from '../../components/AccessSection';

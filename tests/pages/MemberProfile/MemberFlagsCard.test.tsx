@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 // Local
 import { MemberFlagsCard } from '../../../src/features/members/components/MemberProfile/components/MemberFlagsCard';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 describe('member flags card', () => {

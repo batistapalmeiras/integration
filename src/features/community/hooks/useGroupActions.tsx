@@ -1,5 +1,5 @@
 // Local
-import { CommunityGroup, GroupInput } from '../../../domain/communityGroups';
+import { CommunityGroup, GroupInput } from '../../../shared/domain/communityGroups';
 import {
   addPeopleToMinistry,
   addPeopleToSmallGroup,
@@ -9,7 +9,7 @@ import {
   removePersonFromSmallGroup,
   updateMinistry,
   updateSmallGroup,
-} from '../../../repositories/communityGroups';
+} from '../../../shared/repositories/communityGroups';
 import { GroupDetailState } from './useGroupDetail';
 import { refreshGroupLists } from './useGroupList';
 

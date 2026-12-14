@@ -9,7 +9,7 @@ import { Avatar } from '../Avatar';
 import { SectionItem } from '../SectionShell';
 import { SIDEMENU_MEDIA } from '../Layout/styles';
 // Local
-import { profileSections, useLogout, useUserPhotoUrl } from '../../features/access';
+import { profileSections, useLogout, useUserPhotoUrl } from '../../../features/access';
 import { usePresence } from '../../lib/usePresence';
 import { ROLE_LABELS, UserRole } from '../../types/enums';
 import {

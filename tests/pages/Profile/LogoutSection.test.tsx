@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 // Local
 import { LogoutSection } from '../../../src/features/members/components/LogoutSection';
 import { AppRoute } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 function Where() {

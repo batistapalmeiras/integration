@@ -6,11 +6,11 @@ import { Resolver, useForm, useWatch } from 'react-hook-form';
 import { Button, Textarea, TextInput } from 'bp-kit';
 import { ArrowLeft, Check } from 'lucide-react';
 // Local
-import { ActionBar, Form } from '../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
-import { SelectField } from '../../../components/SelectField';
-import { MARITAL_STATUS_OPTIONS } from '../../../domain/memberRecords';
-import { YES_NO_OPTIONS } from '../../../domain/text';
+import { ActionBar, Form } from '../../../shared/components/PublicPage/styles';
+import { TeamContactError } from '../../../shared/components/PublicPage/TeamContactError';
+import { SelectField } from '../../../shared/components/SelectField';
+import { MARITAL_STATUS_OPTIONS } from '../../../shared/domain/memberRecords';
+import { YES_NO_OPTIONS } from '../../../shared/domain/text';
 import { signupFormSchema } from '../model/schemas';
 import { SignupFormValues } from '../model/types';
 

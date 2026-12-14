@@ -1,5 +1,5 @@
 // Local
-import { MemberRecord } from '../../../src/domain/memberRecords';
+import { MemberRecord } from '../../../src/shared/domain/memberRecords';
 import {
   addressLines,
   displayValue,

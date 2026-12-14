@@ -1,5 +1,5 @@
 // Local
-import { ageGroupLabel, ageGroupOf, ageOn } from '../../src/domain/ageGroups';
+import { ageGroupLabel, ageGroupOf, ageOn } from '../../src/shared/domain/ageGroups';
 
 describe('age groups', () => {
   it('counts the age only after the birthday has passed this year', () => {

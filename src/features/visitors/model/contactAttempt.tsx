@@ -1,5 +1,5 @@
 // Local
-import { PersonStatus } from '../../../types/person';
+import { PersonStatus } from '../../../shared/types/person';
 import { ContactAttemptOutcome, ContactResult } from './types';
 
 export function statusAfterContact(result: ContactResult, attendedCoffee: boolean): PersonStatus {

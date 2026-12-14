@@ -1,13 +1,13 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { Layout } from '../../src/components/Layout';
-import { PageHeader } from '../../src/components/PageHeader';
+import { Layout } from '../../src/shared/components/Layout';
+import { PageHeader } from '../../src/shared/components/PageHeader';
 import { AppRoute } from '../../src/routes/paths';
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
-vi.mock('../../src/repositories/membership', () => ({
+vi.mock('../../src/shared/repositories/membership', () => ({
   countMembershipPending: vi.fn(() => new Promise(() => undefined)),
 }));
 

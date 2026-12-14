@@ -1,5 +1,5 @@
 // Components
-import { Avatar, LIST_AVATAR_SIZE } from '../../../components/Avatar';
+import { Avatar, LIST_AVATAR_SIZE } from '../../../shared/components/Avatar';
 // Local
 import { ministryIconFor } from './ministryIcons';
 

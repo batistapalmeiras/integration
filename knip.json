@@ -8,6 +8,6 @@
     "tests/**/*.{ts,tsx}"
   ],
   "ignore": [
-    "src/lib/database.generated.ts"
+    "src/shared/lib/database.generated.ts"
   ]
 }

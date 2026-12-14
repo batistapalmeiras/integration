@@ -1,5 +1,5 @@
 // Components
-import { DateBadge } from '../../../components/DateBadge';
+import { DateBadge } from '../../../shared/components/DateBadge';
 // Local
 import { AGENDA_TITLE } from '../model/constants';
 import { AgendaEntry } from '../model/types';

@@ -1,7 +1,7 @@
 // Local
 import { resolveContactAttemptOutcome } from '../model/contactAttempt';
 import { ContactResult, Person } from '../model/types';
-import { insertContactAttempt, insertStatusHistory, updatePersonStatus } from '../../../repositories/people';
+import { insertContactAttempt, insertStatusHistory, updatePersonStatus } from '../../../shared/repositories/people';
 import { fieldsAfterContact, hasAttendedCoffee, placeAfterContact } from './contactFollowUp';
 
 export async function registerContactAttempt(person: Person, result: ContactResult, actorId?: string): Promise<Person> {

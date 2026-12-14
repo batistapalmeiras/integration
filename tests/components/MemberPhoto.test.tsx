@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
 import { theme } from 'bp-kit';
 // Local
-import { MemberPhoto, PhotoName } from '../../src/components/MemberPhoto';
+import { MemberPhoto, PhotoName } from '../../src/shared/components/MemberPhoto';
 
 const renderPhoto = (ui: React.ReactElement) => render(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
 

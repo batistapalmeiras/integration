@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { PROFILE_ROW_HEIGHT, PROFILE_ROW_TOP_GAP } from '../../../../../components/Layout/styles';
+import { PROFILE_ROW_HEIGHT, PROFILE_ROW_TOP_GAP } from '../../../../../shared/components/Layout/styles';
 
 export const TopBar = styled.div<{ $scrolled: boolean }>`
   position: sticky;

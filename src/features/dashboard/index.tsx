@@ -2,7 +2,7 @@
 import { ComponentType } from 'react';
 // Local
 import { useRole } from '../access';
-import { EffectiveRole, UserRole } from '../../types/enums';
+import { EffectiveRole, UserRole } from '../../shared/types/enums';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { IntegrationTeamDashboard } from './pages/IntegrationTeamDashboard';
 import { GeneralAdminDashboard } from './pages/GeneralAdminDashboard';

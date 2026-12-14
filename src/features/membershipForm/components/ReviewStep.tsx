@@ -2,21 +2,21 @@
 import { LinkButton } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Local
-import { GENDER_LABELS, MARITAL_STATUS_LABELS, PROFESSION_LABELS } from '../../../domain/memberRecords';
-import { YES_NO_LABELS } from '../../../domain/text';
-import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../types/church';
-import { SmallGroupOption } from '../../../domain/publicMembership';
+import { GENDER_LABELS, MARITAL_STATUS_LABELS, PROFESSION_LABELS } from '../../../shared/domain/memberRecords';
+import { YES_NO_LABELS } from '../../../shared/domain/text';
+import { ENTRY_TYPE_LABELS, WANTS_SMALL_GROUP_LABELS } from '../../../shared/types/church';
+import { SmallGroupOption } from '../../../shared/domain/publicMembership';
 import { smallGroupLabel } from '../model/groups';
 import { LAST_CHURCH_PROMPTS, STEP_TITLES, WANTS_TO_SERVE_LABELS } from '../model/constants';
 import { MembershipFormValues } from '../model/types';
 import { PhotoPreview } from '../styles/index';
 import { ReviewHeader, ReviewItem, ReviewList, ReviewSection, ReviewTitle } from '../styles/ReviewStep';
-import { MemberPhoto } from '../../../components/MemberPhoto';
+import { MemberPhoto } from '../../../shared/components/MemberPhoto';
 import { FramedPhoto } from '../../memberPhoto';
 
 const PHOTO_STEP = 1;
 const REVIEW_PHOTO_SIZE = 96;
-import { formatDate } from '../../../domain/dates';
+import { formatDate } from '../../../shared/domain/dates';
 
 interface IReviewStepProps {
   values: MembershipFormValues;

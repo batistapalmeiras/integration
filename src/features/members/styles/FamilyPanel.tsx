@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { Fields } from '../../../components/Panel';
+import { Fields } from '../../../shared/components/Panel';
 
 export const RelativeGrid = styled(Fields)`
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));

@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { Button, Checkbox, ModalActions, ModalTitle, SearchInput, Typography, useToast } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Local
-import { errorMessage } from '../../../../../lib/queryCache';
-import { sameItems } from '../../../../../lib/sameItems';
-import { foldText } from '../../../../../domain/text';
+import { errorMessage } from '../../../../../shared/lib/queryCache';
+import { sameItems } from '../../../../../shared/lib/sameItems';
+import { foldText } from '../../../../../shared/domain/text';
 import { ChecklistItem, ChecklistItems } from '../../../styles/GroupChecklistModal';
 import { GroupName } from '../../../styles/MemberProfile';
-import { TonePill } from '../../../../../components/StatusPill';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 
 interface ChecklistGroup {
   id: string;

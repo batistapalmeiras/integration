@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { WideContent } from '../../../../../components/PageColumns';
+import { WideContent } from '../../../../../shared/components/PageColumns';
 
 export const Content = styled(WideContent)`
   gap: ${({ theme }) => theme.spacing.base};

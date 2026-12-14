@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 // Libs
 import { theme, useMediaQuery } from 'bp-kit';
 // Components
-import { Avatar } from '../../../components/Avatar';
+import { Avatar } from '../../../shared/components/Avatar';
 import {
   List,
   ListChevron,
@@ -14,9 +14,9 @@ import {
   ListRowText,
   ListSlot,
   ListStatusCell,
-} from '../../../components/List';
+} from '../../../shared/components/List';
 // Local
-import { CONSOLIDATION_KIND_LABELS, ConsolidationKind } from '../../../domain/consolidation';
+import { CONSOLIDATION_KIND_LABELS, ConsolidationKind } from '../../../shared/domain/consolidation';
 import { GroupCell } from '../styles/ConsolidationRows';
 import { GroupCards } from './GroupCards';
 

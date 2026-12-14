@@ -2,23 +2,23 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { suggestFamily } from '../../../src/repositories/family';
+import { suggestFamily } from '../../../src/shared/repositories/family';
 import { FamilyModal } from '../../../src/features/members/components/MemberProfile/components/FamilyModal';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/queries/person', () => ({
+vi.mock('../../../src/shared/queries/person', () => ({
   useFamilyTraits: () => ({ data: { m1: { gender: 'male', spouseId: null, fatherId: null, motherId: null } } }),
 }));
 
-vi.mock('../../../src/queries/memberPhotos', () => ({ useRelativePhotoUrls: () => ({}) }));
+vi.mock('../../../src/shared/queries/memberPhotos', () => ({ useRelativePhotoUrls: () => ({}) }));
 
-vi.mock('../../../src/repositories/family', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../src/repositories/family')>()),
+vi.mock('../../../src/shared/repositories/family', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../src/shared/repositories/family')>()),
   suggestFamily: vi.fn(),
 }));
 
-vi.mock('../../../src/queries/reference', () => ({
+vi.mock('../../../src/shared/queries/reference', () => ({
   useMemberNames: () => ({ data: [{ id: 'm1', name: 'Pedro Souza' }] }),
 }));
 

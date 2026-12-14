@@ -1,6 +1,6 @@
 // Local
 import { PersonStatus } from '../model/types';
-import { insertStatusHistory, updatePersonStatus } from '../../../repositories/people';
+import { insertStatusHistory, updatePersonStatus } from '../../../shared/repositories/people';
 
 export async function enrollInIntegrationClass(
   person: { id: string; status: PersonStatus },

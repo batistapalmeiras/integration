@@ -1,9 +1,9 @@
 // React
 import { useSyncExternalStore } from 'react';
 // Local
-import { DEFAULT_VIEW_ROLE, toViewRole } from '../../../domain/access';
-import { storedValue } from '../../../lib/storage';
-import { EffectiveRole } from '../../../types/enums';
+import { DEFAULT_VIEW_ROLE, toViewRole } from '../../../shared/domain/access';
+import { storedValue } from '../../../shared/lib/storage';
+import { EffectiveRole } from '../../../shared/types/enums';
 
 const stored = storedValue<string>('integration-view-role');
 const listeners = new Set<() => void>();

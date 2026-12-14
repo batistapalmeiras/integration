@@ -8,7 +8,7 @@ import {
   SystemModule,
   TEACHING_ROLES,
   UserRole,
-} from '../../src/types/enums';
+} from '../../src/shared/types/enums';
 
 describe('role groups', () => {
   it('lets admin and general admin into every group', () => {

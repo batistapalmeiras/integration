@@ -1,5 +1,5 @@
 // Local
-import { formatPercent, neighborhoodKey, summarizeNeighborhoods } from '../../src/domain/neighborhoods';
+import { formatPercent, neighborhoodKey, summarizeNeighborhoods } from '../../src/shared/domain/neighborhoods';
 
 const address = (city: string | null, neighborhood: string | null) => ({
   city,

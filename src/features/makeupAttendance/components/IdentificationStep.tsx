@@ -4,11 +4,11 @@ import { useForm } from 'react-hook-form';
 // Libs
 import { Button, maskPhone, Typography } from 'bp-kit';
 // Local
-import { Form } from '../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
-import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
-import { useAsyncAction } from '../../../lib/useAsyncAction';
-import { MakeupLessons } from '../../../domain/publicClasses';
+import { Form } from '../../../shared/components/PublicPage/styles';
+import { TeamContactError } from '../../../shared/components/PublicPage/TeamContactError';
+import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../shared/components/PublicPage/VisitorPhoneField';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
+import { MakeupLessons } from '../../../shared/domain/publicClasses';
 import { identificationSchema, IdentificationFormValues } from '../model/schemas';
 import { checkMakeupPhone } from '../services/publicMakeup';
 

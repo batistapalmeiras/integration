@@ -1,5 +1,5 @@
 // Local
-import { useRole } from '../../features/access';
+import { useRole } from '../../../features/access';
 import { usePersonPhotoUrl } from '../../queries/memberPhotos';
 import { UserRole } from '../../types/enums';
 import { MemberPhoto } from '../MemberPhoto';

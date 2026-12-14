@@ -1,5 +1,5 @@
 // Local
-import { listMemberRows } from '../../src/repositories/memberRecords';
+import { listMemberRows } from '../../src/shared/repositories/memberRecords';
 
 const rows: Record<string, unknown[]> = {
   people: [
@@ -41,7 +41,7 @@ const { supabase } = vi.hoisted(() => {
   };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listMemberRows', () => {
   it('reads each member with the data the filters need, even when the profile is missing', async () => {

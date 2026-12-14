@@ -2,10 +2,10 @@
 import { Button, LinkButton, useToast } from 'bp-kit';
 import { Check } from 'lucide-react';
 // Components
-import { TonePill } from '../../../../../components/StatusPill';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
-import { formatTimestampDate } from '../../../../../domain/dates';
-import { useAsyncAction } from '../../../../../lib/useAsyncAction';
+import { formatTimestampDate } from '../../../../../shared/domain/dates';
+import { useAsyncAction } from '../../../../../shared/lib/useAsyncAction';
 import { useMemberActions } from '../../../hooks/useMemberActions';
 import { ConfirmationGroup } from '../../../styles/RegistrationConfirmation';
 

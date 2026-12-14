@@ -1,5 +1,5 @@
 // Local
-import { initialsOf } from '../../src/domain/text';
+import { initialsOf } from '../../src/shared/domain/text';
 
 describe('initials of a name', () => {
   it('uses the first and the last word', () => {

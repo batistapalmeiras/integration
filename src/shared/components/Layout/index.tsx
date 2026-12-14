@@ -4,14 +4,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useMediaQuery } from 'bp-kit';
 import { ChevronDown, ChevronLeft } from 'lucide-react';
 // Components
-import logo from '../../assets/palmeiras-horizontal-verde.png';
+import logo from '../../../assets/palmeiras-horizontal-verde.png';
 import { BackShell } from '../BackShell';
 import { ProfileMenu } from '../ProfileMenu';
-import { activeNavPath, areaItems, findNavArea, isTabPath, NAV_ITEMS, NavItem } from '../../routes/navigation';
-import { useNavAreas } from '../../features/access';
-import { hasBackShell, isStandalone, isWide } from '../../routes/table';
-import { homeRouteFor } from '../../routes/HomeRedirect';
-import { AppRoute } from '../../routes/paths';
+import { activeNavPath, areaItems, findNavArea, isTabPath, NAV_ITEMS, NavItem } from '../../../routes/navigation';
+import { useNavAreas } from '../../../features/access';
+import { hasBackShell, isStandalone, isWide } from '../../../routes/table';
+import { homeRouteFor } from '../../../routes/HomeRedirect';
+import { AppRoute } from '../../../routes/paths';
 import { useHideOnScroll } from '../../lib/useHideOnScroll';
 import { useWindowScrolled } from '../../lib/useScrolled';
 // Local
@@ -147,16 +147,16 @@ export function Layout({ children }: ILayoutProps) {
       </SideMenu>
 
       <Main $hasBottomBar={shouldShowBottomBar} $hasModuleBar={showModuleBar}>
-        {showModuleBar && (
-          <ModuleBar $scrolled={scrolled}>
-            <ModuleBarLink to={AppRoute.Dashboard}>
-              <ChevronLeft size={20} />
-              {moduleBarTitle ?? currentArea.title}
-            </ModuleBarLink>
-            <ProfileMenu />
-          </ModuleBar>
-        )}
         <MainInner $profileSlot={showProfileSlot}>
+          {showModuleBar && (
+            <ModuleBar $scrolled={scrolled}>
+              <ModuleBarLink to={AppRoute.Dashboard}>
+                <ChevronLeft size={20} />
+                {moduleBarTitle ?? currentArea.title}
+              </ModuleBarLink>
+              <ProfileMenu />
+            </ModuleBar>
+          )}
           {showProfileSlot && (
             <ProfileSlot>
               <ProfileAnchor>

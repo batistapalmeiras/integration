@@ -1,8 +1,8 @@
 // React
 import { useState } from 'react';
 // Local
-import { useAsyncAction } from '../../../lib/useAsyncAction';
-import { MakeupLessons } from '../../../domain/publicClasses';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
+import { MakeupLessons } from '../../../shared/domain/publicClasses';
 import { confirmMakeupLesson } from '../services/publicMakeup';
 
 export function useConfirm() {

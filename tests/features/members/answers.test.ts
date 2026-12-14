@@ -1,5 +1,5 @@
 // Local
-import { isFromIntegration } from '../../../src/domain/origin';
+import { isFromIntegration } from '../../../src/shared/domain/origin';
 import { hasAnswers } from '../../../src/features/members/model/answers';
 
 describe('member answers', () => {

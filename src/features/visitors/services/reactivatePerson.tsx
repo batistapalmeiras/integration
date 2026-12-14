@@ -1,5 +1,5 @@
 // Local
-import { insertStatusHistory, updatePersonStatus } from '../../../repositories/people';
+import { insertStatusHistory, updatePersonStatus } from '../../../shared/repositories/people';
 import { Person } from '../model/types';
 
 export async function reactivatePerson(person: Pick<Person, 'id' | 'status'>, actorId?: string): Promise<Person> {

@@ -1,6 +1,6 @@
 // Local
-import { CouncilDate } from '../../../domain/councils';
-import { MemberRecord } from '../../../domain/memberRecords';
+import { CouncilDate } from '../../../shared/domain/councils';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
 import { displayValue, MEMBER_RECORD_SECTIONS } from '../../memberRecord';
 import { answerEntry, InfoEntry, wideAnswerEntry } from '../../visitors';
 

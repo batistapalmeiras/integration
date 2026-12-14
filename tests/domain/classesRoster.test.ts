@@ -1,5 +1,5 @@
 // Local
-import { CohortBoard, cohortClosureText, cohortsProgress } from '../../src/domain/classesRoster';
+import { CohortBoard, cohortClosureText, cohortsProgress } from '../../src/shared/domain/classesRoster';
 
 const lesson = (id: string, number: number, date: string) => ({ id, cohort_id: 'c1', number, date });
 

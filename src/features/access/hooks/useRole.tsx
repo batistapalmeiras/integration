@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { resolveRole } from '../../../domain/access';
+import { resolveRole } from '../../../shared/domain/access';
 import { canAccess, moduleOf } from '../../../routes/table';
 import { navAreasFor } from '../../../routes/navigation';
 import { useViewRole } from '../services/viewRole';

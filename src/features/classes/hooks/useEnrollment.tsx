@@ -1,8 +1,8 @@
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { EnrollablePerson } from '../../../domain/classesRoster';
-import { enrollPerson as enrollPersonRow, listEnrollablePeople } from '../../../repositories/classesRoster';
+import { EnrollablePerson } from '../../../shared/domain/classesRoster';
+import { enrollPerson as enrollPersonRow, listEnrollablePeople } from '../../../shared/repositories/classesRoster';
 import { enrollInIntegrationClass } from '../../visitors';
 import { CohortBoardState } from './useBoard';
 

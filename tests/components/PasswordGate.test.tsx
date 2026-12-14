@@ -2,16 +2,16 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { PasswordGate } from '../../src/components/PasswordGate';
-import { getMustChangePassword } from '../../src/repositories/profiles';
-import { UserRole } from '../../src/types/enums';
+import { PasswordGate } from '../../src/shared/components/PasswordGate';
+import { getMustChangePassword } from '../../src/shared/repositories/profiles';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
-vi.mock('../../src/repositories/profiles', () => ({
+vi.mock('../../src/shared/repositories/profiles', () => ({
   getMustChangePassword: vi.fn(),
   clearMustChangePassword: vi.fn(),
 }));
-vi.mock('../../src/repositories/membership', () => ({ countMembershipPending: vi.fn().mockResolvedValue(0) }));
+vi.mock('../../src/shared/repositories/membership', () => ({ countMembershipPending: vi.fn().mockResolvedValue(0) }));
 
 const mustChange = vi.mocked(getMustChangePassword);
 

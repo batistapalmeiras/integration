@@ -3,21 +3,21 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton } from 'bp-kit';
 // Components
-import { NotesPanel } from '../../../../components/NotesPanel';
-import { OptionsMenuButton } from '../../../../components/OptionsMenu';
-import { DirectSignupFlag } from '../../../../components/DirectSignupFlag';
-import { PageHeader } from '../../../../components/PageHeader';
-import { StatusPill } from '../../../../components/StatusPill';
+import { NotesPanel } from '../../../../shared/components/NotesPanel';
+import { OptionsMenuButton } from '../../../../shared/components/OptionsMenu';
+import { DirectSignupFlag } from '../../../../shared/components/DirectSignupFlag';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { StatusPill } from '../../../../shared/components/StatusPill';
 // Local
 import { VisitorNotFound } from '../../components/VisitorNotFound';
 import { useRole } from '../../../access';
 import { AppRoute } from '../../../../routes/paths';
-import { hasRole, INTEGRATION_TEAM_ROLES, UserRole } from '../../../../types/enums';
-import { isDirectSignup } from '../../../../domain/origin';
+import { hasRole, INTEGRATION_TEAM_ROLES, UserRole } from '../../../../shared/types/enums';
+import { isDirectSignup } from '../../../../shared/domain/origin';
 import { Person } from '../../model/types';
 import { useActions } from '../../hooks/useActions';
 import { useProfile, VisitorProfileState } from '../../hooks/useProfile';
-import { usePersonNotes } from '../../../../queries/person';
+import { usePersonNotes } from '../../../../shared/queries/person';
 import { ContactPanel } from './components/ContactPanel';
 import { NextStep } from './components/NextStep';
 import { PersonDetailsCard } from './components/PersonDetailsCard';

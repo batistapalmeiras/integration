@@ -7,7 +7,7 @@ import { Save } from 'lucide-react';
 // Local
 import { useRole } from '../../../../access';
 import { Person } from '../../../model/types';
-import { UserRole } from '../../../../../types/enums';
+import { UserRole } from '../../../../../shared/types/enums';
 import { VisitorForm, VisitorFormActions } from '../../../components/VisitorForm';
 import { CreateVisitorFormValues, createVisitorSchema } from '../../../model/schemas';
 

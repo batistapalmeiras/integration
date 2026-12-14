@@ -1,7 +1,7 @@
 // React
 import { ReactNode } from 'react';
 // Components
-import { SectionShell } from '../../../../../components/SectionShell';
+import { SectionShell } from '../../../../../shared/components/SectionShell';
 // Local
 import { personItems } from '../../../../access';
 import { memberPath } from '../../../../../routes/paths';

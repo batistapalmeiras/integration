@@ -2,10 +2,10 @@
 import { Skeleton, text } from "bp-kit";
 import { ChevronRight } from "lucide-react";
 // Components
-import { DateBadge } from "../../../components/DateBadge";
-import { birthdayMonth, birthdaysInMonth, birthdaysInWeek, isBirthdayToday } from "../../../domain/birthdays";
-import { todayKey } from "../../../domain/dates";
-import { useMemberBirthdays } from "../../../queries/person";
+import { DateBadge } from "../../../shared/components/DateBadge";
+import { birthdayMonth, birthdaysInMonth, birthdaysInWeek, isBirthdayToday } from "../../../shared/domain/birthdays";
+import { todayKey } from "../../../shared/domain/dates";
+import { useMemberBirthdays } from "../../../shared/queries/person";
 import { NAV_ITEMS } from "../../../routes/navigation";
 // Local
 import { birthdayDetail } from "../model/birthdays";

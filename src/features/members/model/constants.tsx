@@ -1,7 +1,7 @@
 // Libs
 import { theme } from 'bp-kit';
 // Local
-import { MemberGrouping } from '../../../domain/couples';
+import { MemberGrouping } from '../../../shared/domain/couples';
 import { MemberFilters, MemberSort } from './types';
 
 export const NO_MEMBER_FILTERS: MemberFilters = {

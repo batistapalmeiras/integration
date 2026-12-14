@@ -1,16 +1,16 @@
 // Local
-import { firstLessonDate, selectUpcomingCohort, upcomingLessons } from '../../../domain/cohortSchedule';
-import { cohortsProgress } from '../../../domain/classesRoster';
-import { todayKey } from '../../../domain/dates';
-import { getUpcomingCoffeeRoster } from '../../../repositories/cafeSchedule';
-import { fetchCohortBoard, listOpenCohorts } from '../../../repositories/classesRoster';
+import { firstLessonDate, selectUpcomingCohort, upcomingLessons } from '../../../shared/domain/cohortSchedule';
+import { cohortsProgress } from '../../../shared/domain/classesRoster';
+import { todayKey } from '../../../shared/domain/dates';
+import { getUpcomingCoffeeRoster } from '../../../shared/repositories/cafeSchedule';
+import { fetchCohortBoard, listOpenCohorts } from '../../../shared/repositories/classesRoster';
 import {
   countIntegrationPeopleByStatus,
   countIntegrationPeopleCreatedSince,
-} from '../../../repositories/integrationPeople';
-import { listRecentMakeupNotes } from '../../../repositories/lessonMakeups';
-import { countMembershipPending } from '../../../repositories/membership';
-import { countActiveVolunteers } from '../../../repositories/volunteers';
+} from '../../../shared/repositories/integrationPeople';
+import { listRecentMakeupNotes } from '../../../shared/repositories/lessonMakeups';
+import { countMembershipPending } from '../../../shared/repositories/membership';
+import { countActiveVolunteers } from '../../../shared/repositories/volunteers';
 import { MAKEUP_NOTES_LIMIT, NEW_PEOPLE_WINDOW_DAYS } from '../model/constants';
 import { AdminOverview, IntegrationOverview, IntegrationTeamOverview, TeacherOverview } from '../model/types';
 

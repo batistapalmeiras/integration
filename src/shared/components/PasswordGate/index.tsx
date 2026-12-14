@@ -1,7 +1,7 @@
 // Libs
 import { Button, Empty, Skeleton } from 'bp-kit';
 // Local
-import { ForcedChangePasswordPage } from '../../features/access/pages/ChangePassword';
+import { ForcedChangePasswordPage } from '../../../features/access/pages/ChangePassword';
 import { Layout } from '../Layout';
 import { useMustChangePassword } from './useMustChangePassword';
 

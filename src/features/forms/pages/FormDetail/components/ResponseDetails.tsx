@@ -1,7 +1,7 @@
 // Libs
 import { Button, formatCPF, maskPhone, ModalActions, ModalTitle } from 'bp-kit';
 // Components
-import { TonePill } from '../../../../../components/StatusPill';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
 import { formatAnswer } from '../../../model/responses';
 import { AnswerList } from '../styles/ResponseDetails';

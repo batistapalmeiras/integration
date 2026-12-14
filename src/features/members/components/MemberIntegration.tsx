@@ -3,9 +3,9 @@ import { Navigate } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton } from 'bp-kit';
 // Local
-import { isFromIntegration } from '../../../domain/origin';
+import { isFromIntegration } from '../../../shared/domain/origin';
 import { memberPath } from '../../../routes/paths';
-import { useMemberPage } from '../../../queries/person';
+import { useMemberPage } from '../../../shared/queries/person';
 import { useAnswers } from '../hooks/useAnswers';
 import { RecordColumns } from '../styles/MemberProfile';
 import { AnswersSections } from './AnswersSections';

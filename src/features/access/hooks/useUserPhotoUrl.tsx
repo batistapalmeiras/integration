@@ -1,9 +1,9 @@
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { usePersonPhotoUrl } from '../../../queries/memberPhotos';
-import { useOwnPersonId } from '../../../queries/person';
-import { hasRole, MEMBER_RECORD_ROLES } from '../../../types/enums';
+import { usePersonPhotoUrl } from '../../../shared/queries/memberPhotos';
+import { useOwnPersonId } from '../../../shared/queries/person';
+import { hasRole, MEMBER_RECORD_ROLES } from '../../../shared/types/enums';
 
 export function useUserPhotoUrl(): string | null {
   const { user } = useAuthCtx();

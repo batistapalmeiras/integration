@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { HeartHandshake, Users } from 'lucide-react';
 // Local
-import { BadgeRow, CountBadge, TextBadge } from '../../../../components/CountBadge';
-import { percentOf } from '../../../../domain/communityGroups';
+import { BadgeRow, CountBadge, TextBadge } from '../../../../shared/components/CountBadge';
+import { percentOf } from '../../../../shared/domain/communityGroups';
 import { AppRoute } from '../../../../routes/paths';
 import { GroupTable } from '../../components/GroupTable';
 import { ministryTile } from '../../components/GroupTile';

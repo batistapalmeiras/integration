@@ -5,7 +5,7 @@ import {
   overdueFirst,
   toConsolidationKind,
   toConsolidationOutcome,
-} from '../../src/domain/consolidation';
+} from '../../src/shared/domain/consolidation';
 
 const item = (overrides: Partial<ConsolidationItem>): ConsolidationItem => ({
   id: 'c1',

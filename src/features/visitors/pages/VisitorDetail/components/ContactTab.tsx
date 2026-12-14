@@ -7,7 +7,7 @@ import { Check } from 'lucide-react';
 // Local
 import { RESULT_LABELS } from '../../../model/constants';
 import { ContactAttemptFormValues, contactAttemptSchema } from '../../../model/schemas';
-import { FormActions } from '../../../../../components/FormLayout';
+import { FormActions } from '../../../../../shared/components/FormLayout';
 
 const RESULT_OPTIONS = Object.entries(RESULT_LABELS).map(([value, label]) => ({ value, label }));
 

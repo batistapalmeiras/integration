@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Button, Tab, TabBar, Typography, useToast } from 'bp-kit';
 import { FileDown } from 'lucide-react';
 // Components
-import { PageHeader } from '../../components/PageHeader';
+import { PageHeader } from '../../shared/components/PageHeader';
 // Local
 import { useAnnualYears } from './hooks/useAnnualReport';
 import { AnnualReport } from './components/AnnualReport';

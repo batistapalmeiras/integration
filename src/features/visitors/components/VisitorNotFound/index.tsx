@@ -1,5 +1,5 @@
 // Components
-import { NotFound } from '../../../../components/NotFound';
+import { NotFound } from '../../../../shared/components/NotFound';
 // Local
 import { AppRoute } from '../../../../routes/paths';
 

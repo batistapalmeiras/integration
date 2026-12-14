@@ -1,12 +1,12 @@
 // Local
-import { MemberPhotoFiles, PhotoOwner } from '../../../domain/memberPhotos';
-import { invalidateQueries } from '../../../lib/queryCache';
+import { MemberPhotoFiles, PhotoOwner } from '../../../shared/domain/memberPhotos';
+import { invalidateQueries } from '../../../shared/lib/queryCache';
 import {
   memberPhotoOwner,
   memberPhotoUrls,
   removeMemberPhoto,
   saveMemberPhoto,
-} from '../../../repositories/memberPhotos';
+} from '../../../shared/repositories/memberPhotos';
 
 const refreshPhotos = (personId: string) =>
   invalidateQueries(

@@ -4,7 +4,7 @@ import { KeyboardEvent } from 'react';
 import { IconButton } from 'bp-kit';
 import { CalendarDays, Link2 } from 'lucide-react';
 // Local
-import { formatDate } from '../../../../../domain/dates';
+import { formatDate } from '../../../../../shared/domain/dates';
 import { activeOfferings } from '../../../model/forms';
 import { confirmedResponses, sumSeats, waitlistResponses } from '../../../model/responses';
 import { CardFooter, MetaItem, MetaList } from '../styles/FormCard';

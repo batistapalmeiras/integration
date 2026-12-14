@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { MakeupAttendancePage } from '../../../src/features/makeupAttendance';
-import { MakeupLessons } from '../../../src/domain/publicClasses';
+import { MakeupLessons } from '../../../src/shared/domain/publicClasses';
 import { renderScreen } from '../../support/render';
 
 const { checkMakeupPhone, confirmMakeupLesson } = vi.hoisted(() => ({
@@ -11,7 +11,7 @@ const { checkMakeupPhone, confirmMakeupLesson } = vi.hoisted(() => ({
   confirmMakeupLesson: vi.fn(),
 }));
 
-vi.mock('../../../src/repositories/publicForms', () => ({
+vi.mock('../../../src/shared/repositories/publicForms', () => ({
   checkMakeupPhone,
   confirmMakeupLesson,
   listTeamContacts: vi.fn().mockResolvedValue([]),

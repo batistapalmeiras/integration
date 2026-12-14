@@ -1,10 +1,10 @@
 // React
 import { useMemo, useState } from 'react';
 // Local
-import { byFirstLesson } from '../../../domain/cohortSchedule';
-import { fetchQuery, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { fetchCohortBoard } from '../../../repositories/classesRoster';
+import { byFirstLesson } from '../../../shared/domain/cohortSchedule';
+import { fetchQuery, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { fetchCohortBoard } from '../../../shared/repositories/classesRoster';
 import { buildEnrollments } from '../model/buildEnrollments';
 import { MAX_COHORTS } from '../model/constants';
 import { Cohort, Lesson } from '../model/types';

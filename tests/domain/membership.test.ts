@@ -1,5 +1,5 @@
 // Local
-import { communityDeclines, hasCompletedLessons } from '../../src/domain/membership';
+import { communityDeclines, hasCompletedLessons } from '../../src/shared/domain/membership';
 
 describe('hasCompletedLessons', () => {
   it('needs every lesson of the cohort, makeups included', () => {

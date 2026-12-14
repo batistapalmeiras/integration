@@ -5,10 +5,10 @@ import { useForm } from 'react-hook-form';
 import { Button, maskPhone } from 'bp-kit';
 import { ArrowLeft } from 'lucide-react';
 // Local
-import { ActionBar, Form } from '../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../components/PublicPage/TeamContactError';
-import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../components/PublicPage/VisitorPhoneField';
-import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { ActionBar, Form } from '../../../shared/components/PublicPage/styles';
+import { TeamContactError } from '../../../shared/components/PublicPage/TeamContactError';
+import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../shared/components/PublicPage/VisitorPhoneField';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
 import { phoneStepSchema, PhoneStepFormValues } from '../model/schemas';
 import { checkWelcomeCoffeePhone } from '../services/publicSignup';
 

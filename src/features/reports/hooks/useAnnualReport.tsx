@@ -1,7 +1,7 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { AnnualCounts, listAnnualYears, loadAnnualCounts } from '../../../repositories/reports';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { AnnualCounts, listAnnualYears, loadAnnualCounts } from '../../../shared/repositories/reports';
 
 const EMPTY_COUNTS: AnnualCounts = {
   initialContact: 0,

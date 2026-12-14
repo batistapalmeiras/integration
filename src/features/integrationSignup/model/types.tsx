@@ -1,7 +1,7 @@
 // Local
-import { MaritalStatus } from '../../../domain/memberRecords';
-import { CohortSchedule } from '../../../domain/publicClasses';
-import { YesNo } from '../../../domain/text';
+import { MaritalStatus } from '../../../shared/domain/memberRecords';
+import { CohortSchedule } from '../../../shared/domain/publicClasses';
+import { YesNo } from '../../../shared/domain/text';
 
 export type SignupStep = 'intro' | 'phone' | 'form' | 'confirmation';
 

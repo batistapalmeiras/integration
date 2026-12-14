@@ -1,5 +1,5 @@
 // Local
-import { PersonStatus } from '../../../types/person';
+import { PersonStatus } from '../../../shared/types/person';
 
 export type ArchivedSort = 'name' | 'archived_desc' | 'archived_asc';
 
@@ -28,7 +28,7 @@ export interface InfoSection {
   entries: InfoEntry[];
 }
 
-export type { Person, PersonStatus } from '../../../types/person';
+export type { Person, PersonStatus } from '../../../shared/types/person';
 
 export type ContactResult = 'accepted' | 'declined' | 'no_response';
 

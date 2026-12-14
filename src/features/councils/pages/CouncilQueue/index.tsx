@@ -4,17 +4,17 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, LinkButton, Skeleton, text, useModal } from 'bp-kit';
 import { CalendarDays, History, Plus } from 'lucide-react';
 // Components
-import { EntryTypeTable } from '../../../../components/EntryTypeTable';
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { currentCouncil } from '../../../../domain/councils';
+import { EntryTypeTable } from '../../../../shared/components/EntryTypeTable';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { currentCouncil } from '../../../../shared/domain/councils';
 import { CouncilModal } from '../../components/CouncilModal';
-import { formatDate } from '../../../../domain/dates';
-import { useCouncils } from '../../../../queries/councils';
-import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
-import { photoOwnersOf } from '../../../../domain/memberPhotos';
+import { formatDate } from '../../../../shared/domain/dates';
+import { useCouncils } from '../../../../shared/queries/councils';
+import { useMemberPhotoUrls } from '../../../../shared/queries/memberPhotos';
+import { photoOwnersOf } from '../../../../shared/domain/memberPhotos';
 import { AppRoute } from '../../../../routes/paths';
-import { UserRole } from '../../../../types/enums';
+import { UserRole } from '../../../../shared/types/enums';
 // Local
 import { useRole } from '../../../access';
 import { useQueue } from '../../hooks/useQueue';

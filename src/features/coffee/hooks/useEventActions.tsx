@@ -1,6 +1,6 @@
 // Local
-import { deleteCoffeeEvent, insertCoffeeEvent, updateCoffeeEventDate } from '../../../repositories/cafeSchedule';
-import { runPipelineMaintenance } from '../../../repositories/integrationPeople';
+import { deleteCoffeeEvent, insertCoffeeEvent, updateCoffeeEventDate } from '../../../shared/repositories/cafeSchedule';
+import { runPipelineMaintenance } from '../../../shared/repositories/integrationPeople';
 import { MAX_EVENTS } from '../model/constants';
 import { CoffeeBoardState } from './useBoard';
 

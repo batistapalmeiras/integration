@@ -4,8 +4,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 // Libs
 import { Button, Empty, RawSelect, RawTextarea, Switch } from 'bp-kit';
 // Components
-import { Panel, PanelTitle } from '../../../../components/Panel';
-import { PageHeader } from '../../../../components/PageHeader';
+import { Panel, PanelTitle } from '../../../../shared/components/Panel';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { AppRoute } from '../../../../routes/paths';
 import { OfferingsEditor } from '../../components/OfferingsEditor';

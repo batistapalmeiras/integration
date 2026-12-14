@@ -1,7 +1,7 @@
 // React
 import { useEffect, useState } from 'react';
 // Local
-import { GOOGLE_MAPS_API_KEY, loadGoogleMaps } from '../../../lib/googleMaps';
+import { GOOGLE_MAPS_API_KEY, loadGoogleMaps } from '../../../shared/lib/googleMaps';
 import { GoogleMapsState } from '../model/types';
 
 export function useGoogleMaps(): GoogleMapsState {

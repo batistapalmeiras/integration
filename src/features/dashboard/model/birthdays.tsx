@@ -1,6 +1,6 @@
 // Local
-import { birthdayAgeLabel, isBirthdayToday, MemberBirthday } from '../../../domain/birthdays';
-import { weekdayLabel } from '../../../domain/dates';
+import { birthdayAgeLabel, isBirthdayToday, MemberBirthday } from '../../../shared/domain/birthdays';
+import { weekdayLabel } from '../../../shared/domain/dates';
 
 export function birthdayDetail(birthday: MemberBirthday, today: string): string {
   const day = isBirthdayToday(birthday.birthDate, today)

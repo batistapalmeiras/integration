@@ -1,5 +1,5 @@
 // Local
-import { fetchPersonWithProfile } from '../../src/repositories/people';
+import { fetchPersonWithProfile } from '../../src/shared/repositories/people';
 
 const { supabase } = vi.hoisted(() => {
   const builder = {
@@ -14,7 +14,7 @@ const { supabase } = vi.hoisted(() => {
   return { supabase: { from: () => builder } };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('fetchPersonWithProfile', () => {
   it('explains in plain words that the person no longer exists', async () => {

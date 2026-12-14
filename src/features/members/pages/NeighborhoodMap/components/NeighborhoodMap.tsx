@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 // Libs
 import { theme, useMediaQuery } from 'bp-kit';
 // Local
-import { formatPercent } from '../../../../../domain/neighborhoods';
+import { formatPercent } from '../../../../../shared/domain/neighborhoods';
 import { bubbleIcon } from '../../../model/bubbleIcon';
 import {
   CHURCH_NAME,

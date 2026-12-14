@@ -1,12 +1,12 @@
 // Libs
 import { renderHook, waitFor } from '@testing-library/react';
 // Local
-import { MemberRecord } from '../../../src/domain/memberRecords';
+import { MemberRecord } from '../../../src/shared/domain/memberRecords';
 import { saveRecord } from '../../../src/features/memberRecord';
-import { clearQueries, useQuery } from '../../../src/lib/queryCache';
-import { queryKeys } from '../../../src/lib/queryKeys';
+import { clearQueries, useQuery } from '../../../src/shared/lib/queryCache';
+import { queryKeys } from '../../../src/shared/lib/queryKeys';
 
-vi.mock('../../../src/repositories/memberRecords', () => ({ saveMemberRecord: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../../src/shared/repositories/memberRecords', () => ({ saveMemberRecord: vi.fn().mockResolvedValue(undefined) }));
 
 const record: MemberRecord = {
   name: 'Ana',

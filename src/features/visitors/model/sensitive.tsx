@@ -1,14 +1,14 @@
 // Libs
 import { maskPhone } from 'bp-kit';
 // Local
-import { LessonMakeup } from '../../../domain/lessonMakeups';
-import { MEMBERSHIP_ANSWER_LABELS, WANTS_SMALL_GROUP_LABELS, toEntryType } from '../../../types/church';
+import { LessonMakeup } from '../../../shared/domain/lessonMakeups';
+import { MEMBERSHIP_ANSWER_LABELS, WANTS_SMALL_GROUP_LABELS, toEntryType } from '../../../shared/types/church';
 import { MEMBER_RECORD_SECTIONS, RecordSection, displayValue } from '../../memberRecord';
-import { MemberProfile, MemberRecord } from '../../../domain/memberRecords';
-import { PersonSensitive } from '../../../domain/personSensitive';
+import { MemberProfile, MemberRecord } from '../../../shared/domain/memberRecords';
+import { PersonSensitive } from '../../../shared/domain/personSensitive';
 import { SERVE_STEP_TITLE } from '../../membershipForm';
-import { YES_NO_LABELS } from '../../../domain/text';
-import { communityDeclines } from '../../../domain/membership';
+import { YES_NO_LABELS } from '../../../shared/domain/text';
+import { communityDeclines } from '../../../shared/domain/membership';
 import { InfoEntry, InfoSection, Person } from './types';
 import { BAPTISM_FIELDS, NOT_ASKED_ON_FORM, NO_ANSWER } from './constants';
 

@@ -2,10 +2,10 @@
 import { isCompletePhone, isValidCpf, onlyDigits, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
-import { todayKey } from '../../../domain/dates';
-import { PROFESSIONS } from '../../../domain/memberRecords';
-import { BAPTISM_CHURCH } from '../../../domain/signupAnswers';
-import { choice, isEmail } from '../../../lib/validation';
+import { todayKey } from '../../../shared/domain/dates';
+import { PROFESSIONS } from '../../../shared/domain/memberRecords';
+import { BAPTISM_CHURCH } from '../../../shared/domain/signupAnswers';
+import { choice, isEmail } from '../../../shared/lib/validation';
 
 const required = (what: string) => z.string().refine((value) => value.trim() !== '', text.validation.required(what));
 

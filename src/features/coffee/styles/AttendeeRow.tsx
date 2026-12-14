@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { TonePill } from '../../../components/StatusPill';
+import { TonePill } from '../../../shared/components/StatusPill';
 
 export const PersonLink = styled.button`
   flex: 1;

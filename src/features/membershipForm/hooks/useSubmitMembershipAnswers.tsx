@@ -1,8 +1,8 @@
 // React
 import { useState } from 'react';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
-import { MembershipFormAnswers } from '../../../domain/publicMembership';
+import { errorMessage } from '../../../shared/lib/queryCache';
+import { MembershipFormAnswers } from '../../../shared/domain/publicMembership';
 import { uploadChosenPhoto } from '../../memberPhoto';
 import { toMembershipFormAnswers } from '../model/answers';
 import { MembershipFormValues } from '../model/types';

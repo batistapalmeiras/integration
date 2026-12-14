@@ -30,16 +30,16 @@ import {
   UsersRound,
 } from 'lucide-react';
 // Components
-import { Avatar } from '../../components/Avatar';
-import { IconBadge } from '../../components/MenuOptions';
-import { PageHeader } from '../../components/PageHeader';
-import { TonePill } from '../../components/StatusPill';
+import { Avatar } from '../../shared/components/Avatar';
+import { IconBadge } from '../../shared/components/MenuOptions';
+import { PageHeader } from '../../shared/components/PageHeader';
+import { TonePill } from '../../shared/components/StatusPill';
 // Local
-import { errorMessage } from '../../lib/queryCache';
+import { errorMessage } from '../../shared/lib/queryCache';
 import { useRole } from '../access';
 import { profilePath } from '../../routes/paths';
-import { assignableRoles, canChangeRole, VolunteerRow  } from '../../domain/volunteers';
-import { groupRolesByModule, ROLE_LABELS, SystemModule, UserRole } from '../../types/enums';
+import { assignableRoles, canChangeRole, VolunteerRow  } from '../../shared/domain/volunteers';
+import { groupRolesByModule, ROLE_LABELS, SystemModule, UserRole } from '../../shared/types/enums';
 import { AddVolunteerModal } from './components/AddVolunteerModal';
 import { DraggableVolunteer, RoleBoard, RoleDropZone } from './components/RoleBoard';
 import { useBoard } from './hooks/useBoard';

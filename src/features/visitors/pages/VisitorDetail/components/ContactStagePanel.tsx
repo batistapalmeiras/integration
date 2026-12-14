@@ -5,7 +5,7 @@ import { Button, InfoBox, maskPhone } from 'bp-kit';
 import { MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 // Local
-import { initialContactMessage } from '../../../../../domain/whatsapp';
+import { initialContactMessage } from '../../../../../shared/domain/whatsapp';
 import { AppRoute } from '../../../../../routes/paths';
 import { Person } from '../../../model/types';
 import { ContactAttemptFormValues } from '../../../model/schemas';

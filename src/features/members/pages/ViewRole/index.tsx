@@ -4,7 +4,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuthCtx } from 'bp-kit';
 // Local
 import { AppRoute } from '../../../../routes/paths';
-import { UserRole } from '../../../../types/enums';
+import { UserRole } from '../../../../shared/types/enums';
 import { ViewRoleForm } from './components/ViewRoleForm';
 
 export function ViewRolePage() {

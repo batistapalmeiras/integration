@@ -1,8 +1,8 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { MEMBER_PHOTO_SIZE, SQUARE_PHOTO_RADIUS } from '../../../components/MemberPhoto';
-import { WideContent } from '../../../components/PageColumns';
+import { MEMBER_PHOTO_SIZE, SQUARE_PHOTO_RADIUS } from '../../../shared/components/MemberPhoto';
+import { WideContent } from '../../../shared/components/PageColumns';
 
 const StatusRow = styled.div`
   display: flex;

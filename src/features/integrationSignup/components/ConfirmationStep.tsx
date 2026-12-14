@@ -2,8 +2,8 @@
 import { InfoBox, Typography } from 'bp-kit';
 import { CheckCircle2 } from 'lucide-react';
 // Local
-import { formatDate } from '../../../domain/dates';
-import { CohortSchedule } from '../../../domain/publicClasses';
+import { formatDate } from '../../../shared/domain/dates';
+import { CohortSchedule } from '../../../shared/domain/publicClasses';
 import { ConfirmationList, StepStack } from '../styles';
 
 interface IConfirmationStepProps {

@@ -4,11 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { Empty, Skeleton, text } from 'bp-kit';
 import { Plus } from 'lucide-react';
 // Components
-import { AddButton } from '../../../../components/AddButton';
-import { SwitcherActionRow } from '../../../../components/ArrowSwitcher';
-import { OptionsMenuButton, ScheduleMenu } from '../../../../components/OptionsMenu';
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
+import { AddButton } from '../../../../shared/components/AddButton';
+import { SwitcherActionRow } from '../../../../shared/components/ArrowSwitcher';
+import { OptionsMenuButton, ScheduleMenu } from '../../../../shared/components/OptionsMenu';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
 // Local
 import { AppRoute } from '../../../../routes/paths';
 import { CohortSwitcher } from '../../components/CohortSwitcher';

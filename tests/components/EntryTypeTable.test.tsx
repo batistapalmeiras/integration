@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { EntryTypeTable } from '../../src/components/EntryTypeTable';
+import { EntryTypeTable } from '../../src/shared/components/EntryTypeTable';
 import { renderScreen } from '../support/render';
 
 const rows = [

@@ -1,7 +1,7 @@
 // Libs
 import { renderHook, waitFor } from '@testing-library/react';
 // Local
-import { clearQueries, fetchQuery, invalidateQueries, setQueryData, useQuery } from '../../src/lib/queryCache';
+import { clearQueries, fetchQuery, invalidateQueries, setQueryData, useQuery } from '../../src/shared/lib/queryCache';
 
 describe('queryCache', () => {
   afterEach(() => clearQueries());

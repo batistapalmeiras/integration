@@ -1,10 +1,10 @@
 // Local
-import { formatDate } from '../../../domain/dates';
+import { formatDate } from '../../../shared/domain/dates';
 import {
   closeCohort as closeCohortRow,
   createCohort as createCohortWithLessons,
   updateLessonDates as saveLessonDates,
-} from '../../../repositories/classesRoster';
+} from '../../../shared/repositories/classesRoster';
 import { MAX_COHORTS } from '../model/constants';
 import { weeklyLessonDates } from '../model/lessonDates';
 import { CohortBoardState } from './useBoard';

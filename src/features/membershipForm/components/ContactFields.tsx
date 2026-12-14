@@ -3,7 +3,7 @@ import { Control } from 'react-hook-form';
 // Libs
 import { text, TextInput } from 'bp-kit';
 // Local
-import { PHONE_PLACEHOLDER } from '../../../domain/text';
+import { PHONE_PLACEHOLDER } from '../../../shared/domain/text';
 import { MembershipFormValues, PhoneField } from '../model/types';
 
 interface IContactFieldsProps {

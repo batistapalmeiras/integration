@@ -1,6 +1,6 @@
 // Local
-import { toOptions } from '../../../domain/text';
-import { EntryType, WANTS_SMALL_GROUP_LABELS } from '../../../types/church';
+import { toOptions } from '../../../shared/domain/text';
+import { EntryType, WANTS_SMALL_GROUP_LABELS } from '../../../shared/types/church';
 import { buildEntryTypeOptions } from './options';
 import { LastChurchPrompt, MembershipFormValues } from './types';
 

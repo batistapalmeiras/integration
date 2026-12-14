@@ -1,5 +1,5 @@
 // Local
-import { PhotoFrame } from '../../../lib/photoFrame';
+import { PhotoFrame } from '../../../shared/lib/photoFrame';
 
 export interface PickedPhoto {
   url: string;

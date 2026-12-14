@@ -1,5 +1,5 @@
 // Local
-import { storedValue } from '../../../lib/storage';
+import { storedValue } from '../../../shared/lib/storage';
 import { MembershipFlowProgress } from '../components/MembershipFormFlow';
 import { SignupPhase } from '../model/types';
 

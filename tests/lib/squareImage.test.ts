@@ -1,5 +1,5 @@
 // Local
-import { centerSquare, fitInside } from '../../src/lib/squareImage';
+import { centerSquare, fitInside } from '../../src/shared/lib/squareImage';
 
 describe('centerSquare', () => {
   it('keeps the middle of a landscape photo', () => {

@@ -1,5 +1,5 @@
 // Local
-import { isDirectSignup } from '../../../domain/origin';
+import { isDirectSignup } from '../../../shared/domain/origin';
 import { DetailAccess, DetailTab, Person } from './types';
 import { INTEGRATION_REACHED, MEMBERSHIP_REACHED } from './constants';
 

@@ -1,10 +1,10 @@
 // Libs
 import { LucideIcon } from 'lucide-react';
 // Components
-import { InfoLine } from '../../../../../components/InfoLine';
-import { TonePill } from '../../../../../components/StatusPill';
+import { InfoLine } from '../../../../../shared/components/InfoLine';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
-import { PersonInGroup } from '../../../../../domain/communityGroups';
+import { PersonInGroup } from '../../../../../shared/domain/communityGroups';
 import { LeaderList } from '../styles/RolePeople';
 
 interface IRolePeopleProps {

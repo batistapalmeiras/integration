@@ -1,7 +1,7 @@
 // Libs
 import { formatCPF } from 'bp-kit';
 // Local
-import { MemberUpdateAnswers, SavedMemberData } from '../../../domain/memberUpdate';
+import { MemberUpdateAnswers, SavedMemberData } from '../../../shared/domain/memberUpdate';
 import { EMPTY_MEMBERSHIP_FORM, MembershipFormValues } from '../../membershipForm';
 
 export function prefilledValues(cpf: string, saved: SavedMemberData): MembershipFormValues {

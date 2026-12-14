@@ -1,8 +1,8 @@
 // Local
-import { COUNTED_MEMBERSHIP_STATUSES } from '../../../domain/memberRecords';
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { listMemberRows } from '../../../repositories/memberRecords';
+import { COUNTED_MEMBERSHIP_STATUSES } from '../../../shared/domain/memberRecords';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { listMemberRows } from '../../../shared/repositories/memberRecords';
 
 export function useMembersTotal() {
   const { data, loading } = useQuery(queryKeys.members, listMemberRows);

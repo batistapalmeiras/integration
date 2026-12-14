@@ -6,21 +6,21 @@ import userEvent from '@testing-library/user-event';
 // Local
 import { NeighborhoodMapPage } from '../../../src/features/members/pages/NeighborhoodMap';
 import { membersPath } from '../../../src/routes/membersPath';
-import { listMemberAddresses } from '../../../src/repositories/neighborhoods';
+import { listMemberAddresses } from '../../../src/shared/repositories/neighborhoods';
 import { AppRoute } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 const googleMaps = vi.hoisted(() => ({ key: undefined as string | undefined }));
 
-vi.mock('../../../src/lib/googleMaps', () => ({
+vi.mock('../../../src/shared/lib/googleMaps', () => ({
   get GOOGLE_MAPS_API_KEY() {
     return googleMaps.key;
   },
   loadGoogleMaps: vi.fn(() => new Promise(() => undefined)),
 }));
 
-vi.mock('../../../src/repositories/neighborhoods', () => ({
+vi.mock('../../../src/shared/repositories/neighborhoods', () => ({
   listMemberAddresses: vi.fn(),
 }));
 

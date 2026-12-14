@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { Button, ModalActions, ModalTitle, Typography, useToast } from 'bp-kit';
 import { ArrowRightLeft, Check, UserMinus } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../../../components/ConfirmDialog';
+import { ConfirmDialog } from '../../../../../shared/components/ConfirmDialog';
 // Local
-import { CONSOLIDATION_KIND_LABELS, ConsolidationAnswer, ConsolidationItem } from '../../../../../domain/consolidation';
-import { formatTimestampDate } from '../../../../../domain/dates';
-import { errorMessage } from '../../../../../lib/queryCache';
+import { CONSOLIDATION_KIND_LABELS, ConsolidationAnswer, ConsolidationItem } from '../../../../../shared/domain/consolidation';
+import { formatTimestampDate } from '../../../../../shared/domain/dates';
+import { errorMessage } from '../../../../../shared/lib/queryCache';
 import { CurrentTag, TargetList, TargetOption } from '../styles/AnswerModal';
-import { useMinistries, useSmallGroups } from '../../../../../queries/reference';
+import { useMinistries, useSmallGroups } from '../../../../../shared/queries/reference';
 import { useAnswerActions } from '../../../hooks/useAnswerActions';
 
 type Step = 'choose' | 'redirect' | 'remove';

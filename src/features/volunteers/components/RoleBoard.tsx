@@ -13,9 +13,9 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 // Local
-import { UserRole } from '../../../types/enums';
+import { UserRole } from '../../../shared/types/enums';
 import { DragChip, DropZone } from '../styles/RoleBoard';
-import { VolunteerRow } from '../../../domain/volunteers';
+import { VolunteerRow } from '../../../shared/domain/volunteers';
 
 const LONG_PRESS_MS = 250;
 const DRAG_DISTANCE_PX = 8;

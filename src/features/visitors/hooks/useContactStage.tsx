@@ -1,10 +1,10 @@
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { setQueryData, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { useHasUpcomingCoffeeEvent } from '../../../queries/reference';
-import { fetchLastContactAttempt } from '../../../repositories/people';
+import { setQueryData, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { useHasUpcomingCoffeeEvent } from '../../../shared/queries/reference';
+import { fetchLastContactAttempt } from '../../../shared/repositories/people';
 import { CONTACT_PANEL_STAGES, CONTACT_STAGES } from '../model/constants';
 import { ContactAttemptRecord, ContactResult, PersonStatus } from '../model/types';
 import { editLastContactAttempt as editLastContactAttemptUseCase } from '../services/editLastContactAttempt';

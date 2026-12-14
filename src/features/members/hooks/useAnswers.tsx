@@ -1,6 +1,6 @@
 // Local
-import { isFromIntegration } from '../../../domain/origin';
-import { usePersonRecords, useMemberPage } from '../../../queries/person';
+import { isFromIntegration } from '../../../shared/domain/origin';
+import { usePersonRecords, useMemberPage } from '../../../shared/queries/person';
 import { integrationStoryEntries, interestEntries } from '../../visitors';
 import { churchLifeEntries, hasAnswers } from '../model/answers';
 

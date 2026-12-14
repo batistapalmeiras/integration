@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom';
 import { cleanup } from '@testing-library/react';
 // Local
-import { clearQueries } from '../src/lib/queryCache';
+import { clearQueries } from '../src/shared/lib/queryCache';
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

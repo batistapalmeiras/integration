@@ -1,8 +1,8 @@
 // Local
-import { MemberAddress, MemberRecord } from '../../../domain/memberRecords';
-import { invalidateQueries, markPipelineStale } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { saveMemberAddress, saveMemberRecord } from '../../../repositories/memberRecords';
+import { MemberAddress, MemberRecord } from '../../../shared/domain/memberRecords';
+import { invalidateQueries, markPipelineStale } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { saveMemberAddress, saveMemberRecord } from '../../../shared/repositories/memberRecords';
 
 export async function saveRecord(personId: string, record: MemberRecord): Promise<void> {
   await saveMemberRecord(personId, record);

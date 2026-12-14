@@ -2,7 +2,7 @@
 import { areaItems, NAV_ITEMS, navAreasFor } from '../../src/routes/navigation';
 import { AppRoute } from '../../src/routes/paths';
 import { canAccess } from '../../src/routes/table';
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 
 const ROLES = Object.values(UserRole).filter((role) => role !== UserRole.Developer);
 const ID = '5f3c2b1a-9d8e-4f7a-b6c5-1234567890ab';

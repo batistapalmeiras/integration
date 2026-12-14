@@ -5,7 +5,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MultiSelect } from 'bp-kit';
 // Local
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
 const MINISTRIES = ['60+', 'Café Integração', 'Cobertura', 'Louvor'].map((name) => ({ value: name, label: name }));

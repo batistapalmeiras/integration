@@ -1,5 +1,5 @@
 // Local
-import { usePublicMinistryNames, usePublicSmallGroups } from '../../../queries/public';
+import { usePublicMinistryNames, usePublicSmallGroups } from '../../../shared/queries/public';
 import { ministryOptions } from '../model/groups';
 
 export function usePublicGroups() {

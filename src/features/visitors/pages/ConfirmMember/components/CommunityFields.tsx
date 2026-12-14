@@ -2,10 +2,10 @@
 import { MultiSelect } from 'bp-kit';
 import { Control, Controller } from 'react-hook-form';
 // Local
-import { GroupOption } from '../../../../../domain/communityGroups';
-import { CommunityDeclines } from '../../../../../domain/membership';
+import { GroupOption } from '../../../../../shared/domain/communityGroups';
+import { CommunityDeclines } from '../../../../../shared/domain/membership';
 import { Hint } from '../../../components/Hint';
-import { FieldStack } from '../../../../../components/FormLayout';
+import { FieldStack } from '../../../../../shared/components/FormLayout';
 import { CommunityFormValues } from '../../../model/schemas';
 
 interface ICommunityFieldsProps {

@@ -5,9 +5,9 @@ import { Control, Controller, useController, useForm } from 'react-hook-form';
 import { IconButton, LinkButton, Select } from 'bp-kit';
 import { Plus, Trash2 } from 'lucide-react';
 // Components
-import { WideField } from '../../../components/FormLayout';
-import { MemberPhoto } from '../../../components/MemberPhoto';
-import { ItemRow, ItemRows, ItemStack } from '../../../components/Panel';
+import { WideField } from '../../../shared/components/FormLayout';
+import { MemberPhoto } from '../../../shared/components/MemberPhoto';
+import { ItemRow, ItemRows, ItemStack } from '../../../shared/components/Panel';
 // Local
 import {
   availableRelations,
@@ -18,11 +18,11 @@ import {
   Relative,
   relationLabel,
   relationRank,
-} from '../../../domain/family';
-import { byName } from '../../../domain/text';
-import { useRelativePhotoUrls } from '../../../queries/memberPhotos';
-import { useFamilyTraits } from '../../../queries/person';
-import { useMemberNames } from '../../../queries/reference';
+} from '../../../shared/domain/family';
+import { byName } from '../../../shared/domain/text';
+import { useRelativePhotoUrls } from '../../../shared/queries/memberPhotos';
+import { useFamilyTraits } from '../../../shared/queries/person';
+import { useMemberNames } from '../../../shared/queries/reference';
 import { useSuggestions } from '../hooks/useSuggestions';
 import { FamilyFormValues, FamilyLinkValue } from '../model/types';
 import { AddLink, RowPerson, SuggestingHint } from '../styles/FamilyFields';

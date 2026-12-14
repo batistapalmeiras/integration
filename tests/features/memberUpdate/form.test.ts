@@ -1,5 +1,5 @@
 // Local
-import { SavedMemberData } from '../../../src/domain/memberUpdate';
+import { SavedMemberData } from '../../../src/shared/domain/memberUpdate';
 import { EMPTY_MEMBERSHIP_FORM } from '../../../src/features/membershipForm';
 import { prefilledValues, toUpdateAnswers } from '../../../src/features/memberUpdate/model/form';
 

@@ -5,19 +5,19 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { Empty, Skeleton, text, useModal } from 'bp-kit';
 // Components
-import { CountLink, CountRow } from '../../../../components/CountRow';
-import { PageHeader } from '../../../../components/PageHeader';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { TonePill } from '../../../../components/StatusPill';
+import { CountLink, CountRow } from '../../../../shared/components/CountRow';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { TonePill } from '../../../../shared/components/StatusPill';
 // Local
 import {
   CONSOLIDATION_STATE_LABELS,
   ConsolidationItem,
   ConsolidationKind,
   overdueFirst,
-} from '../../../../domain/consolidation';
-import { formatTimestampDate } from '../../../../domain/dates';
-import { useConsolidationQueue } from '../../../../queries/consolidations';
+} from '../../../../shared/domain/consolidation';
+import { formatTimestampDate } from '../../../../shared/domain/dates';
+import { useConsolidationQueue } from '../../../../shared/queries/consolidations';
 import { AppRoute } from '../../../../routes/paths';
 import { KindTabs } from '../../components/KindTabs';
 import { ConsolidationRows } from '../../components/ConsolidationRows';

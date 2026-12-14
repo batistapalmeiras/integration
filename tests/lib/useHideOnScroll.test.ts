@@ -1,7 +1,7 @@
 // Libs
 import { act, renderHook } from '@testing-library/react';
 // Local
-import { useHideOnScroll } from '../../src/lib/useHideOnScroll';
+import { useHideOnScroll } from '../../src/shared/lib/useHideOnScroll';
 
 const scrollTo = async (y: number) => {
   Object.defineProperty(window, 'scrollY', { configurable: true, value: y });

@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { useAuthCtx, useToast } from 'bp-kit';
 // Local
-import { errorMessage, invalidateQueries, markPipelineStale } from '../../../../../../lib/queryCache';
-import { queryKeys } from '../../../../../../lib/queryKeys';
+import { errorMessage, invalidateQueries, markPipelineStale } from '../../../../../../shared/lib/queryCache';
+import { queryKeys } from '../../../../../../shared/lib/queryKeys';
 import { AppRoute } from '../../../../../../routes/paths';
 import { useCreateVisitor } from '../../../../hooks/useCreateVisitor';
 import { useExistingPersonByPhone } from '../../../../hooks/useExistingPersonByPhone';

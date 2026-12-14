@@ -1,8 +1,8 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { EndActions } from '../../../../../components/FormLayout';
-import { SideColumn } from '../../../../../components/PageColumns';
+import { EndActions } from '../../../../../shared/components/FormLayout';
+import { SideColumn } from '../../../../../shared/components/PageColumns';
 
 export const Actions = styled(EndActions)`
   padding-top: ${({ theme }) => theme.spacing.lg};

@@ -1,16 +1,16 @@
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { CoffeeBoard, CoffeePresence, STATUS_AFTER_PRESENCE } from '../../../domain/cafeSchedule';
-import { setQueryData } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
+import { CoffeeBoard, CoffeePresence, STATUS_AFTER_PRESENCE } from '../../../shared/domain/cafeSchedule';
+import { setQueryData } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
 import {
   markCoffeeAttended,
   markCoffeeAttendedAfterMiss,
   markCoffeeCanceled,
   markCoffeeNotAttended,
   unmarkCoffeePresence,
-} from '../../../repositories/cafeSchedule';
+} from '../../../shared/repositories/cafeSchedule';
 import { PresenceChoice, AttendeeRow  } from '../model/types';
 import { CoffeeBoardState } from './useBoard';
 

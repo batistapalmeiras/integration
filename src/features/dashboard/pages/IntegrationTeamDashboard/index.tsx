@@ -1,6 +1,6 @@
 // Local
 import { NAV_ITEMS } from '../../../../routes/navigation';
-import { STATUS_META } from '../../../../types/person';
+import { STATUS_META } from '../../../../shared/types/person';
 import { AgendaPanel } from '../../components/AgendaPanel';
 import { DashboardShell } from '../../components/DashboardShell';
 import { HighlightCards } from '../../components/HighlightCards';

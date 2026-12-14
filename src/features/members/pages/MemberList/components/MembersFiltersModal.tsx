@@ -3,20 +3,20 @@ import { useState } from 'react';
 // Libs
 import { ChipGroup, MultiSelect, SegmentedControl } from 'bp-kit';
 // Components
-import { FilterGroup, FiltersSheet } from '../../../../../components/FiltersSheet';
-import { SwitchRow } from '../../../../../components/SwitchRow';
+import { FilterGroup, FiltersSheet } from '../../../../../shared/components/FiltersSheet';
+import { SwitchRow } from '../../../../../shared/components/SwitchRow';
 // Local
-import { AGE_GROUPS, AGE_GROUP_NAMES, ageGroupLabel } from '../../../../../domain/ageGroups';
-import { MEMBER_GROUPING_LABELS, MemberGrouping } from '../../../../../domain/couples';
+import { AGE_GROUPS, AGE_GROUP_NAMES, ageGroupLabel } from '../../../../../shared/domain/ageGroups';
+import { MEMBER_GROUPING_LABELS, MemberGrouping } from '../../../../../shared/domain/couples';
 import {
   COUPLE_FLAG_FILTER_HINTS,
   MEMBER_FLAG_FILTER_HINTS,
   MEMBER_FLAG_LABELS,
   MEMBER_FLAGS,
   MemberFlag,
-} from '../../../../../domain/memberFlags';
-import { MISSING_COMMUNITY_LABELS } from '../../../../../domain/missingCommunity';
-import { pickKeys } from '../../../../../lib/useListParams';
+} from '../../../../../shared/domain/memberFlags';
+import { MISSING_COMMUNITY_LABELS } from '../../../../../shared/domain/missingCommunity';
+import { pickKeys } from '../../../../../shared/lib/useListParams';
 import { DEFAULT_MEMBER_FILTERS } from '../../../model/constants';
 import { filtersFor, isDefaultMemberFilters } from '../../../model/filters';
 import { MemberFilters } from '../../../model/types';
@@ -26,9 +26,9 @@ import {
   MARITAL_STATUS_LABELS,
   MARITAL_STATUS_OPTIONS,
   MEMBERSHIP_STATUS_LABELS,
-} from '../../../../../domain/memberRecords';
-import { toOptions } from '../../../../../domain/text';
-import { ENTRY_TYPE_LABELS } from '../../../../../types/church';
+} from '../../../../../shared/domain/memberRecords';
+import { toOptions } from '../../../../../shared/domain/text';
+import { ENTRY_TYPE_LABELS } from '../../../../../shared/types/church';
 import { CheckboxFilter } from './CheckboxFilter';
 
 const STATUS_OPTIONS = toOptions(MEMBERSHIP_STATUS_LABELS);

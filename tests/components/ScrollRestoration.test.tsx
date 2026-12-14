@@ -2,7 +2,7 @@
 import { act, render } from '@testing-library/react';
 import { MemoryRouter, NavigateFunction, useNavigate } from 'react-router-dom';
 // Local
-import { ScrollRestoration } from '../../src/components/ScrollRestoration';
+import { ScrollRestoration } from '../../src/shared/components/ScrollRestoration';
 
 describe('ScrollRestoration', () => {
   it('opens a new page at the top and returns to the list where it was', () => {

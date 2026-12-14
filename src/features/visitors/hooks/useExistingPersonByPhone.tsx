@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 // Libs
 import { onlyDigits } from 'bp-kit';
 // Local
-import { findPersonByPhone } from '../../../repositories/people';
+import { findPersonByPhone } from '../../../shared/repositories/people';
 import { Person } from '../model/types';
 
 const MIN_PHONE_DIGITS = 10;

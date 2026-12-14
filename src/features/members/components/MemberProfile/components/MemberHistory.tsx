@@ -1,12 +1,12 @@
 // Components
-import { HistoryCard } from '../../../../../components/History';
+import { HistoryCard } from '../../../../../shared/components/History';
 // Local
-import { isDirectSignup } from '../../../../../domain/origin';
-import { membershipTimeline, visitTimeline } from '../../../../../domain/personTimeline';
-import { sortTimeline } from '../../../../../domain/timeline';
+import { isDirectSignup } from '../../../../../shared/domain/origin';
+import { membershipTimeline, visitTimeline } from '../../../../../shared/domain/personTimeline';
+import { sortTimeline } from '../../../../../shared/domain/timeline';
 import { recordFieldLabel } from '../../../../memberRecord';
-import { useMemberEvents, usePersonHistory, useVisitorEvents } from '../../../../../queries/person';
-import { MemberPage } from '../../../../../domain/memberRecords';
+import { useMemberEvents, usePersonHistory, useVisitorEvents } from '../../../../../shared/queries/person';
+import { MemberPage } from '../../../../../shared/domain/memberRecords';
 
 interface IMemberHistoryProps {
   personId: string;

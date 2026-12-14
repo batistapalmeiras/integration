@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Button, firstNameOf, InfoBox, Typography } from 'bp-kit';
 // Local
-import { lessonsLabel } from '../../../domain/lessonMakeups';
-import { Form } from '../../../components/PublicPage/styles';
+import { lessonsLabel } from '../../../shared/domain/lessonMakeups';
+import { Form } from '../../../shared/components/PublicPage/styles';
 import { AppRoute } from '../../../routes/paths';
-import { MakeupLessons } from '../../../domain/publicClasses';
+import { MakeupLessons } from '../../../shared/domain/publicClasses';
 
 interface IMakeupDoneProps {
   lessons: MakeupLessons;

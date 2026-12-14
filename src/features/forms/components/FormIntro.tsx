@@ -2,7 +2,7 @@
 import { formatCurrency } from 'bp-kit';
 import { CalendarDays, Tag, Users } from 'lucide-react';
 // Local
-import { formatDate } from '../../../domain/dates';
+import { formatDate } from '../../../shared/domain/dates';
 import { Fact, FactRow, IntroText, IntroTitle } from '../styles/FormIntro';
 import { FormDefinition } from '../model/types';
 

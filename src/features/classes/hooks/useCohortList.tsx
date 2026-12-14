@@ -1,7 +1,7 @@
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { listCohortsReport } from '../../../repositories/reports';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { listCohortsReport } from '../../../shared/repositories/reports';
 
 export function useCohortList() {
   const query = useQuery(queryKeys.cohortsReport, listCohortsReport);

@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { Button, Card, RawTextarea } from 'bp-kit';
 import { Send } from 'lucide-react';
 // Local
-import { buildWhatsAppLink } from '../../../../../domain/whatsapp';
+import { buildWhatsAppLink } from '../../../../../shared/domain/whatsapp';
 import { Person } from '../../../model/types';
-import { FormActions } from '../../../../../components/FormLayout';
+import { FormActions } from '../../../../../shared/components/FormLayout';
 
 interface IWhatsAppMessageBoxProps {
   person: Person;

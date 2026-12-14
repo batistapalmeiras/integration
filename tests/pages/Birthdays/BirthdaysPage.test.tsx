@@ -2,14 +2,14 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { todayKey } from '../../../src/domain/dates';
+import { todayKey } from '../../../src/shared/domain/dates';
 import { BirthdaysPage } from '../../../src/features/birthdays';
-import { listMemberBirthdays } from '../../../src/repositories/birthdays';
+import { listMemberBirthdays } from '../../../src/shared/repositories/birthdays';
 import { AppRoute } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/birthdays', () => ({ listMemberBirthdays: vi.fn() }));
+vi.mock('../../../src/shared/repositories/birthdays', () => ({ listMemberBirthdays: vi.fn() }));
 
 const YEAR = todayKey().slice(0, 4);
 const MARCH = `${AppRoute.Birthdays}?month=3`;

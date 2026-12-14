@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { text } from 'bp-kit';
 // Local
-import { UserRole } from '../../../types/enums';
+import { UserRole } from '../../../shared/types/enums';
 
 export const addVolunteerSchema = z.object({
   personId: z.string().min(1, text.validation.selectRequired('o membro')),

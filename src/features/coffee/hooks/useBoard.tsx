@@ -1,13 +1,13 @@
 // React
 import { useMemo } from 'react';
 // Local
-import { countQueuedFrom, currentCoffeeAttendance, selectOpenCoffeeEvents } from '../../../domain/cafeSchedule';
-import { todayKey } from '../../../domain/dates';
-import { datePathFilter } from '../../../lib/pathFilters';
-import { fetchQuery, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { useListParams } from '../../../lib/useListParams';
-import { fetchCoffeeBoard } from '../../../repositories/cafeSchedule';
+import { countQueuedFrom, currentCoffeeAttendance, selectOpenCoffeeEvents } from '../../../shared/domain/cafeSchedule';
+import { todayKey } from '../../../shared/domain/dates';
+import { datePathFilter } from '../../../shared/lib/pathFilters';
+import { fetchQuery, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { useListParams } from '../../../shared/lib/useListParams';
+import { fetchCoffeeBoard } from '../../../shared/repositories/cafeSchedule';
 import { AppRoute } from '../../../routes/paths';
 import { buildAttendees } from '../model/buildAttendees';
 import { MAX_EVENTS } from '../model/constants';

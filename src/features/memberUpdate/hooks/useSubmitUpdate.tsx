@@ -1,5 +1,5 @@
 // Local
-import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
 import { MembershipFormValues } from '../../membershipForm';
 import { toUpdateAnswers } from '../model/form';
 import { submitMemberProfession, submitMemberUpdate } from '../services/memberUpdate';

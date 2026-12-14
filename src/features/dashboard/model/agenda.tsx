@@ -1,8 +1,8 @@
 // Local
-import { CohortProgress } from '../../../domain/classesRoster';
-import { UpcomingLesson } from '../../../domain/cohortSchedule';
-import { todayKey, weekdayLabel } from '../../../domain/dates';
-import { plural } from '../../../domain/text';
+import { CohortProgress } from '../../../shared/domain/classesRoster';
+import { UpcomingLesson } from '../../../shared/domain/cohortSchedule';
+import { todayKey, weekdayLabel } from '../../../shared/domain/dates';
+import { plural } from '../../../shared/domain/text';
 import { AgendaEntry, UpcomingCoffee, UpcomingCohort } from './types';
 
 function dayLabel(date: string): string {

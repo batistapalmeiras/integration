@@ -1,9 +1,9 @@
 // React
 import { useState } from 'react';
 // Components
-import { PublicPage } from '../../components/PublicPage';
+import { PublicPage } from '../../shared/components/PublicPage';
 // Local
-import { SavedMemberData } from '../../domain/memberUpdate';
+import { SavedMemberData } from '../../shared/domain/memberUpdate';
 import { AlreadyUpdated } from './components/AlreadyUpdated';
 import { CpfStep } from './components/CpfStep';
 import { UpdateDone } from './components/UpdateDone';

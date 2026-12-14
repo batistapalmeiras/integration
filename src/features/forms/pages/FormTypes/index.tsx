@@ -5,9 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, IconButton, useModal } from 'bp-kit';
 import { Plus, Trash2 } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../../components/ConfirmDialog';
-import { PageHeader } from '../../../../components/PageHeader';
-import { TonePill } from '../../../../components/StatusPill';
+import { ConfirmDialog } from '../../../../shared/components/ConfirmDialog';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { TonePill } from '../../../../shared/components/StatusPill';
 // Local
 import { AppRoute, formTypePath } from '../../../../routes/paths';
 import { formsUsingType } from '../../model/forms';

@@ -6,13 +6,13 @@ import { maskPhone } from 'bp-kit';
 import { z } from 'zod';
 // Local
 import { MembershipIntro, MembershipStartButton } from '../../..';
-import { Form } from '../../../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../../../components/PublicPage/TeamContactError';
-import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../../../components/PublicPage/VisitorPhoneField';
-import { useAsyncAction } from '../../../../../lib/useAsyncAction';
-import { completePhone } from '../../../../../lib/validation';
+import { Form } from '../../../../../shared/components/PublicPage/styles';
+import { TeamContactError } from '../../../../../shared/components/PublicPage/TeamContactError';
+import { NotYouLink, useKnownVisitor, VisitorPhoneField } from '../../../../../shared/components/PublicPage/VisitorPhoneField';
+import { useAsyncAction } from '../../../../../shared/lib/useAsyncAction';
+import { completePhone } from '../../../../../shared/lib/validation';
 import { checkMembershipInterestPhone } from '../../../services/publicMembership';
-import { MembershipInterestCheck } from '../../../../../domain/publicMembership';
+import { MembershipInterestCheck } from '../../../../../shared/domain/publicMembership';
 
 const identificationSchema = z.object({ phone: completePhone });
 

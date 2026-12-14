@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { HistoryCard } from '../../src/components/History';
+import { HistoryCard } from '../../src/shared/components/History';
 import { renderScreen } from '../support/render';
 
 const entry = (day: number, label: string, actor: string | null = null) => ({

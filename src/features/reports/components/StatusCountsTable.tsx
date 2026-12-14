@@ -1,8 +1,8 @@
 // Libs
 import { Skeleton, text } from 'bp-kit';
 // Local
-import { Table, TableWrapper, Td, Th } from '../../../components/Table';
-import { STATUS_META } from '../../../types/person';
+import { Table, TableWrapper, Td, Th } from '../../../shared/components/Table';
+import { STATUS_META } from '../../../shared/types/person';
 import { useStatusCounts } from '../hooks/useStatusCounts';
 import { SummaryLabel, SummaryStat, SummaryStrip, SummaryValue } from '../styles/StatusCountsTable';
 

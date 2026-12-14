@@ -4,11 +4,11 @@ import { ReactNode } from 'react';
 import { useAuthCtx } from 'bp-kit';
 import { KeyRound } from 'lucide-react';
 // Components
-import { SectionItem, SectionShell } from '../../../components/SectionShell';
+import { SectionItem, SectionShell } from '../../../shared/components/SectionShell';
 // Local
 import { personItems, profileSections } from '../../access';
 import { profilePath } from '../../../routes/paths';
-import { hasRole, MEMBER_RECORD_ROLES } from '../../../types/enums';
+import { hasRole, MEMBER_RECORD_ROLES } from '../../../shared/types/enums';
 
 interface IProfileShellProps {
   viewing?: string;

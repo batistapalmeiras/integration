@@ -1,14 +1,14 @@
 // Local
-import { CommunityGroup, PersonInGroup } from '../../../domain/communityGroups';
-import { errorMessage, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { useGroupConsolidations } from '../../../queries/consolidations';
+import { CommunityGroup, PersonInGroup } from '../../../shared/domain/communityGroups';
+import { errorMessage, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { useGroupConsolidations } from '../../../shared/queries/consolidations';
 import {
   getMinistry,
   getSmallGroup,
   listPeopleInMinistry,
   listPeopleInSmallGroup,
-} from '../../../repositories/communityGroups';
+} from '../../../shared/repositories/communityGroups';
 import { GroupType, refreshGroupLists } from './useGroupList';
 
 export type GroupRouteType = 'ministerios' | 'pgs';

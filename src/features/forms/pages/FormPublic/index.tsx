@@ -4,9 +4,9 @@ import { useParams } from 'react-router-dom';
 // Libs
 import { formatCPF, maskPhone, Typography } from 'bp-kit';
 // Components
-import { PublicPage } from '../../../../components/PublicPage';
+import { PublicPage } from '../../../../shared/components/PublicPage';
 // Local
-import { formatDate, todayKey } from '../../../../domain/dates';
+import { formatDate, todayKey } from '../../../../shared/domain/dates';
 import { FormIntro } from '../../components/FormIntro';
 import { formStatus } from '../../model/forms';
 import { responsesOf, waitlistPosition } from '../../model/responses';

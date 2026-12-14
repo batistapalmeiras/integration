@@ -1,7 +1,7 @@
 // Libs
 import { act, renderHook } from '@testing-library/react';
 // Local
-import { useAsyncAction } from '../../src/lib/useAsyncAction';
+import { useAsyncAction } from '../../src/shared/lib/useAsyncAction';
 
 describe('useAsyncAction', () => {
   it('returns the result and clears the running state', async () => {

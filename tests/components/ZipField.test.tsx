@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { ZipField } from '../../src/components/ZipField';
+import { ZipField } from '../../src/shared/components/ZipField';
 import { renderScreen } from '../support/render';
 
 function Harness({ onAddress, initial = '' }: { onAddress: (address: unknown) => void; initial?: string }) {

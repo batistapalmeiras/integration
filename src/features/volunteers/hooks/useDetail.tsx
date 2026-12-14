@@ -1,8 +1,8 @@
 // Local
-import { invalidateQueries, setQueryData, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { UserRole } from '../../../types/enums';
-import { deleteVolunteer, getVolunteer, updateVolunteerRole } from '../../../repositories/volunteers';
+import { invalidateQueries, setQueryData, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { UserRole } from '../../../shared/types/enums';
+import { deleteVolunteer, getVolunteer, updateVolunteerRole } from '../../../shared/repositories/volunteers';
 
 export function useDetail(id: string) {
   const query = useQuery(queryKeys.volunteer(id), () => getVolunteer(id), { enabled: !!id });

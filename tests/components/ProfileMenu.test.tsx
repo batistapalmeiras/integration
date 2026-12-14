@@ -4,9 +4,9 @@ import { useLocation } from 'react-router-dom';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { ProfileMenu } from '../../src/components/ProfileMenu';
+import { ProfileMenu } from '../../src/shared/components/ProfileMenu';
 import { AppRoute, profilePath } from '../../src/routes/paths';
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
 function Where() {
@@ -51,7 +51,7 @@ describe('profile menu on desktop', () => {
     expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
       'Meus dados',
       'Segurança',
-      'Visão dos módulos',
+      'Módulos',
     ]);
   });
 

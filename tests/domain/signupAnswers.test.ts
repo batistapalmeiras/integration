@@ -4,7 +4,7 @@ import {
   maritalStatusAnswer,
   readBaptismAnswer,
   readMaritalStatusAnswer,
-} from '../../src/domain/signupAnswers';
+} from '../../src/shared/domain/signupAnswers';
 
 describe('baptism answer', () => {
   it('reads back what the signup wrote', () => {

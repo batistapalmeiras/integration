@@ -2,8 +2,8 @@
 import { isCompletePhone, isValidCpf, text } from 'bp-kit';
 import { z } from 'zod';
 // Local
-import { MemberRecord, Profession, toProfession } from '../../../domain/memberRecords';
-import { optionalEmail } from '../../../lib/validation';
+import { MemberRecord, Profession, toProfession } from '../../../shared/domain/memberRecords';
+import { optionalEmail } from '../../../shared/lib/validation';
 
 const optional = z.string();
 

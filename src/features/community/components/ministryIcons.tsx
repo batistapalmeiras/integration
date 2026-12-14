@@ -20,7 +20,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 // Local
-import { foldText } from '../../../domain/text';
+import { foldText } from '../../../shared/domain/text';
 
 const MINISTRY_ICONS: [keyword: string, icon: LucideIcon][] = [
   ['louvor', Music],

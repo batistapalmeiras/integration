@@ -1,7 +1,7 @@
 // Local
 import { useRole } from '../../access';
-import { usePersonMakeups } from '../../../queries/person';
-import { hasRole, LEADERSHIP_ROLES, TEACHING_ROLES } from '../../../types/enums';
+import { usePersonMakeups } from '../../../shared/queries/person';
+import { hasRole, LEADERSHIP_ROLES, TEACHING_ROLES } from '../../../shared/types/enums';
 import { detailTabs } from '../model/details';
 import { Person } from '../model/types';
 

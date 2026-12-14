@@ -4,13 +4,13 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 // Libs
 import { AuthProvider, Skeleton } from 'bp-kit';
 // Components
-import { Layout } from '../components/Layout';
-import { PasswordGate } from '../components/PasswordGate';
-import { QueryCacheReset } from '../components/QueryCacheReset';
-import { ScrollRestoration } from '../components/ScrollRestoration';
+import { Layout } from '../shared/components/Layout';
+import { PasswordGate } from '../shared/components/PasswordGate';
+import { QueryCacheReset } from '../shared/components/QueryCacheReset';
+import { ScrollRestoration } from '../shared/components/ScrollRestoration';
 // Local
-import { supabase } from '../lib/supabase';
-import { memberProfileSource } from '../repositories/profiles';
+import { supabase } from '../shared/lib/supabase';
+import { memberProfileSource } from '../shared/repositories/profiles';
 import { HomeRedirect } from './HomeRedirect';
 import { IdOrListRoute } from './IdOrListRoute';
 import { AuthPages, ForgotPasswordPage, LoginPage, ResetPasswordPage } from './pages';

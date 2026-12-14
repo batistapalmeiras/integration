@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton, text } from 'bp-kit';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
-import { Table, TableWrapper, Td, Th, Tr } from '../../../../components/Table';
-import { formatDate } from '../../../../domain/dates';
+import { Table, TableWrapper, Td, Th, Tr } from '../../../../shared/components/Table';
+import { formatDate } from '../../../../shared/domain/dates';
 import { coffeeRosterPath } from '../../../../routes/paths';
 import { useHistory } from '../../hooks/useHistory';
 

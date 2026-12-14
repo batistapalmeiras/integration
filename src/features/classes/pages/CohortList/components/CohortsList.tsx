@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Empty, Skeleton, text } from 'bp-kit';
 // Local
-import { Table, TableWrapper, Td, Th, Tr } from '../../../../../components/Table';
+import { Table, TableWrapper, Td, Th, Tr } from '../../../../../shared/components/Table';
 import { cohortRosterPath } from '../../../../../routes/paths';
 import { useCohortList } from '../../../hooks/useCohortList';
 

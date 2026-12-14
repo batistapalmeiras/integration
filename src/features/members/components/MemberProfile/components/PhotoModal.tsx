@@ -4,8 +4,8 @@ import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { Button, firstNameOf, ModalActions, ModalTitle, Typography, useToast, YesNoPrompt } from 'bp-kit';
 import { Crop, Save, Trash2, Upload } from 'lucide-react';
 // Components
-import { ConfirmDialog } from '../../../../../components/ConfirmDialog';
-import { MemberPhoto } from '../../../../../components/MemberPhoto';
+import { ConfirmDialog } from '../../../../../shared/components/ConfirmDialog';
+import { MemberPhoto } from '../../../../../shared/components/MemberPhoto';
 // Local
 import {
   openPhoto,
@@ -14,10 +14,10 @@ import {
   PickedPhoto as SharedPickedPhoto,
   preparePhotoFiles,
 } from '../../../../memberPhoto';
-import { errorMessage } from '../../../../../lib/queryCache';
+import { errorMessage } from '../../../../../shared/lib/queryCache';
 import { usePhotoActions } from '../../../hooks/usePhotoActions';
-import { Relative } from '../../../../../domain/family';
-import { MemberPhotoFiles, PhotoOwner } from '../../../../../domain/memberPhotos';
+import { Relative } from '../../../../../shared/domain/family';
+import { MemberPhotoFiles, PhotoOwner } from '../../../../../shared/domain/memberPhotos';
 import { HiddenFileInput, PhotoActions, PhotoPreview } from '../../../styles/PhotoModal';
 
 const PREVIEW_SIZE = 240;

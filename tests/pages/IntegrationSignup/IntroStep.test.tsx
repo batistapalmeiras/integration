@@ -2,10 +2,10 @@
 import { screen } from '@testing-library/react';
 // Local
 import { IntroStep } from '../../../src/features/integrationSignup/components/IntroStep';
-import { getActiveCohortSchedule } from '../../../src/repositories/publicForms';
+import { getActiveCohortSchedule } from '../../../src/shared/repositories/publicForms';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/publicForms', () => ({ getActiveCohortSchedule: vi.fn() }));
+vi.mock('../../../src/shared/repositories/publicForms', () => ({ getActiveCohortSchedule: vi.fn() }));
 
 const schedule = vi.mocked(getActiveCohortSchedule);
 const continueButton = () => screen.getByRole('button', { name: 'Continuar' });

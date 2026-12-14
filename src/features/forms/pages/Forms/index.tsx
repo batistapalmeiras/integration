@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty } from 'bp-kit';
 import { Plus } from 'lucide-react';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
-import { todayKey } from '../../../../domain/dates';
+import { todayKey } from '../../../../shared/domain/dates';
 import { AppRoute, formPath } from '../../../../routes/paths';
 import { formStatus, typeOf } from '../../model/forms';
 import { responsesOf } from '../../model/responses';

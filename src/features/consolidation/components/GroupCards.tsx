@@ -2,7 +2,7 @@
 import { ReactNode } from 'react';
 // Components
 // Local
-import { ConsolidationKind } from '../../../domain/consolidation';
+import { ConsolidationKind } from '../../../shared/domain/consolidation';
 import { ministryTile, smallGroupTile } from '../../community';
 import { GroupCard, GroupHeader, GroupList, GroupTitle } from '../styles/GroupCards';
 

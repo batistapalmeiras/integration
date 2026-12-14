@@ -4,10 +4,10 @@ import { useLocation } from 'react-router-dom';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { FlowContext } from '../../../src/components/Layout/flow';
+import { FlowContext } from '../../../src/shared/components/Layout/flow';
 import { ProfileShell } from '../../../src/features/members/components/ProfileShell';
 import { AppRoute, profileAccessPath, profilePath } from '../../../src/routes/paths';
-import { UserRole } from '../../../src/types/enums';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 function Where() {
@@ -38,14 +38,14 @@ describe('profile shell on desktop', () => {
       expect(link('Meus dados')).toBeInTheDocument();
       expect(link('Segurança')).toBeInTheDocument();
       expect(link('Cadastro')).not.toBeInTheDocument();
-      expect(link('Visão dos módulos')).not.toBeInTheDocument();
+      expect(link('Módulos')).not.toBeInTheDocument();
       unmount();
     }
   });
 
   it('adds the module view to the developer', () => {
     renderScreen(<ProfileShell>conteúdo</ProfileShell>, { role: UserRole.Developer, route: profilePath('user-1') });
-    expect(link('Visão dos módulos')).toBeInTheDocument();
+    expect(link('Módulos')).toBeInTheDocument();
   });
 
   it('marks the open section and shows the content, with no logout button', () => {
@@ -137,6 +137,6 @@ describe('profile shell of another person on phones', () => {
     teacher.unmount();
 
     renderScreen(<ProfileShell>conteúdo</ProfileShell>, { role: UserRole.Developer, route: profilePath('user-1') });
-    expect(labels()).toEqual(['Meus dados', 'Segurança', 'Visão dos módulos']);
+    expect(labels()).toEqual(['Meus dados', 'Segurança', 'Módulos']);
   });
 });

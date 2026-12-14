@@ -1,11 +1,11 @@
 // React
 import { useState } from 'react';
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { useListParams } from '../../../lib/useListParams';
-import { matchesNameOrPhone } from '../../../domain/search';
-import { listArchivedDates, listVisitors } from '../../../repositories/people';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { useListParams } from '../../../shared/lib/useListParams';
+import { matchesNameOrPhone } from '../../../shared/domain/search';
+import { listArchivedDates, listVisitors } from '../../../shared/repositories/people';
 import { AppRoute } from '../../../routes/paths';
 import { ArchivedSort } from '../model/types';
 import { isArchivedSort, sortArchived } from '../model/archivedSort';

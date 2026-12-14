@@ -1,9 +1,9 @@
 // React
 import { useState } from 'react';
 // Local
-import { PublicPage } from '../../components/PublicPage';
-import { getMakeupVideos } from '../../domain/lessonMakeups';
-import { saveVisitorIdentity } from '../../lib/visitorIdentity';
+import { PublicPage } from '../../shared/components/PublicPage';
+import { getMakeupVideos } from '../../shared/domain/lessonMakeups';
+import { saveVisitorIdentity } from '../../shared/lib/visitorIdentity';
 import { IdentificationStep } from './components/IdentificationStep';
 import { LessonStep } from './components/LessonStep';
 import { MakeupDone } from './components/MakeupDone';

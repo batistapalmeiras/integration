@@ -3,14 +3,14 @@ import { text } from 'bp-kit';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { PHONE_PLACEHOLDER } from '../../../../../src/domain/text';
+import { PHONE_PLACEHOLDER } from '../../../../../src/shared/domain/text';
 import { NewVisitorModal } from '../../../../../src/features/visitors/pages/VisitorList/components/NewVisitorModal';
-import { createVisitor, findPersonByPhone } from '../../../../../src/repositories/people';
-import { UserRole } from '../../../../../src/types/enums';
+import { createVisitor, findPersonByPhone } from '../../../../../src/shared/repositories/people';
+import { UserRole } from '../../../../../src/shared/types/enums';
 import { renderScreen } from '../../../../support/render';
 
-vi.mock('../../../../../src/repositories/people', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../../../src/repositories/people')>()),
+vi.mock('../../../../../src/shared/repositories/people', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../../src/shared/repositories/people')>()),
   createVisitor: vi.fn(),
   findPersonByPhone: vi.fn(),
 }));

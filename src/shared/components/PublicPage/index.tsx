@@ -1,7 +1,7 @@
 // React
 import { ReactNode } from 'react';
 // Local
-import logo from '../../assets/palmeiras-horizontal-verde.png';
+import logo from '../../../assets/palmeiras-horizontal-verde.png';
 import {
   Body,
   BrandRow,

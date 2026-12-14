@@ -2,7 +2,7 @@
 import { AuthBrand, AuthLayout, ForgotPasswordForm, LoginForm, ResetPasswordForm } from 'bp-kit';
 // Local
 import icon from '../../../../assets/SeloBrancoVetor.png';
-import { InstallPrompt } from '../../../../components/InstallPrompt';
+import { InstallPrompt } from '../../../../shared/components/InstallPrompt';
 import { homeRouteFor } from '../../../../routes/HomeRedirect';
 import { AppRoute } from '../../../../routes/paths';
 

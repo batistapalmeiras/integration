@@ -1,1 +1,1 @@
-export { checkWelcomeCoffeePhone, submitIntegrationSignup } from '../../../repositories/publicForms';
+export { checkWelcomeCoffeePhone, submitIntegrationSignup } from '../../../shared/repositories/publicForms';

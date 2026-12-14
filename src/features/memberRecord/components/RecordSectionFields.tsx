@@ -3,12 +3,12 @@ import { Control, UseFormSetValue } from 'react-hook-form';
 // Libs
 import { DatePicker, Select, Textarea, TextInput, text } from 'bp-kit';
 // Components
-import { ZipAddress, ZipField } from '../../../components/ZipField';
+import { ZipAddress, ZipField } from '../../../shared/components/ZipField';
 // Local
-import { formatDate, isFutureDate } from '../../../domain/dates';
-import { MemberRecord } from '../../../domain/memberRecords';
-import { PHONE_PLACEHOLDER } from '../../../domain/text';
-import { useCouncils } from '../../../queries/councils';
+import { formatDate, isFutureDate } from '../../../shared/domain/dates';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
+import { PHONE_PLACEHOLDER } from '../../../shared/domain/text';
+import { useCouncils } from '../../../shared/queries/councils';
 import { RecordField, RecordSection } from '../model/types';
 
 interface IRecordFieldInputProps {

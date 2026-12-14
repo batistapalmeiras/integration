@@ -1,5 +1,5 @@
 // Local
-import { classProgressStatus } from '../../src/domain/classProgress';
+import { classProgressStatus } from '../../src/shared/domain/classProgress';
 
 const lessonDates = ['2026-11-15', '2026-11-22', '2026-11-29', '2026-12-06'];
 

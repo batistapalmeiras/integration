@@ -7,7 +7,7 @@ import { useCoffeeStage } from '../../../hooks/useCoffeeStage';
 import { useContactStage } from '../../../hooks/useContactStage';
 import { useIntegrationStage } from '../../../hooks/useIntegrationStage';
 import { VisitorProfileState } from '../../../hooks/useProfile';
-import { hasRole, INTEGRATION_TEAM_ROLES, TEACHING_ROLES, UserRole } from '../../../../../types/enums';
+import { hasRole, INTEGRATION_TEAM_ROLES, TEACHING_ROLES, UserRole } from '../../../../../shared/types/enums';
 import { ContactAttemptFormValues } from '../../../model/schemas';
 import { CoffeeStagePanel } from './CoffeeStagePanel';
 import { ContactStagePanel } from './ContactStagePanel';

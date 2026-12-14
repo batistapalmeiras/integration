@@ -2,23 +2,23 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { ConsolidationItem } from '../../../src/domain/consolidation';
+import { ConsolidationItem } from '../../../src/shared/domain/consolidation';
 import { AnswerModal } from '../../../src/features/consolidation/pages/Queue/components/AnswerModal';
-import { redirectConsolidation } from '../../../src/repositories/consolidations';
-import { UserRole } from '../../../src/types/enums';
+import { redirectConsolidation } from '../../../src/shared/repositories/consolidations';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/queries/reference', () => ({
+vi.mock('../../../src/shared/queries/reference', () => ({
   useSmallGroups: () => ({ data: [{ id: 'g1', name: 'Doris' }, { id: 'g2', name: 'Marcos' }] }),
   useMinistries: () => ({ data: [{ id: 'm1', name: 'Louvor' }, { id: 'm2', name: 'Recepção' }] }),
 }));
 
-vi.mock('../../../src/repositories/consolidations', () => ({
+vi.mock('../../../src/shared/repositories/consolidations', () => ({
   answerConsolidation: vi.fn(),
   redirectConsolidation: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../../src/queries/consolidations', () => ({ refreshConsolidations: vi.fn().mockResolvedValue([]) }));
+vi.mock('../../../src/shared/queries/consolidations', () => ({ refreshConsolidations: vi.fn().mockResolvedValue([]) }));
 
 const item: ConsolidationItem = {
   id: 'c1',

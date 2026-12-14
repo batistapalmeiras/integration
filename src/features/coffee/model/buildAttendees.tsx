@@ -1,7 +1,7 @@
 // Local
-import { CoffeeBoard, CoffeeBoardAttendance, coffeePresence, currentCoffeeAttendance, isListedInCoffee, isReturningToSignup, latestCoffeeDateByPerson, upcomingCoffeeEvent } from '../../../domain/cafeSchedule';
-import { comparePeopleByPipeline, toPersonStatus } from '../../../types/person';
-import { todayKey } from '../../../domain/dates';
+import { CoffeeBoard, CoffeeBoardAttendance, coffeePresence, currentCoffeeAttendance, isListedInCoffee, isReturningToSignup, latestCoffeeDateByPerson, upcomingCoffeeEvent } from '../../../shared/domain/cafeSchedule';
+import { comparePeopleByPipeline, toPersonStatus } from '../../../shared/types/person';
+import { todayKey } from '../../../shared/domain/dates';
 import { AttendeeRow, AttendeeState, CoffeeEvent } from './types';
 
 function toAttendee(row: CoffeeBoardAttendance, state: AttendeeState): AttendeeRow[] {

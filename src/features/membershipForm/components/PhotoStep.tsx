@@ -5,12 +5,12 @@ import { Control, useController } from 'react-hook-form';
 import { Button, LinkButton } from 'bp-kit';
 import { ImagePlus, RefreshCw } from 'lucide-react';
 // Components
-import { MemberPhoto } from '../../../components/MemberPhoto';
+import { MemberPhoto } from '../../../shared/components/MemberPhoto';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
+import { errorMessage } from '../../../shared/lib/queryCache';
 import { choosePhoto, PHOTO_READ_ERROR, PhotoCropper } from '../../memberPhoto';
 import { MembershipFormValues } from '../model/types';
-import { Hint } from '../../../components/FormLayout';
+import { Hint } from '../../../shared/components/FormLayout';
 import { PhotoActions, PhotoError, PhotoInput } from '../styles/PhotoStep';
 import { PhotoPreview } from '../styles/index';
 

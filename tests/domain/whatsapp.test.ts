@@ -1,5 +1,5 @@
 // Local
-import { initialContactMessage, makeupLessonMessage } from '../../src/domain/whatsapp';
+import { initialContactMessage, makeupLessonMessage } from '../../src/shared/domain/whatsapp';
 
 describe('initialContactMessage', () => {
   it('greets the visitor and signs with the first name of each', () => {

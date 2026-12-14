@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { BottomSheet, Button, IconButton } from 'bp-kit';
 import { Check, X } from 'lucide-react';
 // Local
-import { StatuteChapter } from '../../../domain/statute';
+import { StatuteChapter } from '../../../shared/domain/statute';
 import { Article, ArticleLabel, Clause, ClauseLabel, Clauses, Paragraph, ParagraphLabel, Reader, ReaderFooter, ReaderHeader, ReaderHeading, ReaderTitle } from '../styles/StatuteReader';
 import { ChapterNumber } from '../styles/index';
 

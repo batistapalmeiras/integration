@@ -4,7 +4,7 @@ import {
   listConsolidationHistory,
   listConsolidationQueue,
   redirectConsolidation,
-} from '../../src/repositories/consolidations';
+} from '../../src/shared/repositories/consolidations';
 
 const { supabase, rpc } = vi.hoisted(() => {
   const data = {
@@ -85,7 +85,7 @@ const { supabase, rpc } = vi.hoisted(() => {
   };
 });
 
-vi.mock('../../src/lib/supabase', () => ({ supabase }));
+vi.mock('../../src/shared/lib/supabase', () => ({ supabase }));
 
 describe('listConsolidationQueue', () => {
   it('joins each open consolidation with its due date and group', async () => {

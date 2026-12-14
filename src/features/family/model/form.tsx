@@ -1,5 +1,5 @@
 // Local
-import { Relative } from '../../../domain/family';
+import { Relative } from '../../../shared/domain/family';
 import { FamilyFormValues } from './types';
 
 export const familyFormValues = (family: Relative[]): FamilyFormValues => ({

@@ -1,5 +1,5 @@
 // Components
-import { groupRolesByModule, ROLE_LABELS, UserRole } from '../../../types/enums';
+import { groupRolesByModule, ROLE_LABELS, UserRole } from '../../../shared/types/enums';
 
 interface IRoleOptionsProps {
   roles: UserRole[];

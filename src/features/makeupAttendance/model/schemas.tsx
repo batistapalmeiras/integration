@@ -1,7 +1,7 @@
 // Libs
 import { z } from 'zod';
 // Local
-import { completePhone } from '../../../lib/validation';
+import { completePhone } from '../../../shared/lib/validation';
 
 export const identificationSchema = z.object({ phone: completePhone });
 

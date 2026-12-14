@@ -11,7 +11,7 @@ import {
   SystemModule,
   TEACHING_ROLES,
   UserRole,
-} from '../types/enums';
+} from '../shared/types/enums';
 import { LogoutSection, OwnProfileRedirect, ProfileShell } from '../features/members';
 import { LEGACY_CLASSES_PATH, LegacyClassesRedirect } from './LegacyClassesRedirect';
 import {

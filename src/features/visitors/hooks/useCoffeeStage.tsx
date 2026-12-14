@@ -1,16 +1,16 @@
 // Libs
 import { useAuthCtx } from 'bp-kit';
 // Local
-import { useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { useHasUpcomingCohort } from '../../../queries/reference';
+import { useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { useHasUpcomingCohort } from '../../../shared/queries/reference';
 import {
   getCoffeeAttendanceForPerson,
   markClassInviteDeclined,
   markClassInviteNoResponse,
   markCoffeeAttended,
   markCoffeeNotAttended,
-} from '../../../repositories/cafeSchedule';
+} from '../../../shared/repositories/cafeSchedule';
 import { COFFEE_STAGES } from '../model/constants';
 import { PersonStatus } from '../model/types';
 import { VisitorActions } from './useActions';

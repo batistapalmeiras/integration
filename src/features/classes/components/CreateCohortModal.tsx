@@ -7,7 +7,7 @@ import { Button, DatePicker, Form, InfoBox, ModalActions, ModalTitle, text, toDa
 import { Plus } from 'lucide-react';
 import { z } from 'zod';
 // Local
-import { formatDate } from '../../../domain/dates';
+import { formatDate } from '../../../shared/domain/dates';
 
 interface ICreateCohortModalProps {
   close: () => void;

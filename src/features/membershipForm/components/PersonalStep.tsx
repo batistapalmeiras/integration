@@ -3,11 +3,11 @@ import { Control } from 'react-hook-form';
 // Libs
 import { DatePicker, TextInput } from 'bp-kit';
 // Local
-import { FieldPair } from '../../../components/PublicPage/styles';
-import { GENDER_OPTIONS, MARITAL_STATUS_OPTIONS, PROFESSION_OPTIONS } from '../../../domain/memberRecords';
+import { FieldPair } from '../../../shared/components/PublicPage/styles';
+import { GENDER_OPTIONS, MARITAL_STATUS_OPTIONS, PROFESSION_OPTIONS } from '../../../shared/domain/memberRecords';
 import { MembershipFormValues } from '../model/types';
-import { SelectField } from '../../../components/SelectField';
-import { isFutureDate } from '../../../domain/dates';
+import { SelectField } from '../../../shared/components/SelectField';
+import { isFutureDate } from '../../../shared/domain/dates';
 
 const LOCKED_FIELD_STYLE = { opacity: 0.6, cursor: 'not-allowed' };
 

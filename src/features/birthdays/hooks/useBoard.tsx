@@ -1,9 +1,9 @@
 // React
 import { useSearchParams } from 'react-router-dom';
 // Local
-import { birthdayMonth, birthdaysInMonth } from '../../../domain/birthdays';
-import { todayKey } from '../../../domain/dates';
-import { useMemberBirthdays } from '../../../queries/person';
+import { birthdayMonth, birthdaysInMonth } from '../../../shared/domain/birthdays';
+import { todayKey } from '../../../shared/domain/dates';
+import { useMemberBirthdays } from '../../../shared/queries/person';
 import { MONTH_PARAM } from '../model/constants';
 import { parseInteger } from '../model/month';
 

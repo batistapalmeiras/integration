@@ -1,4 +1,4 @@
 // Local
-import { storedValue } from '../../lib/storage';
+import { storedValue } from '../../shared/lib/storage';
 
 export const accessModule = storedValue<string>('access-control-module');

@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FieldErrors, Resolver } from 'react-hook-form';
 // Local
-import { MemberRecord } from '../../../domain/memberRecords';
+import { MemberRecord } from '../../../shared/domain/memberRecords';
 import { memberRecordSchema } from './schemas';
 import { RecordSection } from './types';
 

@@ -1,8 +1,8 @@
 // Local
-import { refreshMembershipPendingCount, setQueryData, useQuery } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { fetchPersonWithProfile } from '../../../repositories/people';
-import { EMPTY_PROFILE, PersonWithProfile } from '../../../types/person';
+import { refreshMembershipPendingCount, setQueryData, useQuery } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { fetchPersonWithProfile } from '../../../shared/repositories/people';
+import { EMPTY_PROFILE, PersonWithProfile } from '../../../shared/types/person';
 import { MEMBERSHIP_PENDING } from '../model/constants';
 import { Person } from '../model/types';
 

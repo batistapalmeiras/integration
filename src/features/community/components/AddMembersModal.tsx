@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import { Button, Form, ModalActions, ModalTitle, MultiSelect } from 'bp-kit';
 import { UserPlus } from 'lucide-react';
 // Local
-import { useMemberNames } from '../../../queries/reference';
+import { useMemberNames } from '../../../shared/queries/reference';
 
 interface IAddMembersModalProps {
   title: string;

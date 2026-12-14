@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button, LinkButton, ModalTitle, RadioGroup, Typography, useModal } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
-import { FormActions } from '../../../../../components/FormLayout';
+import { FormActions } from '../../../../../shared/components/FormLayout';
 // Local
 import { ContactResult } from '../../../model/types';
 import { RESULT_LABELS } from '../../../model/constants';

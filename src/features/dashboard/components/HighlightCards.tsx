@@ -1,7 +1,7 @@
 // Libs
 import { StatCard, StatLabel } from 'bp-kit';
 // Components
-import { IconBadge } from '../../../components/MenuOptions';
+import { IconBadge } from '../../../shared/components/MenuOptions';
 // Local
 import { minCardWidth } from '../model/highlights';
 import { Highlight } from '../model/types';

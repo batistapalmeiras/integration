@@ -1,9 +1,9 @@
 // Libs
 import { Archive, Check, Pencil, X } from 'lucide-react';
 // Components
-import { ListChevron, ListItem, ListItemRow, ListStatusCell } from '../../../../components/List';
-import { NameWithAvatar } from '../../../../components/NameWithAvatar';
-import { StatusPill } from '../../../../components/StatusPill';
+import { ListChevron, ListItem, ListItemRow, ListStatusCell } from '../../../../shared/components/List';
+import { NameWithAvatar } from '../../../../shared/components/NameWithAvatar';
+import { StatusPill } from '../../../../shared/components/StatusPill';
 // Local
 import { hasRowActions } from '../../model/attendees';
 import { PRESENCE_LABELS } from '../../model/constants';

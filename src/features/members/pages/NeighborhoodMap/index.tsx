@@ -5,15 +5,15 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Empty, InfoBox, Skeleton, text, theme, useMediaQuery } from 'bp-kit';
 import { ChevronLeft } from 'lucide-react';
 // Components
-import { BadgeRow, TextBadge } from '../../../../components/CountBadge';
-import { PageHeader } from '../../../../components/PageHeader';
+import { BadgeRow, TextBadge } from '../../../../shared/components/CountBadge';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { AppRoute } from '../../../../routes/paths';
 import { membersPath } from '../../../../routes/membersPath';
-import { errorMessage } from '../../../../lib/queryCache';
-import { useNeighborhoodSummary } from '../../../../queries/neighborhoods';
-import { NEIGHBORHOOD_POSITIONS } from '../../../../domain/neighborhoodPositions';
-import { NeighborhoodRanking } from '../../../../components/NeighborhoodRanking';
+import { errorMessage } from '../../../../shared/lib/queryCache';
+import { useNeighborhoodSummary } from '../../../../shared/queries/neighborhoods';
+import { NEIGHBORHOOD_POSITIONS } from '../../../../shared/domain/neighborhoodPositions';
+import { NeighborhoodRanking } from '../../../../shared/components/NeighborhoodRanking';
 import { MAP_UNAVAILABLE } from '../../model/constants';
 import { MapPlace } from '../../model/types';
 import { useGoogleMaps } from '../../hooks/useGoogleMaps';

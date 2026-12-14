@@ -7,11 +7,11 @@ import { Button, Form, ModalActions, ModalTitle, MultiSelect, text, TextInput, T
 import { Save, Trash2 } from 'lucide-react';
 import { z } from 'zod';
 // Local
-import { SelectField } from '../../../components/SelectField';
-import { CommunityGroup, GroupInput, PersonInGroup, WEEK_DAY_LABELS, WeekDay } from '../../../domain/communityGroups';
-import { toOptions } from '../../../domain/text';
+import { SelectField } from '../../../shared/components/SelectField';
+import { CommunityGroup, GroupInput, PersonInGroup, WEEK_DAY_LABELS, WeekDay } from '../../../shared/domain/communityGroups';
+import { toOptions } from '../../../shared/domain/text';
 import { DangerZone } from '../styles/GroupModal';
-import { sameItems } from '../../../lib/sameItems';
+import { sameItems } from '../../../shared/lib/sameItems';
 
 const WEEK_DAY_OPTIONS = toOptions(WEEK_DAY_LABELS);
 

@@ -6,16 +6,16 @@ import { Button, Form, InfoBox, Skeleton, Select, text, useAuthCtx, useModal, us
 import { Save, Trash2, UserPlus } from 'lucide-react';
 import { z } from 'zod';
 // Components
-import { ConfirmDialog } from '../../../components/ConfirmDialog';
-import { PageHeader } from '../../../components/PageHeader';
+import { ConfirmDialog } from '../../../shared/components/ConfirmDialog';
+import { PageHeader } from '../../../shared/components/PageHeader';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
+import { errorMessage } from '../../../shared/lib/queryCache';
 import { useRole } from '../../access';
-import { MEMBERSHIP_STATUS_LABELS } from '../../../domain/memberRecords';
-import { assignableRoles, defaultVolunteerPassword } from '../../../domain/volunteers';
-import { usePersonVolunteer } from '../../../queries/person';
-import { pickKeys } from '../../../lib/useListParams';
-import { hasRole, PRIVILEGED_ACCOUNT_ROLES, UserRole } from '../../../types/enums';
+import { MEMBERSHIP_STATUS_LABELS } from '../../../shared/domain/memberRecords';
+import { assignableRoles, defaultVolunteerPassword } from '../../../shared/domain/volunteers';
+import { usePersonVolunteer } from '../../../shared/queries/person';
+import { pickKeys } from '../../../shared/lib/useListParams';
+import { hasRole, PRIVILEGED_ACCOUNT_ROLES, UserRole } from '../../../shared/types/enums';
 import { grantAccess, RoleOptions, useVolunteerDetail } from '../../volunteers';
 import { Section } from '../styles/AccessSection';
 

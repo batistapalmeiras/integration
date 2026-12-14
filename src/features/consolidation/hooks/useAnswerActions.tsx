@@ -1,7 +1,7 @@
 // Local
-import { ConsolidationAnswer, ConsolidationItem } from '../../../domain/consolidation';
-import { refreshConsolidations } from '../../../queries/consolidations';
-import { answerConsolidation, redirectConsolidation } from '../../../repositories/consolidations';
+import { ConsolidationAnswer, ConsolidationItem } from '../../../shared/domain/consolidation';
+import { refreshConsolidations } from '../../../shared/queries/consolidations';
+import { answerConsolidation, redirectConsolidation } from '../../../shared/repositories/consolidations';
 
 export function useAnswerActions({ id, kind }: ConsolidationItem) {
   const answer = async (value: ConsolidationAnswer) => {

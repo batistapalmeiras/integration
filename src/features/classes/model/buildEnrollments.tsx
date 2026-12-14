@@ -1,6 +1,6 @@
 // Local
-import { CohortBoard } from '../../../domain/classesRoster';
-import { comparePeopleByPipeline } from '../../../types/person';
+import { CohortBoard } from '../../../shared/domain/classesRoster';
+import { comparePeopleByPipeline } from '../../../shared/types/person';
 import { EnrollmentRow, LessonAttendance } from './types';
 
 export function buildEnrollments(board: CohortBoard, cohortId: string): EnrollmentRow[] {

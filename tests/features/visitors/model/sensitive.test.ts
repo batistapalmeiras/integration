@@ -1,6 +1,6 @@
 // Local
-import { MemberProfile } from '../../../../src/domain/memberRecords';
-import { PersonSensitive } from '../../../../src/domain/personSensitive';
+import { MemberProfile } from '../../../../src/shared/domain/memberRecords';
+import { PersonSensitive } from '../../../../src/shared/domain/personSensitive';
 import { Person } from '../../../../src/features/visitors';
 import { membershipSections } from '../../../../src/features/visitors/model/sensitive';
 

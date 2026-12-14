@@ -1,10 +1,10 @@
 // Components
-import { HistoryCard } from '../../../../../components/History';
+import { HistoryCard } from '../../../../../shared/components/History';
 // Local
-import { visitTimeline } from '../../../../../domain/personTimeline';
+import { visitTimeline } from '../../../../../shared/domain/personTimeline';
 import { Person } from '../../../model/types';
-import { usePersonHistory, useVisitorEvents } from '../../../../../queries/person';
-import { PersonProfileSummary } from '../../../../../types/person';
+import { usePersonHistory, useVisitorEvents } from '../../../../../shared/queries/person';
+import { PersonProfileSummary } from '../../../../../shared/types/person';
 
 interface IVisitHistoryProps {
   person: Person;

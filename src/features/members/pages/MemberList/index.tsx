@@ -17,21 +17,21 @@ import {
 } from 'bp-kit';
 import { ArrowUpDown, MapPin, SlidersHorizontal, Users, X } from 'lucide-react';
 // Components
-import { CountBadge } from '../../../../components/CountBadge';
-import { CountRow } from '../../../../components/CountRow';
-import { PageHeader } from '../../../../components/PageHeader';
-import { useHideModuleBar } from '../../../../components/Layout/moduleBar';
-import { useHideOnScroll } from '../../../../lib/useHideOnScroll';
-import { useInView } from '../../../../lib/useInView';
+import { CountBadge } from '../../../../shared/components/CountBadge';
+import { CountRow } from '../../../../shared/components/CountRow';
+import { PageHeader } from '../../../../shared/components/PageHeader';
+import { useHideModuleBar } from '../../../../shared/components/Layout/moduleBar';
+import { useHideOnScroll } from '../../../../shared/lib/useHideOnScroll';
+import { useInView } from '../../../../shared/lib/useInView';
 // Local
 import { useRole } from '../../../access';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { useMemberPhotoUrls } from '../../../../queries/memberPhotos';
-import { photoOwnersOf } from '../../../../domain/memberPhotos';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { useMemberPhotoUrls } from '../../../../shared/queries/memberPhotos';
+import { photoOwnersOf } from '../../../../shared/domain/memberPhotos';
 import { AppRoute } from '../../../../routes/paths';
-import { UserRole } from '../../../../types/enums';
-import { PaginationWrap, SearchFiltersRow } from '../../../../components/ListLayout';
-import { fullRowsPageSize, useGridColumns } from '../../../../lib/useGridColumns';
+import { UserRole } from '../../../../shared/types/enums';
+import { PaginationWrap, SearchFiltersRow } from '../../../../shared/components/ListLayout';
+import { fullRowsPageSize, useGridColumns } from '../../../../shared/lib/useGridColumns';
 import { useMemberList } from '../../hooks/useMemberList';
 import { MEMBER_SORT_OPTIONS } from '../../model/constants';
 import { CoupleCards, MemberTileContent } from './components/MemberEntries';

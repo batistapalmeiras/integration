@@ -1,6 +1,6 @@
 // Local
-import { UserRole } from '../../src/types/enums';
-import { assignableRoles, canChangeRole } from '../../src/domain/volunteers';
+import { UserRole } from '../../src/shared/types/enums';
+import { assignableRoles, canChangeRole } from '../../src/shared/domain/volunteers';
 
 const generalAdmin = { id: 'p', role: UserRole.GeneralAdmin };
 const admin = { id: 'a', role: UserRole.Admin };

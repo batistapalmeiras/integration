@@ -2,8 +2,8 @@
 import { Button, Form, PasswordFields } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
-import { FormContent } from '../../../../components/FormLayout';
-import { PageHeader } from '../../../../components/PageHeader';
+import { FormContent } from '../../../../shared/components/FormLayout';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { useForcedChange } from '../../hooks/useForcedChange';
 

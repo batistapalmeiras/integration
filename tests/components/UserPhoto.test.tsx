@@ -1,19 +1,19 @@
 // Libs
 import { screen, waitFor } from '@testing-library/react';
 // Local
-import { Avatar } from '../../src/components/Avatar';
-import { ProfileMenu } from '../../src/components/ProfileMenu';
-import { memberPhotoOwner, memberPhotoUrls } from '../../src/repositories/memberPhotos';
-import { getOwnPersonId } from '../../src/repositories/profiles';
-import { UserRole } from '../../src/types/enums';
+import { Avatar } from '../../src/shared/components/Avatar';
+import { ProfileMenu } from '../../src/shared/components/ProfileMenu';
+import { memberPhotoOwner, memberPhotoUrls } from '../../src/shared/repositories/memberPhotos';
+import { getOwnPersonId } from '../../src/shared/repositories/profiles';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
-vi.mock('../../src/repositories/profiles', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../src/repositories/profiles')>()),
+vi.mock('../../src/shared/repositories/profiles', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../src/shared/repositories/profiles')>()),
   getOwnPersonId: vi.fn(),
 }));
-vi.mock('../../src/repositories/memberPhotos', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../src/repositories/memberPhotos')>()),
+vi.mock('../../src/shared/repositories/memberPhotos', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../src/shared/repositories/memberPhotos')>()),
   memberPhotoOwner: vi.fn(),
   memberPhotoUrls: vi.fn(),
 }));

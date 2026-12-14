@@ -5,12 +5,12 @@ import { useForm } from 'react-hook-form';
 import { Button, firstNameOf, Form, ModalActions, ModalTitle, useToast, YesNoPrompt } from 'bp-kit';
 import { Save } from 'lucide-react';
 // Components
-import { FilterGroup } from '../../../../../components/FiltersSheet';
-import { SectionDivider } from '../../../../../components/FormLayout';
-import { SwitchRow } from '../../../../../components/SwitchRow';
+import { FilterGroup } from '../../../../../shared/components/FiltersSheet';
+import { SectionDivider } from '../../../../../shared/components/FormLayout';
+import { SwitchRow } from '../../../../../shared/components/SwitchRow';
 // Local
-import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MEMBER_FLAGS, MemberFlag } from '../../../../../domain/memberFlags';
-import { MemberAddress, MemberRecord } from '../../../../../domain/memberRecords';
+import { MEMBER_FLAG_DESCRIPTIONS, MEMBER_FLAG_LABELS, MEMBER_FLAGS, MemberFlag } from '../../../../../shared/domain/memberFlags';
+import { MemberAddress, MemberRecord } from '../../../../../shared/domain/memberRecords';
 import {
   RecordSection,
   RecordSectionFields,
@@ -18,9 +18,9 @@ import {
   saveRecord,
   sectionResolver,
 } from '../../../../memberRecord';
-import { errorMessage } from '../../../../../lib/queryCache';
-import { sameItems } from '../../../../../lib/sameItems';
-import { Relative } from '../../../../../domain/family';
+import { errorMessage } from '../../../../../shared/lib/queryCache';
+import { sameItems } from '../../../../../shared/lib/sameItems';
+import { Relative } from '../../../../../shared/domain/family';
 import { useFlagActions } from '../../../hooks/useFlagActions';
 
 type SpouseOffer =

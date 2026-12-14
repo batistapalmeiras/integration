@@ -5,8 +5,8 @@ import { Controller, useForm } from 'react-hook-form';
 import { Button, Checkbox, Textarea, Typography } from 'bp-kit';
 import { Check } from 'lucide-react';
 // Local
-import { getMakeupVideos, lessonsLabel } from '../../../domain/lessonMakeups';
-import { ErrorMsg, Form } from '../../../components/PublicPage/styles';
+import { getMakeupVideos, lessonsLabel } from '../../../shared/domain/lessonMakeups';
+import { ErrorMsg, Form } from '../../../shared/components/PublicPage/styles';
 import { ConfirmBlock, VideoWrapper } from '../styles/LessonStep';
 import { makeupAttendanceSchema, MakeupAttendanceFormValues } from '../model/schemas';
 

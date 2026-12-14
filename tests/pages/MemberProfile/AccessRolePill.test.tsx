@@ -2,12 +2,12 @@
 import { screen } from '@testing-library/react';
 // Local
 import { AccessRolePill } from '../../../src/features/members/components/MemberProfile/components/AccessRolePill';
-import { getPersonAccessRole } from '../../../src/repositories/profiles';
-import { UserRole } from '../../../src/types/enums';
+import { getPersonAccessRole } from '../../../src/shared/repositories/profiles';
+import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
-vi.mock('../../../src/repositories/profiles', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../src/repositories/profiles')>()),
+vi.mock('../../../src/shared/repositories/profiles', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../src/shared/repositories/profiles')>()),
   getPersonAccessRole: vi.fn(),
 }));
 

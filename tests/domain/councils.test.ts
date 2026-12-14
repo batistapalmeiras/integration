@@ -1,5 +1,5 @@
 // Local
-import { currentCouncil } from '../../src/domain/councils';
+import { currentCouncil } from '../../src/shared/domain/councils';
 
 const council = (id: string, meetingDate: string) => ({ id, meetingDate, memberCount: 0 });
 

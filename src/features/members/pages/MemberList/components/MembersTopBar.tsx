@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { ChevronLeft, SlidersHorizontal } from 'lucide-react';
 // Local
-import { useWindowScrolled } from '../../../../../lib/useScrolled';
+import { useWindowScrolled } from '../../../../../shared/lib/useScrolled';
 import { AppRoute } from '../../../../../routes/paths';
 import { BackLink, BarButton, BarTitle, FilterCount, TopBar } from '../styles/MembersTopBar';
 

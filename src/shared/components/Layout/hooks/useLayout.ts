@@ -1,11 +1,11 @@
 // React
 import { useLocation } from 'react-router-dom';
 // Local
-import { useCanAccess } from '../../../features/access';
+import { useCanAccess } from '../../../../features/access';
 import { useQuery } from '../../../lib/queryCache';
 import { queryKeys } from '../../../lib/queryKeys';
 import { useOverdueConsolidationCount } from '../../../queries/consolidations';
-import { AppRoute } from '../../../routes/paths';
+import { AppRoute } from '../../../../routes/paths';
 import { countMembershipPending } from '../../../repositories/membership';
 
 export function useLayout() {

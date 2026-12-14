@@ -2,7 +2,7 @@
 import { screen } from '@testing-library/react';
 // Local
 import { MemberTileContent } from '../../../src/features/members/pages/MemberList/components/MemberEntries';
-import { MemberRow } from '../../../src/domain/memberRecords';
+import { MemberRow } from '../../../src/shared/domain/memberRecords';
 import { renderScreen } from '../../support/render';
 
 const member = (overrides: Partial<MemberRow> = {}) => ({ id: 'm1', name: 'Ana Souza', membership_status: 'active', ...overrides }) as MemberRow;

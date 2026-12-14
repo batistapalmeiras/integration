@@ -2,9 +2,9 @@
 import { Button, maskPhone, ModalActions, ModalTitle, Typography } from 'bp-kit';
 import { RotateCcw } from 'lucide-react';
 // Local
-import { Avatar } from '../../../../../../components/Avatar';
-import { StatusPill } from '../../../../../../components/StatusPill';
-import { formatTimestampDate } from '../../../../../../domain/dates';
+import { Avatar } from '../../../../../../shared/components/Avatar';
+import { StatusPill } from '../../../../../../shared/components/StatusPill';
+import { formatTimestampDate } from '../../../../../../shared/domain/dates';
 import { Person } from '../../../../model/types';
 import { ExistingCard, ExistingHead, ExistingName, ExistingRow } from '../../styles/ExistingPersonModal';
 

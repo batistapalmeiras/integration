@@ -1,5 +1,5 @@
 // Local
-import { matchesNameOrPhone } from '../../src/domain/search';
+import { matchesNameOrPhone } from '../../src/shared/domain/search';
 
 const ana = { name: 'Ana Lima', phone: '5531988887777' };
 

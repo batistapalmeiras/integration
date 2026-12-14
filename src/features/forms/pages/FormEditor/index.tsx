@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 // Libs
 import { Empty } from 'bp-kit';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { emptyForm } from '../../model/forms';
 import { FormDefinition } from '../../model/types';

@@ -1,5 +1,5 @@
 // Local
-import { queryKeys } from '../../../lib/queryKeys';
+import { queryKeys } from '../../../shared/lib/queryKeys';
 import { loadIntegrationTeamOverview } from '../services/overview';
 import { useOverview } from './useOverview';
 

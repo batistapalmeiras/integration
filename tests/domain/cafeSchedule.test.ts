@@ -8,7 +8,7 @@ import {
   isSeatedInUpcomingCoffee,
   selectOpenCoffeeEvents,
   upcomingCoffeeEvent,
-} from '../../src/domain/cafeSchedule';
+} from '../../src/shared/domain/cafeSchedule';
 
 const past = { id: 'past', event_date: '2026-09-13' };
 const today = { id: 'today', event_date: '2026-09-23' };

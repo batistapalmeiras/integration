@@ -3,8 +3,8 @@ import { Fragment } from 'react';
 // Libs
 import { Empty, maskPhone } from 'bp-kit';
 // Components
-import { Table, TableWrapper, Td, Th, Tr } from '../../../../../components/Table';
-import { TonePill } from '../../../../../components/StatusPill';
+import { Table, TableWrapper, Td, Th, Tr } from '../../../../../shared/components/Table';
+import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
 import { seatsOf } from '../../../model/responses';
 import { Muted } from '../../../styles/index';

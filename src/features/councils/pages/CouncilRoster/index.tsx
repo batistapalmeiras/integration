@@ -4,18 +4,18 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Empty, Skeleton, useModal } from 'bp-kit';
 import { Pencil } from 'lucide-react';
 // Components
-import { CountRow } from '../../../../components/CountRow';
-import { EntryTypeTable } from '../../../../components/EntryTypeTable';
-import { PageHeader } from '../../../../components/PageHeader';
+import { CountRow } from '../../../../shared/components/CountRow';
+import { EntryTypeTable } from '../../../../shared/components/EntryTypeTable';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
 import { useRole } from '../../../access';
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { formatDate } from '../../../../domain/dates';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { formatDate } from '../../../../shared/domain/dates';
 import { CouncilModal } from '../..';
-import { errorMessage } from '../../../../lib/queryCache';
-import { useCouncilRoster } from '../../../../queries/councils';
+import { errorMessage } from '../../../../shared/lib/queryCache';
+import { useCouncilRoster } from '../../../../shared/queries/councils';
 import { AppRoute } from '../../../../routes/paths';
-import { UserRole } from '../../../../types/enums';
+import { UserRole } from '../../../../shared/types/enums';
 
 export function CouncilRosterPage() {
   const { id } = useParams<{ id: string }>();

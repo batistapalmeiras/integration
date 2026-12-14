@@ -1,8 +1,8 @@
 // Local
-import { MemberPhotoFiles } from '../../../domain/memberPhotos';
-import { centeredFrame, frameCrop } from '../../../lib/photoFrame';
-import { loadImage, scaledJpeg, squareJpeg } from '../../../lib/squareImage';
-import { uploadSubmittedPhoto } from '../../../repositories/memberPhotos';
+import { MemberPhotoFiles } from '../../../shared/domain/memberPhotos';
+import { centeredFrame, frameCrop } from '../../../shared/lib/photoFrame';
+import { loadImage, scaledJpeg, squareJpeg } from '../../../shared/lib/squareImage';
+import { uploadSubmittedPhoto } from '../../../shared/repositories/memberPhotos';
 import { CROP_VIEWPORT, ORIGINAL_MAX_SIDE, PHOTO_READ_ERROR, PHOTO_SIZE, THUMB_SIZE } from '../model/constants';
 import { ChosenPhoto, PickedPhoto } from '../model/types';
 

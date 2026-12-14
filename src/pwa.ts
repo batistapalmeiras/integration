@@ -2,7 +2,7 @@
 // Libs
 import { registerSW } from 'virtual:pwa-register';
 // Local
-import { storedValue } from './lib/storage';
+import { storedValue } from './shared/lib/storage';
 
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
 const reloadedForMissingChunk = storedValue<boolean>('reloaded-for-missing-chunk', 'session');

@@ -6,9 +6,9 @@ import { isValidCpf, text, TextInput } from 'bp-kit';
 import { z } from 'zod';
 // Local
 import { MembershipIntro, MembershipStartButton } from '../../..';
-import { Form } from '../../../../../components/PublicPage/styles';
-import { TeamContactError } from '../../../../../components/PublicPage/TeamContactError';
-import { useAsyncAction } from '../../../../../lib/useAsyncAction';
+import { Form } from '../../../../../shared/components/PublicPage/styles';
+import { TeamContactError } from '../../../../../shared/components/PublicPage/TeamContactError';
+import { useAsyncAction } from '../../../../../shared/lib/useAsyncAction';
 import { checkMembershipSignupCpf } from '../../../services/publicMembership';
 
 const cpfSchema = z.object({

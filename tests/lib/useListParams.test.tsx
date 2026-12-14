@@ -4,9 +4,9 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 // Libs
 import { act, renderHook } from '@testing-library/react';
 // Local
-import { ListFilters, PathFilter, slugTable } from '../../src/lib/pathFilters';
-import { storedValue } from '../../src/lib/storage';
-import { pickFrom, pickKeys, useListParams } from '../../src/lib/useListParams';
+import { ListFilters, PathFilter, slugTable } from '../../src/shared/lib/pathFilters';
+import { storedValue } from '../../src/shared/lib/storage';
+import { pickFrom, pickKeys, useListParams } from '../../src/shared/lib/useListParams';
 
 type Key = 'status' | 'kind';
 

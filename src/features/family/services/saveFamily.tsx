@@ -1,7 +1,7 @@
 // Local
-import { FamilyLink, isFamilyRelation } from '../../../domain/family';
-import { invalidateQueries } from '../../../lib/queryCache';
-import { setFamily } from '../../../repositories/family';
+import { FamilyLink, isFamilyRelation } from '../../../shared/domain/family';
+import { invalidateQueries } from '../../../shared/lib/queryCache';
+import { setFamily } from '../../../shared/repositories/family';
 import { FamilyFormValues } from '../model/types';
 
 export async function saveFamily(personId: string, values: FamilyFormValues): Promise<void> {

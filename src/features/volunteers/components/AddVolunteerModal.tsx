@@ -5,10 +5,10 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Button, Form, InfoBox, ModalActions, ModalTitle, Select, Skeleton, useToast } from 'bp-kit';
 import { UserPlus } from 'lucide-react';
 // Local
-import { defaultVolunteerPassword } from '../../../domain/volunteers';
-import { errorMessage } from '../../../lib/queryCache';
+import { defaultVolunteerPassword } from '../../../shared/domain/volunteers';
+import { errorMessage } from '../../../shared/lib/queryCache';
 import { useCandidates } from '../hooks/useCandidates';
-import { UserRole } from '../../../types/enums';
+import { UserRole } from '../../../shared/types/enums';
 import { AddVolunteerFormValues, addVolunteerSchema } from '../model/schemas';
 import { RoleOptions } from './RoleOptions';
 

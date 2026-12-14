@@ -1,9 +1,9 @@
 // React
 import { useEffect, useState } from 'react';
 // Local
-import { errorMessage } from '../../../lib/queryCache';
-import { loadKnownVisitor } from '../../../lib/visitorIdentity';
-import { checkMakeupPhone } from '../../../repositories/publicForms';
+import { errorMessage } from '../../../shared/lib/queryCache';
+import { loadKnownVisitor } from '../../../shared/lib/visitorIdentity';
+import { checkMakeupPhone } from '../../../shared/repositories/publicForms';
 
 const FALLBACK_REASON = 'Não foi possível verificar as aulas que faltam.';
 

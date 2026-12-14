@@ -4,15 +4,15 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Empty, Skeleton, text } from 'bp-kit';
 import { Archive, Check, CircleAlert, Clock, LucideIcon, RotateCcw, Send, X } from 'lucide-react';
 // Components
-import { PageHeader } from '../../../../components/PageHeader';
+import { PageHeader } from '../../../../shared/components/PageHeader';
 // Local
-import { PeopleCount } from '../../../../components/PeopleCount';
-import { TonePill } from '../../../../components/StatusPill';
-import { Table, TableWrapper, Td, Th, Tr } from '../../../../components/Table';
-import { COFFEE_HISTORY_PRESENCE_LABELS, CoffeeHistoryPresence } from '../../../../domain/cafeSchedule';
-import { formatDate } from '../../../../domain/dates';
+import { PeopleCount } from '../../../../shared/components/PeopleCount';
+import { TonePill } from '../../../../shared/components/StatusPill';
+import { Table, TableWrapper, Td, Th, Tr } from '../../../../shared/components/Table';
+import { COFFEE_HISTORY_PRESENCE_LABELS, CoffeeHistoryPresence } from '../../../../shared/domain/cafeSchedule';
+import { formatDate } from '../../../../shared/domain/dates';
 import { AppRoute } from '../../../../routes/paths';
-import { StatusTone } from '../../../../types/person';
+import { StatusTone } from '../../../../shared/types/person';
 import { useHistory } from '../../hooks/useHistory';
 
 const PRESENCE_TONES: Record<CoffeeHistoryPresence, { tone: StatusTone; icon: LucideIcon }> = {

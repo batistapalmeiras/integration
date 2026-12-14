@@ -1,7 +1,7 @@
 // Libs
 import { onlyDigits } from 'bp-kit';
 // Local
-import { createVisitor } from '../../../repositories/people';
+import { createVisitor } from '../../../shared/repositories/people';
 import { CreateVisitorFormValues } from '../model/schemas';
 
 export function useCreateVisitor() {

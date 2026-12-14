@@ -1,5 +1,5 @@
 // Local
-import { MemberProfile, MemberRecord } from '../../../domain/memberRecords';
+import { MemberProfile, MemberRecord } from '../../../shared/domain/memberRecords';
 
 type FieldKind =
   | { kind: 'text'; placeholder?: string; maxLength?: number; numeric?: boolean; mask?: 'cpf' }

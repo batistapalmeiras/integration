@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Components
-import { List } from '../../../components/List';
+import { List } from '../../../shared/components/List';
 
 export const GroupCard = styled.section`
   margin-top: ${({ theme }) => theme.spacing.base};

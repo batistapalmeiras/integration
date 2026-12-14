@@ -1,7 +1,7 @@
 // Local
-import { MembershipEligibility } from '../../../domain/publicMembership';
-import { MaritalStatus, Profession } from '../../../domain/memberRecords';
-import { Address } from '../../../types/address';
+import { MembershipEligibility } from '../../../shared/domain/publicMembership';
+import { MaritalStatus, Profession } from '../../../shared/domain/memberRecords';
+import { Address } from '../../../shared/types/address';
 import { ChosenPhoto } from '../../memberPhoto';
 
 export type MembershipFormValues = Address & {

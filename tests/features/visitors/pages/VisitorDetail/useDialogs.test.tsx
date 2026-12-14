@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 // Local
 import { Person } from '../../../../../src/features/visitors';
 import { useDialogs } from '../../../../../src/features/visitors/pages/VisitorDetail/useDialogs';
-import { UserRole } from '../../../../../src/types/enums';
+import { UserRole } from '../../../../../src/shared/types/enums';
 import { renderScreen } from '../../../../support/render';
 
 const person: Person = {

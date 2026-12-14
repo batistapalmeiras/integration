@@ -1,10 +1,10 @@
 // React
 import { Control } from 'react-hook-form';
 // Components
-import { SelectField } from '../../../components/SelectField';
-import { PageLead } from '../../../components/PublicPage/styles';
+import { SelectField } from '../../../shared/components/SelectField';
+import { PageLead } from '../../../shared/components/PublicPage/styles';
 // Local
-import { PROFESSION_OPTIONS } from '../../../domain/memberRecords';
+import { PROFESSION_OPTIONS } from '../../../shared/domain/memberRecords';
 import { MembershipFormValues } from '../../membershipForm';
 
 interface IProfessionStepProps {

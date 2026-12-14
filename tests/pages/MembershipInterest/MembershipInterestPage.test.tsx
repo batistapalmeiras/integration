@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { MembershipInterestPage } from '../../../src/features/membershipForm/pages/MembershipInterest';
-import { MembershipInterestCheck } from '../../../src/domain/publicMembership';
+import { MembershipInterestCheck } from '../../../src/shared/domain/publicMembership';
 import { renderScreen } from '../../support/render';
 
 const found = (alreadySubmitted: boolean): MembershipInterestCheck => ({

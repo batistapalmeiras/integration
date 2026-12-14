@@ -6,7 +6,7 @@ import { render } from '@testing-library/react';
 import { AuthContext, AuthContextValue, theme } from 'bp-kit';
 import { ThemeProvider } from 'styled-components';
 // Local
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 
 interface Options {
   route?: string;

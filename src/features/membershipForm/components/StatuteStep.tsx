@@ -5,8 +5,8 @@ import { Control, Controller } from 'react-hook-form';
 import { Checkbox, Typography } from 'bp-kit';
 import { BookOpen, CheckCircle2 } from 'lucide-react';
 // Local
-import { ErrorMsg } from '../../../components/PublicPage/styles';
-import { STATUTE_CHAPTERS, StatuteChapter } from '../../../domain/statute';
+import { ErrorMsg } from '../../../shared/components/PublicPage/styles';
+import { STATUTE_CHAPTERS, StatuteChapter } from '../../../shared/domain/statute';
 import { MembershipFormValues } from '../model/types';
 import { ChapterCard, ChapterList, ChapterStatus, ChapterText, ChapterTitle } from '../styles/StatuteStep';
 import { ChapterNumber } from '../styles/index';

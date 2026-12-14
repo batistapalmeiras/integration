@@ -2,10 +2,10 @@
 import { Button, InfoBox, Skeleton, Typography } from 'bp-kit';
 import { Check, Clock, Coffee, GraduationCap, Info, X } from 'lucide-react';
 // Local
-import { FormActions } from '../../../../../components/FormLayout';
-import { PersonCoffeeAttendance, canMarkCoffeeAttendance } from '../../../../../domain/cafeSchedule';
-import { formatDate, todayKey } from '../../../../../domain/dates';
-import { classInviteMessage } from '../../../../../domain/whatsapp';
+import { FormActions } from '../../../../../shared/components/FormLayout';
+import { PersonCoffeeAttendance, canMarkCoffeeAttendance } from '../../../../../shared/domain/cafeSchedule';
+import { formatDate, todayKey } from '../../../../../shared/domain/dates';
+import { classInviteMessage } from '../../../../../shared/domain/whatsapp';
 import { Person } from '../../../model/types';
 import { Hint } from '../../../components/Hint';
 import { StageNote } from '../styles/CoffeeStagePanel';

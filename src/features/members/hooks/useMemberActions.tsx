@@ -1,8 +1,8 @@
 // Local
-import { invalidateQueries, markPipelineStale } from '../../../lib/queryCache';
-import { queryKeys } from '../../../lib/queryKeys';
-import { savePersonCommunity } from '../../../repositories/communityGroups';
-import { setRegistrationConfirmed } from '../../../repositories/memberRecords';
+import { invalidateQueries, markPipelineStale } from '../../../shared/lib/queryCache';
+import { queryKeys } from '../../../shared/lib/queryKeys';
+import { savePersonCommunity } from '../../../shared/repositories/communityGroups';
+import { setRegistrationConfirmed } from '../../../shared/repositories/memberRecords';
 
 export function useMemberActions(personId: string) {
   const setConfirmed = async (confirmed: boolean) => {

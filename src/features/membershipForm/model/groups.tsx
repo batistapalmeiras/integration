@@ -1,7 +1,7 @@
 // Libs
 import { MultiSelectOption } from 'bp-kit';
 // Local
-import { SmallGroupOption } from '../../../domain/publicMembership';
+import { SmallGroupOption } from '../../../shared/domain/publicMembership';
 import { SMALL_GROUP_MINISTRIES, SMALL_GROUP_MINISTRY_OPTION } from './constants';
 
 export function smallGroupLabel(group: SmallGroupOption): string {

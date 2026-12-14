@@ -5,10 +5,10 @@ import { useForm } from 'react-hook-form';
 import { isValidCpf, text, TextInput, Typography } from 'bp-kit';
 import { z } from 'zod';
 // Components
-import { ErrorBlock, ErrorMsg, Form } from '../../../components/PublicPage/styles';
+import { ErrorBlock, ErrorMsg, Form } from '../../../shared/components/PublicPage/styles';
 // Local
-import { SavedMemberData } from '../../../domain/memberUpdate';
-import { useAsyncAction } from '../../../lib/useAsyncAction';
+import { SavedMemberData } from '../../../shared/domain/memberUpdate';
+import { useAsyncAction } from '../../../shared/lib/useAsyncAction';
 import { MembershipStartButton } from '../../membershipForm';
 import { checkMemberUpdateCpf } from '../services/memberUpdate';
 

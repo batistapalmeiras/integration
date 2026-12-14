@@ -1,6 +1,6 @@
 // Local
-import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../lib/pathFilters';
-import { STATUS_LABELS, VISITOR_QUEUE_STATUSES } from '../types/person';
+import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../shared/lib/pathFilters';
+import { STATUS_LABELS, VISITOR_QUEUE_STATUSES } from '../shared/types/person';
 import { AppRoute } from './paths';
 
 export type VisitorFilterKey = 'status';

@@ -1,7 +1,7 @@
 // Libs
 import { parseDateKey, toDateKey } from 'bp-kit';
 // Local
-import { isFutureDate, monthsBefore, todayKey, weekDateKeys } from '../../src/domain/dates';
+import { isFutureDate, monthsBefore, todayKey, weekDateKeys } from '../../src/shared/domain/dates';
 
 describe('date keys', () => {
   it('round-trips a local date through its yyyy-mm-dd key', () => {

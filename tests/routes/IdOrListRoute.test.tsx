@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 // Local
 import { IdOrListRoute } from '../../src/routes/IdOrListRoute';
-import { UserRole } from '../../src/types/enums';
+import { UserRole } from '../../src/shared/types/enums';
 import { renderScreen } from '../support/render';
 
 const ID = '5f3c2b1a-9d8e-4f7a-b6c5-1234567890ab';
