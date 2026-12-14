@@ -1,9 +1,7 @@
 // Local
-import {
-  SignupFormValues,
-  signupFormSchema,
-  toSignupAnswers,
-} from '../../../../src/pages/IntegrationSignup/validators/schema';
+import { toSignupAnswers } from '../../../../src/features/integrationSignup/model/answers';
+import { signupFormSchema } from '../../../../src/features/integrationSignup/model/schemas';
+import { SignupFormValues } from '../../../../src/features/integrationSignup/model/types';
 
 const complete: SignupFormValues = {
   name: 'Ana Lima',

@@ -1,5 +1,5 @@
 // Local
-import { agendaEntries } from '../../../src/pages/Dashboard/components/AgendaPanel';
+import { agendaEntries } from '../../../src/features/dashboard/model/agenda';
 
 describe('agenda entries', () => {
   it('puts the coffee, the next turma and the classes under way in date order', () => {

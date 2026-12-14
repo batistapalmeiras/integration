@@ -16,18 +16,18 @@ function lazyPage<Module extends Record<Key, ComponentType<any>>, Key extends ke
   );
 }
 
-export const LoginPage = lazyPage(() => import('../pages/Auth'), 'LoginPage');
-export const ForgotPasswordPage = lazyPage(() => import('../pages/Auth'), 'ForgotPasswordPage');
-export const ResetPasswordPage = lazyPage(() => import('../pages/Auth'), 'ResetPasswordPage');
-export const AuthPages = lazyPage(() => import('../pages/Auth'), 'AuthPages');
+export const LoginPage = lazyPage(() => import('../features/access/pages/Auth'), 'LoginPage');
+export const ForgotPasswordPage = lazyPage(() => import('../features/access/pages/Auth'), 'ForgotPasswordPage');
+export const ResetPasswordPage = lazyPage(() => import('../features/access/pages/Auth'), 'ResetPasswordPage');
+export const AuthPages = lazyPage(() => import('../features/access/pages/Auth'), 'AuthPages');
 
-export const IntegrationSignupPage = lazyPage(() => import('../pages/IntegrationSignup'), 'IntegrationSignupPage');
-export const MakeupAttendancePage = lazyPage(() => import('../pages/MakeupAttendance'), 'MakeupAttendancePage');
+export const IntegrationSignupPage = lazyPage(() => import('../features/integrationSignup'), 'IntegrationSignupPage');
+export const MakeupAttendancePage = lazyPage(() => import('../features/makeupAttendance'), 'MakeupAttendancePage');
 export const MembershipInterestPage = lazyPage(() => import('../features/membershipForm/pages/MembershipInterest'), 'MembershipInterestPage');
 export const MembershipSignupPage = lazyPage(() => import('../features/membershipForm/pages/MembershipSignup'), 'MembershipSignupPage');
 export const MemberUpdatePage = lazyPage(() => import('../features/memberUpdate'), 'MemberUpdatePage');
 
-export const DashboardPage = lazyPage(() => import('../pages/Dashboard'), 'DashboardPage');
+export const DashboardPage = lazyPage(() => import('../features/dashboard'), 'DashboardPage');
 export const ProfilePage = lazyPage(() => import('../features/members/pages/Profile'), 'ProfilePage');
 export const ViewRolePage = lazyPage(() => import('../features/members/pages/ViewRole'), 'ViewRolePage');
 
@@ -48,7 +48,7 @@ export const ConsolidationHistoryPage = lazyPage(
   'ConsolidationHistoryPage',
 );
 export const BirthdaysPage = lazyPage(() => import('../features/birthdays'), 'BirthdaysPage');
-export const NeighborhoodMapPage = lazyPage(() => import('../pages/NeighborhoodMap'), 'NeighborhoodMapPage');
+export const NeighborhoodMapPage = lazyPage(() => import('../features/members/pages/NeighborhoodMap'), 'NeighborhoodMapPage');
 export const MinistriesPage = lazyPage(() => import('../features/community/pages/Ministries'), 'MinistriesPage');
 export const SmallGroupsPage = lazyPage(() => import('../features/community/pages/SmallGroups'), 'SmallGroupsPage');
 export const CommunityGroupDetailPage = lazyPage(

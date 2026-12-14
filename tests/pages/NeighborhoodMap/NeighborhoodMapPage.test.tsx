@@ -4,7 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { NeighborhoodMapPage } from '../../../src/pages/NeighborhoodMap';
+import { NeighborhoodMapPage } from '../../../src/features/members/pages/NeighborhoodMap';
 import { membersPath } from '../../../src/routes/membersPath';
 import { listMemberAddresses } from '../../../src/repositories/neighborhoods';
 import { AppRoute } from '../../../src/routes/paths';

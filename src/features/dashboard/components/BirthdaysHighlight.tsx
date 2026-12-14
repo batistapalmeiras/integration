@@ -1,0 +1,72 @@
+// Libs
+import { Skeleton, text } from "bp-kit";
+import { ChevronRight } from "lucide-react";
+// Components
+import { DateBadge } from "../../../components/DateBadge";
+import { birthdayMonth, birthdaysInMonth, birthdaysInWeek, isBirthdayToday } from "../../../domain/birthdays";
+import { todayKey } from "../../../domain/dates";
+import { useMemberBirthdays } from "../../../queries/person";
+import { NAV_ITEMS } from "../../../routes/navigation";
+// Local
+import { birthdayDetail } from "../model/birthdays";
+import {
+  AgendaItem,
+  AgendaList,
+  AgendaTitle,
+  PanelTitle,
+  Detail,
+  Panel,
+  PanelText,
+  ViewAllButton,
+} from "../styles";
+import { AreaHeading } from "../styles/BirthdaysHighlight";
+
+export function BirthdaysHeading({ area }: { area: string }) {
+  const { data } = useMemberBirthdays();
+  const today = todayKey();
+  const monthTotal = birthdaysInMonth(data ?? [], birthdayMonth(today)).length;
+
+  return (
+    <AreaHeading $area={area}>
+      <PanelTitle id="birthdays-title">Aniversariantes da semana</PanelTitle>
+      {monthTotal > 0 && (
+        <ViewAllButton to={NAV_ITEMS.birthdays.path}>
+          Ver todos
+          <ChevronRight size={16} aria-hidden="true" />
+        </ViewAllButton>
+      )}
+    </AreaHeading>
+  );
+}
+
+export function BirthdaysHighlight() {
+  const { data, loading, error } = useMemberBirthdays();
+  const today = todayKey();
+  const week = birthdaysInWeek(data ?? [], today);
+
+  return (
+    <Panel aria-labelledby="birthdays-title">
+      {loading && <Skeleton $h="120px" />}
+      {!loading && !!error && <PanelText>{text.feedback.loadError}</PanelText>}
+      {!loading && !error && week.length === 0 && (
+        <PanelText>Nenhum membro faz aniversário esta semana.</PanelText>
+      )}
+      {week.length > 0 && (
+        <AgendaList>
+          {week.map((birthday) => (
+            <AgendaItem key={birthday.personId}>
+              <DateBadge
+                date={birthday.birthDate}
+                strong={isBirthdayToday(birthday.birthDate, today)}
+              />
+              <span>
+                <AgendaTitle>{birthday.name}</AgendaTitle>
+                <Detail>{birthdayDetail(birthday, today)}</Detail>
+              </span>
+            </AgendaItem>
+          ))}
+        </AgendaList>
+      )}
+    </Panel>
+  );
+}

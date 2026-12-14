@@ -1,7 +1,7 @@
 // Libs
 import { screen } from '@testing-library/react';
 // Local
-import { IntroStep } from '../../../src/pages/IntegrationSignup/components/IntroStep';
+import { IntroStep } from '../../../src/features/integrationSignup/components/IntroStep';
 import { getActiveCohortSchedule } from '../../../src/repositories/publicForms';
 import { renderScreen } from '../../support/render';
 

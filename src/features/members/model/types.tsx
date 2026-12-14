@@ -1,4 +1,5 @@
 // Local
+import { NeighborhoodStat } from '../../../domain/neighborhoods';
 import { AgeGroup } from '../../../domain/ageGroups';
 import { EntryType } from '../../../types/church';
 import { Gender, MaritalStatus, MembershipStatus } from '../../../domain/memberRecords';
@@ -19,3 +20,13 @@ export interface MemberFilters {
 }
 
 export type MemberSort = 'name_asc' | 'name_desc';
+
+export interface MapPlace extends NeighborhoodStat {
+  position: google.maps.LatLngLiteral;
+}
+
+export type GoogleMapsState =
+  | { status: 'loading' }
+  | { status: 'missing-key' }
+  | { status: 'error' }
+  | { status: 'ready'; maps: typeof google.maps };

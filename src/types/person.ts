@@ -89,7 +89,7 @@ const AWAITING_MEMBERSHIP_INTEREST_META = {
 
 export type ClassProgressStatus = 'awaiting_makeup' | 'awaiting_form' | 'form_filled';
 
-export const CLASS_PROGRESS_META: Record<
+const CLASS_PROGRESS_META: Record<
   ClassProgressStatus,
   { label: string; compactLabel: string; tone: StatusTone; icon: ComponentType<{ size?: number }> }
 > = {

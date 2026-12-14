@@ -2,8 +2,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
-import { MakeupAttendancePage } from '../../../src/pages/MakeupAttendance';
-import { MakeupLessons } from '../../../src/repositories/publicForms';
+import { MakeupAttendancePage } from '../../../src/features/makeupAttendance';
+import { MakeupLessons } from '../../../src/domain/publicClasses';
 import { renderScreen } from '../../support/render';
 
 const { checkMakeupPhone, confirmMakeupLesson } = vi.hoisted(() => ({

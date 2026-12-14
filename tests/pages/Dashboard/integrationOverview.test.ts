@@ -1,5 +1,5 @@
 // Local
-import { loadIntegrationOverview } from '../../../src/pages/Dashboard/hooks/integrationOverview';
+import { loadIntegrationOverview } from '../../../src/features/dashboard/services/overview';
 
 vi.mock('../../../src/repositories/cafeSchedule', () => ({ getUpcomingCoffeeRoster: vi.fn().mockResolvedValue(null) }));
 vi.mock('../../../src/repositories/classesRoster', () => ({

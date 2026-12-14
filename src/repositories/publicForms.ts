@@ -1,5 +1,6 @@
 // Local
 import { supabase } from '../lib/supabase';
+import { CohortSchedule, IntegrationSignupAnswers, MakeupLessons } from '../domain/publicClasses';
 import { MemberUpdateAnswers, SavedMemberData } from '../domain/memberUpdate';
 import {
   MembershipEligibility,
@@ -7,24 +8,6 @@ import {
   MembershipInterestCheck,
   SmallGroupOption,
 } from '../domain/publicMembership';
-
-export interface CohortSchedule {
-  cohort_name: string;
-  lesson_dates: string[];
-}
-
-export interface IntegrationSignupAnswers {
-  previousChurch: string;
-  baptismInfo: string;
-  conversionTestimony: string;
-  maritalStatusStory: string;
-}
-
-export interface MakeupLessons {
-  personName: string;
-  cohortName: string;
-  lessonNumbers: number[];
-}
 
 interface LessonsProgressRow {
   lessons_attended: number;
