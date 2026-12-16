@@ -23,6 +23,7 @@ export const queryKeys = {
   memberAddresses: ['people', 'addresses'] as const,
   consolidationQueue: ['people', 'consolidation-queue'] as const,
   consolidationHistory: ['people', 'consolidation-history'] as const,
+  linkedGroupIds: (personId: string, kind: string) => ['person', personId, 'linked-groups', kind] as const,
 
   person: (id: string) => ['person', id] as const,
   personCoffeeAttendance: (id: string, status: string) => ['person', id, 'coffee-attendance', status] as const,

@@ -3,6 +3,7 @@ import {
   answerConsolidation,
   listConsolidationHistory,
   listConsolidationQueue,
+  listLinkedGroupIds,
   redirectConsolidation,
 } from '../../src/shared/repositories/consolidations';
 
@@ -79,7 +80,12 @@ const { supabase, rpc } = vi.hoisted(() => {
         select: () =>
           table === 'consolidation_queue'
             ? result(data.queue)
-            : { is: () => result(data.open), not: () => ({ order: () => result(data.closed) }) },
+            : {
+                is: () => result(data.open),
+                not: () => ({ order: () => result(data.closed) }),
+                eq: () =>
+                  result(table === 'person_ministries' ? [{ ministry_id: 'm1' }] : [{ small_group_id: 'g1' }, { small_group_id: 'g2' }]),
+              },
       }),
     },
   };
@@ -134,6 +140,13 @@ describe('listConsolidationHistory', () => {
         outcome: 'consolidated',
       },
     ]);
+  });
+});
+
+describe('listLinkedGroupIds', () => {
+  it('lists the small groups or the ministries the person already belongs to', async () => {
+    expect(await listLinkedGroupIds('p1', 'small_group')).toEqual(['g1', 'g2']);
+    expect(await listLinkedGroupIds('p1', 'ministry')).toEqual(['m1']);
   });
 });
 

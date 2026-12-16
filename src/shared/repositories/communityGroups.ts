@@ -230,6 +230,16 @@ async function listMinistryPeople(id: string): Promise<PersonInGroup[]> {
   return (data ?? []).map((row) => toPersonInGroup(row.person)).sort(byName);
 }
 
+async function moveBetweenGroups(personId: string, kind: 'small_group' | 'ministry', fromId: string, toId: string): Promise<void> {
+  const { error } = await supabase.rpc('move_person_group', {
+    p_person_id: personId,
+    p_kind: kind,
+    p_from_id: fromId,
+    p_to_id: toId,
+  });
+  if (error) throw error;
+}
+
 async function syncPersonMinistries(personId: string, ministryIds: string[]): Promise<void> {
   const [links, manual] = await Promise.all([
     supabase.from('person_ministries').select('ministry_id').eq('person_id', personId),
@@ -241,6 +251,10 @@ async function syncPersonMinistries(personId: string, ministryIds: string[]): Pr
   const wanted = ministryIds.filter(isManual);
   const removed = current.filter((id) => !wanted.includes(id));
   const added = wanted.filter((id) => !current.includes(id));
+  if (removed.length === 1 && added.length === 1) {
+    await moveBetweenGroups(personId, 'ministry', removed[0], added[0]);
+    return;
+  }
   if (removed.length > 0) {
     const result = await supabase.from('person_ministries').delete().eq('person_id', personId).in('ministry_id', removed);
     if (result.error) throw result.error;
@@ -262,6 +276,10 @@ async function syncPersonSmallGroups(personId: string, smallGroupIds: string[]):
   const current = data.map((row) => row.small_group_id);
   const removed = current.filter((id) => !smallGroupIds.includes(id));
   const added = smallGroupIds.filter((id) => !current.includes(id));
+  if (removed.length === 1 && added.length === 1) {
+    await moveBetweenGroups(personId, 'small_group', removed[0], added[0]);
+    return;
+  }
   if (removed.length > 0) {
     const result = await supabase
       .from('person_small_groups')

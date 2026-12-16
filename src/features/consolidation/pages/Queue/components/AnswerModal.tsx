@@ -10,6 +10,7 @@ import { CONSOLIDATION_KIND_LABELS, ConsolidationAnswer, ConsolidationItem } fro
 import { formatTimestampDate } from '../../../../../shared/domain/dates';
 import { errorMessage } from '../../../../../shared/lib/queryCache';
 import { CurrentTag, TargetList, TargetOption } from '../styles/AnswerModal';
+import { useLinkedGroupIds } from '../../../../../shared/queries/consolidations';
 import { useMinistries, useSmallGroups } from '../../../../../shared/queries/reference';
 import { useAnswerActions } from '../../../hooks/useAnswerActions';
 
@@ -48,7 +49,11 @@ export function AnswerModal({ item, close }: IAnswerModalProps) {
   const redirect = () =>
     run(() => actions.redirect(targetId), 'Não foi possível redirecionar a pessoa.');
 
-  const targets = item.kind === 'small_group' ? smallGroups : ministries;
+  const linkedIds = useLinkedGroupIds(item.personId, item.kind, step === 'redirect').data ?? [];
+
+  const targets = (item.kind === 'small_group' ? smallGroups : ministries).filter(
+    (group) => group.id === item.groupId || !linkedIds.includes(group.id),
+  );
 
   if (step === 'remove') {
     return (

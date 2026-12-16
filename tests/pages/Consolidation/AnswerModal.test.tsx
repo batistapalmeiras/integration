@@ -9,7 +9,13 @@ import { UserRole } from '../../../src/shared/types/enums';
 import { renderScreen } from '../../support/render';
 
 vi.mock('../../../src/shared/queries/reference', () => ({
-  useSmallGroups: () => ({ data: [{ id: 'g1', name: 'Doris' }, { id: 'g2', name: 'Marcos' }] }),
+  useSmallGroups: () => ({
+    data: [
+      { id: 'g1', name: 'Doris' },
+      { id: 'g2', name: 'Marcos' },
+      { id: 'g3', name: 'Paulo' },
+    ],
+  }),
   useMinistries: () => ({ data: [{ id: 'm1', name: 'Louvor' }, { id: 'm2', name: 'Recepção' }] }),
 }));
 
@@ -18,7 +24,10 @@ vi.mock('../../../src/shared/repositories/consolidations', () => ({
   redirectConsolidation: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../../src/shared/queries/consolidations', () => ({ refreshConsolidations: vi.fn().mockResolvedValue([]) }));
+vi.mock('../../../src/shared/queries/consolidations', () => ({
+  refreshConsolidations: vi.fn().mockResolvedValue([]),
+  useLinkedGroupIds: () => ({ data: ['g1', 'g3'] }),
+}));
 
 const item: ConsolidationItem = {
   id: 'c1',
@@ -44,6 +53,12 @@ describe('redirecting a person in consolidation', () => {
     expect(screen.queryByRole('radio', { name: 'Louvor' })).not.toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Doris/ })).toBeDisabled();
     expect(screen.getByRole('radio', { name: 'Marcos' })).toBeEnabled();
+  });
+
+  it('hides the groups the person already belongs to', async () => {
+    await openRedirect();
+
+    expect(screen.queryByRole('radio', { name: 'Paulo' })).not.toBeInTheDocument();
   });
 
   it('only redirects after a group is chosen', async () => {

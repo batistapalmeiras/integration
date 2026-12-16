@@ -73,6 +73,17 @@ export async function listConsolidationHistory(): Promise<ConsolidationRecord[]>
   });
 }
 
+export async function listLinkedGroupIds(personId: string, kind: ConsolidationKind): Promise<string[]> {
+  if (kind === 'small_group') {
+    const { data, error } = await supabase.from('person_small_groups').select('small_group_id').eq('person_id', personId);
+    if (error) throw error;
+    return data.map((row) => row.small_group_id);
+  }
+  const { data, error } = await supabase.from('person_ministries').select('ministry_id').eq('person_id', personId);
+  if (error) throw error;
+  return data.map((row) => row.ministry_id);
+}
+
 export async function answerConsolidation(id: string, answer: ConsolidationAnswer): Promise<void> {
   const { error } = await supabase.rpc('close_consolidation', { p_consolidation_id: id, p_outcome: answer });
   if (error) throw error;
