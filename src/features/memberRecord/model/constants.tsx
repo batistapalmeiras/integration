@@ -46,7 +46,7 @@ export const MEMBER_RECORD_SECTIONS: RecordSection[] = [
         label: 'Profissão',
         kind: 'select',
         labels: PROFESSION_LABELS,
-        emptyLabel: 'Não informado',
+        emptyLabel: 'Selecione',
         searchable: true,
       },
     ],

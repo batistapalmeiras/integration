@@ -22,7 +22,7 @@ export const memberRecordSchema = (optionalPhone: boolean) =>
       birthDate: optional,
       gender: z.enum(['male', 'female', '']),
       maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced', 'stable_union', '']),
-      profession: z.custom<Profession | ''>((value) => typeof value === 'string' && (value === '' || toProfession(value) !== '')),
+      profession: z.custom<Profession | ''>((value) => typeof value === 'string' && toProfession(value) !== '', 'Selecione a profissão'),
       addressZip: optional,
       addressStreet: optional,
       addressNumber: optional,

@@ -79,8 +79,13 @@ describe('sectionResolver', () => {
   });
 
   it('blocks the save when a field of the section is invalid', async () => {
-    const result = await resolve('personal', { ...blank, cpf: '111.111.111-11' });
+    const result = await resolve('personal', { ...blank, profession: 'biomedical_professional', cpf: '111.111.111-11' });
     expect(Object.keys(result.errors)).toEqual(['cpf']);
+  });
+
+  it('blocks the personal data save while the profession is empty', async () => {
+    const result = await resolve('personal', blank);
+    expect(Object.keys(result.errors)).toEqual(['profession']);
   });
 
   it('asks for the phone unless the person came from the membership signup', async () => {

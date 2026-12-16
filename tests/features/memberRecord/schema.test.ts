@@ -16,3 +16,17 @@ describe('member record CPF', () => {
     expect(cpfError('529.982.247')).toBe('CPF inválido. Confira os números.');
   });
 });
+
+const professionError = (profession: string) =>
+  memberRecordSchema(false).shape.profession.safeParse(profession).error?.issues[0]?.message ?? null;
+
+describe('member record profession', () => {
+  it('is required', () => {
+    expect(professionError('')).toBe('Selecione a profissão');
+    expect(professionError('not_a_profession')).toBe('Selecione a profissão');
+  });
+
+  it('accepts a listed profession', () => {
+    expect(professionError('biomedical_professional')).toBeNull();
+  });
+});
