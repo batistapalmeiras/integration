@@ -1,7 +1,7 @@
 // React
 import { ChangeEvent, InputHTMLAttributes } from 'react';
 // Libs
-import { BaseInput, InputField } from 'bp-kit';
+import { BaseInput, ClearableInput } from 'bp-kit';
 
 interface ITextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> {
   label?: string;
@@ -13,10 +13,11 @@ interface ITextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'o
 export function TextField({ label, error, onChange, ...rest }: ITextFieldProps) {
   return (
     <BaseInput label={label} error={error}>
-      <InputField
+      <ClearableInput
         {...rest}
         aria-invalid={!!error}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
+        onClear={() => onChange('')}
       />
     </BaseInput>
   );
