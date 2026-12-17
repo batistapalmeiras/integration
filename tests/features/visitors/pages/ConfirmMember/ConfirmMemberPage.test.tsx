@@ -62,10 +62,6 @@ vi.mock('../../../../../src/shared/repositories/family', async (importOriginal) 
   listFamilyTraits: vi.fn().mockResolvedValue({}),
 }));
 vi.mock('../../../../../src/shared/repositories/personSensitive', () => ({ getPersonSensitive: vi.fn().mockResolvedValue(null) }));
-vi.mock('../../../../../src/shared/repositories/membership', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../../../src/shared/repositories/membership')>()),
-  listMembershipAlerts: vi.fn().mockResolvedValue([]),
-}));
 vi.mock('../../../../../src/shared/repositories/communityGroups', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../../../src/shared/repositories/communityGroups')>()),
   listSmallGroups: vi.fn().mockResolvedValue([]),

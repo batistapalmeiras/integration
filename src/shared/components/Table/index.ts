@@ -81,19 +81,6 @@ export const Td = styled.td<{ $hideOnMobile?: boolean; $truncate?: boolean; $shr
     `}
 `;
 
-export const ReviewFlag = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xxs};
-  font-size: ${({ theme }) => theme.typography.captionSm.fontSize};
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.danger};
-
-  svg {
-    flex-shrink: 0;
-  }
-`;
-
 export const WideLabel = styled.span`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;

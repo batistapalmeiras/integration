@@ -6,7 +6,6 @@ import { listMemberBirthdays } from '../repositories/birthdays';
 import { getPersonLessonMakeups } from '../repositories/lessonMakeups';
 import { getFamily, listFamilyTraits } from '../repositories/family';
 import { getMemberPage, getPersonRecords } from '../repositories/memberRecords';
-import { listMembershipAlerts } from '../repositories/membership';
 import { listPersonNotes } from '../repositories/personNotes';
 import { listMemberEvents } from '../repositories/memberEvents';
 import { getOwnPersonId, getPersonAccessRole } from '../repositories/profiles';
@@ -50,9 +49,6 @@ export const useVisitorEvents = (personId: string) =>
 
 export const useMemberEvents = (personId: string) =>
   useQuery(queryKeys.memberEvents(personId), () => listMemberEvents(personId), { enabled: !!personId });
-
-export const useMembershipAlerts = (personId: string) =>
-  useQuery(queryKeys.membershipAlerts(personId), () => listMembershipAlerts([personId]), { enabled: !!personId });
 
 export const useFamily = (personId: string) =>
   useQuery(queryKeys.personFamily(personId), () => getFamily(personId), { enabled: !!personId });

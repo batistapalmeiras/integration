@@ -7,7 +7,6 @@ import { Button, Empty, Form, InfoBox, Select, Skeleton, useModal, useToast } fr
 import { Check, Plus } from 'lucide-react';
 // Components
 import { EndActions, FieldGrid, Section, SectionDivider, Sections } from '../../../../shared/components/FormLayout';
-import { MembershipAlerts } from '../../../../shared/components/MembershipAlerts';
 import { Columns, WideContent } from '../../../../shared/components/PageColumns';
 import { PageHeader } from '../../../../shared/components/PageHeader';
 import { PersonPhoto } from '../../../../shared/components/PersonPhoto';
@@ -124,7 +123,6 @@ function ConfirmMemberForm({ person, smallGroupIds, family, sensitive, councils,
             <PanelTitle>Respostas da ficha</PanelTitle>
             <EntryList entries={membershipCommunityEntries(sensitive)} />
           </Section>
-          <MembershipAlerts personId={person.id} boxed />
         </Answers>
 
         <Form onSubmit={submit}>

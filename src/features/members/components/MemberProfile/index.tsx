@@ -9,7 +9,6 @@ import { PageHeader } from '../../../../shared/components/PageHeader';
 import { Panel } from '../../../../shared/components/Panel';
 // Local
 import { InfoLine, InfoPanel } from '../../../../shared/components/InfoLine';
-import { MembershipAlerts } from '../../../../shared/components/MembershipAlerts';
 import { DirectSignupFlag } from '../../../../shared/components/DirectSignupFlag';
 import { TonePill } from '../../../../shared/components/StatusPill';
 import { isDirectSignup } from '../../../../shared/domain/origin';
@@ -211,8 +210,6 @@ export function MemberProfile({ id }: IMemberProfileProps) {
           </HeroCards>
         </HeroGrid>
       </HeroFrame>
-
-      <MembershipAlerts personId={id} onlyPending />
 
       <RecordColumns>
         <RecordColumn>

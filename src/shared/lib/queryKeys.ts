@@ -42,7 +42,6 @@ export const queryKeys = {
   personFamily: (id: string) => ['person', id, 'family'] as const,
   personNotes: (id: string) => ['person', id, 'notes'] as const,
   personPhoto: (id: string) => ['person', id, 'photo'] as const,
-  membershipAlerts: (id: string) => ['person', id, 'membership-alerts'] as const,
 
   coffeeBoard: ['coffee', 'board'] as const,
   coffeeHistory: ['coffee', 'history'] as const,
