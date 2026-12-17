@@ -9,6 +9,24 @@ export const NeighborhoodList = styled.ul`
   list-style: none;
 `;
 
+export const CitySection = styled.section`
+  &:not(:first-child) {
+    margin-top: ${({ theme }) => theme.spacing.base};
+  }
+`;
+
+export const CityHeading = styled.h3`
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
+  margin: 0;
+  padding: ${({ theme }) => theme.spacing.sm} 0;
+  font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.ink};
+`;
+
 export const NeighborhoodBody = styled.span`
   flex: 1;
   min-width: 0;

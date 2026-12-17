@@ -1,5 +1,5 @@
 // Local
-import { formatPercent, neighborhoodKey, summarizeNeighborhoods } from '../../src/shared/domain/neighborhoods';
+import { formatPercent, groupByCity, neighborhoodKey, summarizeNeighborhoods } from '../../src/shared/domain/neighborhoods';
 
 const address = (city: string | null, neighborhood: string | null) => ({
   city,
@@ -73,5 +73,37 @@ describe('formatPercent', () => {
   it('uses one decimal and the comma', () => {
     expect(formatPercent(18.4210526)).toBe('18,4%');
     expect(formatPercent(0.38)).toBe('0,4%');
+  });
+});
+
+describe('groupByCity', () => {
+  const stat = (city: string, neighborhood: string, members: number) => ({
+    key: `${city}-${neighborhood}`,
+    city,
+    neighborhood,
+    members,
+    percent: 0,
+  });
+
+  it('puts each neighborhood under its city, the busiest city first', () => {
+    const groups = groupByCity([
+      stat('Contagem', 'Centro', 9),
+      stat('Belo Horizonte', 'Buritis', 8),
+      stat('Belo Horizonte', 'Diamante', 5),
+      stat('Contagem', 'Eldorado', 2),
+    ]);
+
+    expect(groups.map((group) => [group.city, group.members])).toEqual([
+      ['Belo Horizonte', 13],
+      ['Contagem', 11],
+    ]);
+    expect(groups[0].neighborhoods.map((item) => item.neighborhood)).toEqual(['Buritis', 'Diamante']);
+  });
+
+  it('breaks a tie by the city name', () => {
+    expect(groupByCity([stat('Contagem', 'Centro', 4), stat('Betim', 'Centro', 4)]).map((group) => group.city)).toEqual([
+      'Betim',
+      'Contagem',
+    ]);
   });
 });

@@ -73,5 +73,24 @@ export function summarizeNeighborhoods(addresses: MemberAddress[]): Neighborhood
   };
 }
 
+export interface CityGroup {
+  city: string;
+  members: number;
+  neighborhoods: NeighborhoodStat[];
+}
+
+export function groupByCity(stats: NeighborhoodStat[]): CityGroup[] {
+  const grouped = new Map<string, NeighborhoodStat[]>();
+  stats.forEach((stat) => grouped.set(stat.city, [...(grouped.get(stat.city) ?? []), stat]));
+
+  return [...grouped.entries()]
+    .map(([city, neighborhoods]) => ({
+      city,
+      members: neighborhoods.reduce((sum, stat) => sum + stat.members, 0),
+      neighborhoods,
+    }))
+    .sort((a, b) => b.members - a.members || a.city.localeCompare(b.city, 'pt-BR'));
+}
+
 export const formatPercent = (percent: number): string =>
   `${percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;

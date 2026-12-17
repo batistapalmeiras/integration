@@ -87,7 +87,7 @@ describe('neighborhood map page', () => {
 
       await userEvent.click(await screen.findByRole('button', { name: '2 bairros' }));
       expect(screen.getByRole('button', { name: 'Voltar' })).toBeInTheDocument();
-      const list = screen.getByRole('list', { name: 'Bairros' });
+      const list = screen.getByRole('region', { name: 'Belo Horizonte' });
       expect(within(list).getAllByRole('listitem')).toHaveLength(2);
 
       await userEvent.click(within(list).getByRole('button', { name: /Buritis/ }));
