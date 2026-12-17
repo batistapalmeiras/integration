@@ -2,7 +2,7 @@
 import { MemberEvent, VisitorEvent } from '../types/events';
 import { STATUS_LABELS } from '../types/person';
 import { COUNCIL_APPROVAL_LABEL } from './councils';
-import { isDirectSignup } from './origin';
+import { isDirectSignup, isManualRegistration } from './origin';
 import { formatDate, timestampDateKey } from './dates';
 import { isFamilyRelation, relationLabel } from './family';
 import { isMemberFlag, MEMBER_FLAG_LABELS } from './memberFlags';
@@ -237,6 +237,9 @@ export function membershipTimeline(source: MembershipSource): TimelineEntry[] {
 
   if (source.origin === 'imported') {
     entries.push(entry(timestampDateKey(source.createdAt), source.createdAt, 'Cadastro importado do sistema antigo'));
+  }
+  if (isManualRegistration(source.origin)) {
+    entries.push(entry(timestampDateKey(source.createdAt), source.createdAt, 'Cadastro manual'));
   }
   if (source.membershipInterestSentAt) {
     entries.push(

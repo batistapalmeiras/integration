@@ -249,6 +249,12 @@ describe('membershipTimeline', () => {
     ]);
   });
 
+  it('marks a manual registration', () => {
+    const entries = membershipTimeline({ ...source, origin: 'manual' });
+
+    expect(entries.map((entry) => entry.label)).toContain('Cadastro manual');
+  });
+
   const event = (kind: string, at: string, overrides = {}) => ({
     event: kind,
     at,

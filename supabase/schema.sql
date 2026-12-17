@@ -2946,7 +2946,7 @@ alter table public.people add constraint people_membership_status_check CHECK ((
 
 alter table public.people add constraint people_membership_status_only_members CHECK (((status = 'member'::text) = (membership_status IS NOT NULL)));
 
-alter table public.people add constraint people_origin_check CHECK ((origin = ANY (ARRAY['integration'::text, 'imported'::text, 'membership_signup'::text])));
+alter table public.people add constraint people_origin_check CHECK ((origin = ANY (ARRAY['integration'::text, 'imported'::text, 'membership_signup'::text, 'manual'::text])));
 
 alter table public.people add constraint people_status_check CHECK ((status = ANY (ARRAY['initial_contact'::text, 'retry_contact'::text, 'welcome_coffee'::text, 'pending_signup'::text, 'integration'::text, 'membership_pending'::text, 'member'::text, 'archived'::text])));
 
