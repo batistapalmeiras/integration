@@ -17,6 +17,18 @@ export async function removeMemberFlags(personId: string, flags: MemberFlag[]): 
   if (error) throw error;
 }
 
+export async function filterActiveMembers(personIds: string[]): Promise<string[]> {
+  if (personIds.length === 0) return [];
+  const { data, error } = await supabase
+    .from('people')
+    .select('id')
+    .in('id', personIds)
+    .eq('status', 'member')
+    .eq('membership_status', 'active');
+  if (error) throw error;
+  return data.map((row) => row.id);
+}
+
 export async function listMemberFlags(personId: string): Promise<MemberFlag[]> {
   const { data, error } = await supabase.from('member_flags').select('flag').eq('person_id', personId);
   if (error) throw error;

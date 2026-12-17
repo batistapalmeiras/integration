@@ -2,7 +2,13 @@
 import { MemberFlag } from '../../../shared/domain/memberFlags';
 import { invalidateQueries } from '../../../shared/lib/queryCache';
 import { queryKeys } from '../../../shared/lib/queryKeys';
-import { addMemberFlags, listMemberFlags, removeMemberFlags, saveMemberFlags } from '../../../shared/repositories/memberFlags';
+import {
+  addMemberFlags,
+  filterActiveMembers,
+  listMemberFlags,
+  removeMemberFlags,
+  saveMemberFlags,
+} from '../../../shared/repositories/memberFlags';
 
 export function useFlagActions() {
   const saveFlags = async (personId: string, current: MemberFlag[], next: MemberFlag[]) => {
@@ -17,5 +23,5 @@ export function useFlagActions() {
     await invalidateQueries(queryKeys.memberPage(personId));
   };
 
-  return { saveFlags, flagsOf, shareFlags };
+  return { saveFlags, flagsOf, shareFlags, activeMembersAmong: filterActiveMembers };
 }

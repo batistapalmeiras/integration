@@ -22,9 +22,11 @@ import { errorMessage } from '../../../../../shared/lib/queryCache';
 import { sameItems } from '../../../../../shared/lib/sameItems';
 import { Relative } from '../../../../../shared/domain/family';
 import { useFlagActions } from '../../../hooks/useFlagActions';
+import { FlagRecipient } from '../../../model/types';
+import { FlagShareChecklist } from './FlagShareChecklist';
 
 type SpouseOffer =
-  | { kind: 'flags'; action: 'add' | 'remove'; flags: MemberFlag[] }
+  | { kind: 'flags'; action: 'add' | 'remove'; flags: MemberFlag[]; recipients: FlagRecipient[] }
   | { kind: 'address'; address: MemberAddress };
 
 const flagNamesOf = (flags: MemberFlag[]) => flags.map((flag) => MEMBER_FLAG_LABELS[flag].toLowerCase()).join(' e ');
@@ -34,7 +36,8 @@ const offerTitle = (offer: SpouseOffer) => (offer.kind === 'address' ? 'Endereç
 function offerQuestion(offer: SpouseOffer): string {
   if (offer.kind === 'address') return 'Atualizar o endereço também?';
   const names = flagNamesOf(offer.flags);
-  return offer.action === 'add' ? `Marcar também como ${names}?` : `Também está como ${names}. Desmarcar?`;
+  if (offer.action === 'add') return `Marcar também como ${names}?`;
+  return offer.recipients.length > 1 ? `Também estão como ${names}. Desmarcar?` : `Também está como ${names}. Desmarcar?`;
 }
 
 function offerYes(offer: SpouseOffer): string {
@@ -49,10 +52,20 @@ interface IEditSectionModalProps {
   optionalPhone: boolean;
   flags?: MemberFlag[];
   spouse?: Pick<Relative, 'id' | 'name'> | null;
+  childRelatives?: Pick<Relative, 'id' | 'name'>[];
   close: () => void;
 }
 
-export function EditSectionModal({ personId, record, section, optionalPhone, flags, spouse, close }: IEditSectionModalProps) {
+export function EditSectionModal({
+  personId,
+  record,
+  section,
+  optionalPhone,
+  flags,
+  spouse,
+  childRelatives = [],
+  close,
+}: IEditSectionModalProps) {
   const { show: showToast, toast } = useToast();
 
   const {
@@ -63,7 +76,7 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
     formState: { isSubmitting, isDirty },
   } = useForm<MemberRecord>({ resolver: sectionResolver(section, optionalPhone), defaultValues: record });
 
-  const { saveFlags, flagsOf, shareFlags } = useFlagActions();
+  const { saveFlags, flagsOf, shareFlags, activeMembersAmong } = useFlagActions();
   const [checkedFlags, setCheckedFlags] = useState(flags ?? []);
   const flaggable = !!flags && watch('membershipStatus') === 'active';
   const nextFlags = flaggable ? checkedFlags : [];
@@ -98,51 +111,81 @@ export function EditSectionModal({ personId, record, section, optionalPhone, fla
   });
 
   const spouseOfferAfterSave = async (values: MemberRecord): Promise<SpouseOffer | null> => {
-    if (!spouse) return null;
-    if (section.id === 'address') return isDirty ? { kind: 'address', address: values } : null;
-    return flags ? spouseFlagOffer(spouse.id, flags) : null;
+    if (section.id === 'address') return spouse && isDirty ? { kind: 'address', address: values } : null;
+    return flags ? familyFlagOffer(flags) : null;
   };
 
-  const spouseFlagOffer = async (spouseId: string, current: MemberFlag[]): Promise<SpouseOffer | null> => {
+  const familyFlagOffer = async (current: MemberFlag[]): Promise<SpouseOffer | null> => {
     const added = nextFlags.filter((flag) => !current.includes(flag));
-    if (added.length > 0) return { kind: 'flags', action: 'add', flags: added };
     const removed = flaggable ? current.filter((flag) => !nextFlags.includes(flag)) : [];
-    if (removed.length === 0) return null;
-    const spouseFlags = await flagsOf(spouseId);
-    const shared = removed.filter((flag) => spouseFlags.includes(flag));
-    return shared.length > 0 ? { kind: 'flags', action: 'remove', flags: shared } : null;
+    if (added.length === 0 && removed.length === 0) return null;
+    const relatives = await flaggableRelatives();
+
+    if (added.length > 0) {
+      const recipients = relatives.map((relative) => ({ ...relative, flags: added }));
+      return recipients.length > 0 ? { kind: 'flags', action: 'add', flags: added, recipients } : null;
+    }
+
+    const recipients = (
+      await Promise.all(
+        relatives.map(async (relative) => {
+          const relativeFlags = await flagsOf(relative.id);
+          return { ...relative, flags: removed.filter((flag) => relativeFlags.includes(flag)) };
+        }),
+      )
+    ).filter((recipient) => recipient.flags.length > 0);
+
+    return recipients.length > 0 ? { kind: 'flags', action: 'remove', flags: removed, recipients } : null;
   };
 
-  const applyToSpouse = async (offer: SpouseOffer) => {
-    if (!spouse) return;
+  const flaggableRelatives = async (): Promise<Pick<Relative, 'id' | 'name'>[]> => {
+    const activeChildIds = await activeMembersAmong(childRelatives.map((child) => child.id));
+    return [...(spouse ? [spouse] : []), ...childRelatives.filter((child) => activeChildIds.includes(child.id))];
+  };
+
+  const applyOffer = async (offer: SpouseOffer, selected: FlagRecipient[]) => {
     setSharing(true);
 
     try {
       if (offer.kind === 'address') {
-        await saveAddress(spouse.id, offer.address);
+        if (spouse) await saveAddress(spouse.id, offer.address);
       } else {
-        await shareFlags(offer.action, spouse.id, offer.flags);
+        for (const recipient of selected) await shareFlags(offer.action, recipient.id, recipient.flags);
       }
 
       close();
     } catch (e) {
       setSharing(false);
-      showToast(errorMessage(e) ?? `Não foi possível salvar as alterações de ${spouse.name}.`);
+      showToast(errorMessage(e) ?? 'Não foi possível salvar as alterações dos familiares.');
     }
   };
 
-  if (spouse && spouseOffer) {
+  if (spouseOffer) {
+    const recipients = spouseOffer.kind === 'flags' ? spouseOffer.recipients : [];
+    const single = spouseOffer.kind === 'address' ? spouse : recipients.length === 1 ? recipients[0] : null;
+
     return (
       <>
         <ModalTitle onClose={close}>{offerTitle(spouseOffer)}</ModalTitle>
-        <YesNoPrompt
-          label={offerQuestion(spouseOffer)}
-          subject={spouse.name}
-          disabled={sharing}
-          yesLabel={`${offerYes(spouseOffer)} ${firstNameOf(spouse.name)}`}
-          noLabel="Não"
-          onChange={(apply) => (apply ? applyToSpouse(spouseOffer) : close())}
-        />
+        {single ? (
+          <YesNoPrompt
+            label={offerQuestion(spouseOffer)}
+            subject={single.name}
+            disabled={sharing}
+            yesLabel={`${offerYes(spouseOffer)} ${firstNameOf(single.name)}`}
+            noLabel="Não"
+            onChange={(apply) => (apply ? applyOffer(spouseOffer, recipients) : close())}
+          />
+        ) : (
+          <FlagShareChecklist
+            question={offerQuestion(spouseOffer)}
+            confirmLabel={offerYes(spouseOffer)}
+            recipients={recipients}
+            busy={sharing}
+            onConfirm={(selected) => applyOffer(spouseOffer, selected)}
+            onSkip={close}
+          />
+        )}
         {toast}
       </>
     );

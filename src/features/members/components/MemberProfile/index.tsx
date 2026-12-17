@@ -68,6 +68,7 @@ export function MemberProfile({ id }: IMemberProfileProps) {
   const ministries = community.ministryNames;
   const notes = notesQuery.data ?? [];
   const spouse = family?.find((relative) => relative.relation === 'spouse') ?? null;
+  const childRelatives = family?.filter((relative) => relative.relation === 'child') ?? [];
 
   const smallGroupRoles = (groupId: string) => [
     ...(community.leaderOfSmallGroupIds.includes(groupId) ? ['Líder'] : []),
@@ -123,6 +124,7 @@ export function MemberProfile({ id }: IMemberProfileProps) {
         optionalPhone={canLeavePhoneEmpty(info.origin)}
         flags={section.id === MEMBERSHIP_SECTION ? flags.map((mark) => mark.flag) : undefined}
         spouse={spouse}
+        childRelatives={childRelatives}
         close={close}
       />,
     );

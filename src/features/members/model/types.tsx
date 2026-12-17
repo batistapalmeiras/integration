@@ -19,6 +19,12 @@ export interface MemberFilters {
   neighborhood: string[];
 }
 
+export interface FlagRecipient {
+  id: string;
+  name: string;
+  flags: MemberFlag[];
+}
+
 export type MemberSort = 'name_asc' | 'name_desc';
 
 export interface MapPlace extends NeighborhoodStat {

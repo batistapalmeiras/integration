@@ -8,6 +8,7 @@ import { MEMBER_RECORD_SECTIONS, saveAddress, saveRecord } from '../../../src/fe
 import { EditSectionModal } from '../../../src/features/members/components/MemberProfile/components/EditSectionModal';
 import {
   addMemberFlags,
+  filterActiveMembers,
   listMemberFlags,
   removeMemberFlags,
   saveMemberFlags,
@@ -22,6 +23,7 @@ vi.mock('../../../src/features/memberRecord', async (importOriginal) => ({
 }));
 vi.mock('../../../src/shared/repositories/memberFlags', () => ({
   addMemberFlags: vi.fn().mockResolvedValue(undefined),
+  filterActiveMembers: vi.fn().mockResolvedValue([]),
   listMemberFlags: vi.fn().mockResolvedValue([]),
   removeMemberFlags: vi.fn().mockResolvedValue(undefined),
   saveMemberFlags: vi.fn().mockResolvedValue(undefined),
@@ -53,7 +55,11 @@ const record: MemberRecord = {
 
 const membership = MEMBER_RECORD_SECTIONS.find((section) => section.id === 'membership')!;
 
-const renderModal = (flags: MemberFlag[] = [], spouse: { id: string; name: string } | null = null) => {
+const renderModal = (
+  flags: MemberFlag[] = [],
+  spouse: { id: string; name: string } | null = null,
+  childRelatives: { id: string; name: string }[] = [],
+) => {
   const close = vi.fn();
   renderScreen(
     <EditSectionModal
@@ -63,6 +69,7 @@ const renderModal = (flags: MemberFlag[] = [], spouse: { id: string; name: strin
       optionalPhone={false}
       flags={flags}
       spouse={spouse}
+      childRelatives={childRelatives}
       close={close}
     />,
     { role: UserRole.GeneralAdmin },
@@ -140,6 +147,68 @@ describe('edit section modal', () => {
 
     expect(removeMemberFlags).toHaveBeenCalledWith('p2', ['absent']);
     expect(close).toHaveBeenCalled();
+  });
+});
+
+describe('flag the children too', () => {
+  const kids = [
+    { id: 'c1', name: 'Pedro Lima' },
+    { id: 'c2', name: 'Lia Lima' },
+    { id: 'c3', name: 'Caio Lima' },
+  ];
+
+  afterEach(() => vi.clearAllMocks());
+
+  it('lists the spouse and the active children, and flags only the ones left checked', async () => {
+    vi.mocked(filterActiveMembers).mockResolvedValueOnce(['c1', 'c2']);
+    const close = renderModal([], { id: 'p2', name: 'Bruno Lima' }, kids);
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /Membro ausente/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(screen.getByText('Marcar também como membro ausente?')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Bruno Lima' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Pedro Lima' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Lia Lima' })).toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: 'Caio Lima' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Lia Lima' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Sim, marcar' }));
+
+    expect(addMemberFlags).toHaveBeenCalledWith('p2', ['absent']);
+    expect(addMemberFlags).toHaveBeenCalledWith('c1', ['absent']);
+    expect(addMemberFlags).not.toHaveBeenCalledWith('c2', ['absent']);
+    expect(close).toHaveBeenCalled();
+  });
+
+  it('offers a single active child without a spouse as a plain question', async () => {
+    vi.mocked(filterActiveMembers).mockResolvedValueOnce(['c1']);
+    renderModal([], null, kids);
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /Membro ausente/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Sim, marcar Pedro' }));
+
+    expect(addMemberFlags).toHaveBeenCalledWith('c1', ['absent']);
+  });
+
+  it('offers to unflag only the relatives who are flagged', async () => {
+    vi.mocked(filterActiveMembers).mockResolvedValueOnce(['c1', 'c2']);
+    vi.mocked(listMemberFlags).mockImplementation(async (id) => (id === 'c1' || id === 'p2' ? ['absent'] : []));
+    const close = renderModal(['absent'], { id: 'p2', name: 'Bruno Lima' }, kids);
+
+    await userEvent.click(screen.getByRole('checkbox', { name: /Membro ausente/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(screen.getByText('Também estão como membro ausente. Desmarcar?')).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Lia Lima' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sim, desmarcar' }));
+
+    expect(removeMemberFlags).toHaveBeenCalledWith('p2', ['absent']);
+    expect(removeMemberFlags).toHaveBeenCalledWith('c1', ['absent']);
+    expect(close).toHaveBeenCalled();
+    vi.mocked(listMemberFlags).mockReset().mockResolvedValue([]);
   });
 });
 
