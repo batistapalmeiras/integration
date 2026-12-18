@@ -3,6 +3,8 @@ import { Gender } from './memberRecords';
 
 export const FAMILY_RELATIONS = [
   'spouse',
+  'fiance',
+  'dating',
   'child',
   'grandfather',
   'grandmother',
@@ -22,10 +24,18 @@ export const FAMILY_RELATIONS = [
 
 export type FamilyRelation = (typeof FAMILY_RELATIONS)[number];
 
-const SINGLE_RELATIONS: readonly FamilyRelation[] = ['spouse', 'father', 'mother'];
+const PARTNER_RELATIONS: readonly FamilyRelation[] = ['spouse', 'fiance', 'dating'];
 
-export const availableRelations = (taken: string[]): FamilyRelation[] =>
-  FAMILY_RELATIONS.filter((relation) => !(SINGLE_RELATIONS.includes(relation) && taken.includes(relation)));
+const SINGLE_RELATIONS: readonly FamilyRelation[] = ['father', 'mother'];
+
+export const availableRelations = (taken: string[]): FamilyRelation[] => {
+  const hasPartner = PARTNER_RELATIONS.some((relation) => taken.includes(relation));
+
+  return FAMILY_RELATIONS.filter((relation) => {
+    if (PARTNER_RELATIONS.includes(relation)) return !hasPartner;
+    return !(SINGLE_RELATIONS.includes(relation) && taken.includes(relation));
+  });
+};
 
 interface RelationLabel {
   option: string;
@@ -35,6 +45,8 @@ interface RelationLabel {
 
 const RELATION_LABELS: Record<FamilyRelation, RelationLabel> = {
   spouse: { option: 'Cônjuge' },
+  fiance: { option: 'Noivo(a)', male: 'Noivo', female: 'Noiva' },
+  dating: { option: 'Namorado(a)', male: 'Namorado', female: 'Namorada' },
   child: { option: 'Filho(a)', male: 'Filho', female: 'Filha' },
   grandfather: { option: 'Avô' },
   grandmother: { option: 'Avó' },
@@ -111,6 +123,8 @@ export function fitsRelation(
 
 const RELATION_GROUPS: Record<FamilyRelation, { key: string; plural: string }> = {
   spouse: { key: 'spouse', plural: 'Cônjuges' },
+  fiance: { key: 'fiance', plural: 'Noivos' },
+  dating: { key: 'dating', plural: 'Namorados' },
   child: { key: 'child', plural: 'Filhos' },
   grandfather: { key: 'grandparent', plural: 'Avós' },
   grandmother: { key: 'grandparent', plural: 'Avós' },

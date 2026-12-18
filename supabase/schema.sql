@@ -866,6 +866,8 @@ CREATE OR REPLACE FUNCTION public.family_inverse(p_relation text, p_gender text)
 AS $function$
   select case
     when p_relation = 'spouse' then 'spouse'
+    when p_relation = 'fiance' then 'fiance'
+    when p_relation = 'dating' then 'dating'
     when p_relation = 'child' then case p_gender when 'male' then 'father' when 'female' then 'mother' end
     when p_relation in ('father', 'mother') then 'child'
     when p_relation in ('grandfather', 'grandmother') then 'grandchild'
@@ -2085,7 +2087,7 @@ declare
   v_expected text;
   v_inverse text;
   v_relative_name text;
-  v_spouses integer := 0;
+  v_partners integer := 0;
   v_before jsonb;
   v_fathers integer := 0;
   v_mothers integer := 0;
@@ -2130,10 +2132,10 @@ begin
       raise exception '% está cadastrado(a) com o sexo oposto ao do vínculo escolhido.', v_relative_name;
     end if;
 
-    if v_relation = 'spouse' then
-      v_spouses := v_spouses + 1;
-      if v_spouses > 1 then
-        raise exception 'Só pode haver um cônjuge.';
+    if v_relation in ('spouse', 'fiance', 'dating') then
+      v_partners := v_partners + 1;
+      if v_partners > 1 then
+        raise exception 'Só pode haver um cônjuge, noivo(a) ou namorado(a).';
       end if;
     end if;
 
@@ -2208,7 +2210,7 @@ exception
   when unique_violation then
     get stacked diagnostics v_constraint = constraint_name;
     raise exception '%', case v_constraint
-      when 'family_links_one_spouse_key' then 'Quem já tem cônjuge não pode ter outro.'
+      when 'family_links_one_partner_key' then 'Quem já tem cônjuge, noivo(a) ou namorado(a) não pode ter outro.'
       when 'family_links_one_father_key' then 'Uma das pessoas já tem pai cadastrado.'
       when 'family_links_one_mother_key' then 'Uma das pessoas já tem mãe cadastrada.'
       else 'Escolha cada pessoa uma vez só.'
@@ -2920,7 +2922,7 @@ alter table public.family_hidden add constraint family_hidden_check CHECK ((pers
 
 alter table public.family_links add constraint family_links_check CHECK ((person_id <> relative_id));
 
-alter table public.family_links add constraint family_links_relation_check CHECK ((relation = ANY (ARRAY['spouse'::text, 'child'::text, 'grandfather'::text, 'grandmother'::text, 'father'::text, 'mother'::text, 'sibling'::text, 'grandchild'::text, 'parent_in_law'::text, 'son_in_law'::text, 'daughter_in_law'::text, 'sibling_in_law'::text, 'uncle'::text, 'nephew'::text, 'cousin'::text, 'friend'::text])));
+alter table public.family_links add constraint family_links_relation_check CHECK ((relation = ANY (ARRAY['spouse'::text, 'fiance'::text, 'dating'::text, 'child'::text, 'grandfather'::text, 'grandmother'::text, 'father'::text, 'mother'::text, 'sibling'::text, 'grandchild'::text, 'parent_in_law'::text, 'son_in_law'::text, 'daughter_in_law'::text, 'sibling_in_law'::text, 'uncle'::text, 'nephew'::text, 'cousin'::text, 'friend'::text])));
 
 alter table public.lessons add constraint lessons_number_check CHECK (((number >= 1) AND (number <= 4)));
 
@@ -3058,7 +3060,7 @@ CREATE UNIQUE INDEX family_links_one_father_key ON public.family_links USING btr
 
 CREATE UNIQUE INDEX family_links_one_mother_key ON public.family_links USING btree (person_id) WHERE (relation = 'mother'::text);
 
-CREATE UNIQUE INDEX family_links_one_spouse_key ON public.family_links USING btree (person_id) WHERE (relation = 'spouse'::text);
+CREATE UNIQUE INDEX family_links_one_partner_key ON public.family_links USING btree (person_id) WHERE (relation = ANY (ARRAY['spouse'::text, 'fiance'::text, 'dating'::text]));
 
 CREATE INDEX member_events_person_idx ON public.member_events USING btree (person_id, created_at);
 

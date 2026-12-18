@@ -10,7 +10,7 @@ describe('family relations', () => {
   });
 
   it('no longer offers the step relations for now', () => {
-    expect(FAMILY_RELATIONS).toHaveLength(16);
+    expect(FAMILY_RELATIONS).toHaveLength(18);
     expect(FAMILY_RELATIONS).not.toContain('stepfather');
   });
 
@@ -20,6 +20,10 @@ describe('family relations', () => {
     expect(relationLabel('cousin')).toBe('Primo(a)');
     expect(relationLabel('friend')).toBe('Amigo(a)');
     expect(relationLabel('friend', 'female')).toBe('Amiga');
+    expect(relationLabel('fiance')).toBe('Noivo(a)');
+    expect(relationLabel('fiance', 'female')).toBe('Noiva');
+    expect(relationLabel('dating')).toBe('Namorado(a)');
+    expect(relationLabel('dating', 'male')).toBe('Namorado');
   });
 
   it('names the single options by the gender of the relative when it is known', () => {
@@ -30,9 +34,11 @@ describe('family relations', () => {
     expect(relationLabel('father', 'female')).toBe('Pai');
   });
 
-  it('starts with the spouse and the children, then the grandparents, parents and siblings', () => {
-    expect(FAMILY_RELATIONS.slice(0, 7)).toEqual([
+  it('starts with the spouse, the fiancé and the partner, then the children, grandparents, parents and siblings', () => {
+    expect(FAMILY_RELATIONS.slice(0, 9)).toEqual([
       'spouse',
+      'fiance',
+      'dating',
       'child',
       'grandfather',
       'grandmother',
@@ -42,9 +48,18 @@ describe('family relations', () => {
     ]);
   });
 
-  it('stops offering the spouse, the father and the mother once each one is registered', () => {
+  it('offers only one of the spouse, the fiancé and the partner, since a person can have just one of them', () => {
+    for (const taken of ['spouse', 'fiance', 'dating']) {
+      const offered = availableRelations([taken]);
+      expect(offered).not.toContain('spouse');
+      expect(offered).not.toContain('fiance');
+      expect(offered).not.toContain('dating');
+      expect(offered).toContain('friend');
+    }
+  });
+
+  it('stops offering the father and the mother once each one is registered', () => {
     expect(availableRelations([])).toEqual([...FAMILY_RELATIONS]);
-    expect(availableRelations(['spouse'])).not.toContain('spouse');
     expect(availableRelations(['spouse'])).toContain('father');
     expect(availableRelations(['father', 'mother'])).not.toContain('father');
     expect(availableRelations(['father', 'mother'])).not.toContain('mother');
