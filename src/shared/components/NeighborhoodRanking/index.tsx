@@ -1,5 +1,3 @@
-// Components
-import { ListRowButton } from '../List';
 // Local
 import { formatPercent, groupByCity, NeighborhoodStat } from '../../domain/neighborhoods';
 import {
@@ -10,7 +8,9 @@ import {
   NeighborhoodList,
   NeighborhoodName,
   NeighborhoodShare,
-  NeighborhoodTop,
+  NeighborhoodLabel,
+  NeighborhoodNumbers,
+  RankingButton,
   RankingItem,
 } from './styles';
 
@@ -30,14 +30,14 @@ const memberLabel = (members: number) => `${members} ${members === 1 ? 'membro' 
 export function NeighborhoodRow({ stat, showCity = true }: INeighborhoodRowProps) {
   return (
     <NeighborhoodBody>
-      <NeighborhoodTop>
+      <NeighborhoodLabel>
         <NeighborhoodName>{stat.neighborhood}</NeighborhoodName>
+        {showCity && <NeighborhoodDetail>{stat.city}</NeighborhoodDetail>}
+      </NeighborhoodLabel>
+      <NeighborhoodNumbers>
         <NeighborhoodShare>{formatPercent(stat.percent)}</NeighborhoodShare>
-      </NeighborhoodTop>
-      <NeighborhoodTop>
-        <NeighborhoodDetail>{showCity ? stat.city : ''}</NeighborhoodDetail>
         <NeighborhoodDetail>{memberLabel(stat.members)}</NeighborhoodDetail>
-      </NeighborhoodTop>
+      </NeighborhoodNumbers>
     </NeighborhoodBody>
   );
 }
@@ -54,9 +54,9 @@ export function NeighborhoodRanking({ stats, selectedKey, onSelect }: INeighborh
           <NeighborhoodList aria-label={`Bairros de ${group.city}`}>
             {group.neighborhoods.map((stat) => (
               <RankingItem key={stat.key} $selected={stat.key === selectedKey}>
-                <ListRowButton type="button" aria-pressed={stat.key === selectedKey} onClick={() => onSelect(stat.key)}>
+                <RankingButton type="button" aria-pressed={stat.key === selectedKey} onClick={() => onSelect(stat.key)}>
                   <NeighborhoodRow stat={stat} showCity={false} />
-                </ListRowButton>
+                </RankingButton>
               </RankingItem>
             ))}
           </NeighborhoodList>

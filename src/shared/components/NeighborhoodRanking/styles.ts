@@ -1,7 +1,7 @@
 // Libs
 import styled, { css } from 'styled-components';
 // Components
-import { ListItem } from '../List';
+import { ListItem, ListRowButton } from '../List';
 
 export const NeighborhoodList = styled.ul`
   margin: 0;
@@ -31,15 +31,24 @@ export const NeighborhoodBody = styled.span`
   flex: 1;
   min-width: 0;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
+`;
+
+export const NeighborhoodLabel = styled.span`
+  min-width: 0;
+  display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xs};
 `;
 
-export const NeighborhoodTop = styled.span`
+export const NeighborhoodNumbers = styled.span`
+  flex-shrink: 0;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.spacing.md};
+  flex-direction: column;
+  align-items: flex-end;
+  gap: ${({ theme }) => theme.spacing.xs};
 `;
 
 export const NeighborhoodName = styled.span`
@@ -63,7 +72,14 @@ export const NeighborhoodDetail = styled.span`
   color: ${({ theme }) => theme.colors.muted};
 `;
 
+export const RankingButton = styled(ListRowButton)`
+  align-self: stretch;
+  padding: ${({ theme }) => theme.spacing.md};
+`;
+
 export const RankingItem = styled(ListItem)<{ $selected: boolean }>`
+  padding: 0;
+
   ${({ $selected, theme }) =>
     $selected &&
     css`
