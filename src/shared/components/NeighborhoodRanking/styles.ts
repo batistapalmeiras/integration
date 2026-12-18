@@ -16,12 +16,16 @@ export const CitySection = styled.section`
 `;
 
 export const CityHeading = styled.h3`
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: ${({ theme }) => theme.colors.canvas};
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.md};
   margin: 0;
-  padding: ${({ theme }) => theme.spacing.sm} 0;
+  padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
   font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
   font-weight: 700;
   color: ${({ theme }) => theme.colors.ink};
@@ -79,17 +83,17 @@ export const RankingButton = styled(ListRowButton)`
 
 export const RankingItem = styled(ListItem)<{ $selected: boolean }>`
   padding: 0;
+  scroll-margin-top: 48px;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.hairlineSoft};
+
+  & + & {
+    border-top: none;
+  }
 
   ${({ $selected, theme }) =>
     $selected &&
     css`
       background: ${theme.colors.primarySoft};
-      border-radius: ${theme.rounded.md};
-      border-top-color: transparent;
-
-      & + li {
-        border-top-color: transparent;
-      }
 
       ${NeighborhoodName}, ${NeighborhoodShare} {
         font-weight: 700;

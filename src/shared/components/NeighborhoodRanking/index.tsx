@@ -1,3 +1,5 @@
+// React
+import { useEffect, useRef } from 'react';
 // Local
 import { formatPercent, groupByCity, NeighborhoodStat } from '../../domain/neighborhoods';
 import {
@@ -43,6 +45,12 @@ export function NeighborhoodRow({ stat, showCity = true }: INeighborhoodRowProps
 }
 
 export function NeighborhoodRanking({ stats, selectedKey, onSelect }: INeighborhoodRankingProps) {
+  const selectedItem = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    selectedItem.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [selectedKey]);
+
   return (
     <div>
       {groupByCity(stats).map((group) => (
@@ -53,7 +61,11 @@ export function NeighborhoodRanking({ stats, selectedKey, onSelect }: INeighborh
           </CityHeading>
           <NeighborhoodList aria-label={`Bairros de ${group.city}`}>
             {group.neighborhoods.map((stat) => (
-              <RankingItem key={stat.key} $selected={stat.key === selectedKey}>
+              <RankingItem
+                key={stat.key}
+                ref={stat.key === selectedKey ? selectedItem : undefined}
+                $selected={stat.key === selectedKey}
+              >
                 <RankingButton type="button" aria-pressed={stat.key === selectedKey} onClick={() => onSelect(stat.key)}>
                   <NeighborhoodRow stat={stat} showCity={false} />
                 </RankingButton>
