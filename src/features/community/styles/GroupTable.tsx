@@ -18,6 +18,12 @@ export const CountPill = styled.span`
   font-weight: 600;
 `;
 
+export const DayText = styled.span`
+  color: ${({ theme }) => theme.colors.muted};
+  font-family: ${({ theme }) => theme.typography.fontFamily};
+  font-size: ${({ theme }) => theme.typography.captionSm.fontSize};
+`;
+
 export const DaySuffix = styled.span`
   display: none;
 

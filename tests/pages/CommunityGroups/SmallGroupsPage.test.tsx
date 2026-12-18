@@ -15,8 +15,13 @@ vi.mock('../../../src/shared/repositories/communityGroups', () => ({
   createSmallGroup: vi.fn(),
 }));
 
+const originalMatchMedia = window.matchMedia;
+
 describe('small groups page', () => {
-  afterEach(() => clearQueries());
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+    clearQueries();
+  });
 
   it('shows the small groups, the people in them and their share of the members', async () => {
     vi.mocked(listSmallGroupsWithCounts).mockResolvedValue([
@@ -31,5 +36,27 @@ describe('small groups page', () => {
     expect(await screen.findByText('2 PGs')).toBeInTheDocument();
     expect(await screen.findByText('12 pessoas')).toBeInTheDocument();
     expect(await screen.findByText('25% membros')).toBeInTheDocument();
+  });
+
+  it('shows the meeting day under the name instead of a column on small screens', async () => {
+    vi.mocked(listSmallGroupsWithCounts).mockResolvedValue([{ id: 'g1', name: 'Doris', meetingDay: 'tuesday', peopleCount: 7 }]);
+    vi.mocked(countSmallGroupPeople).mockResolvedValue(7);
+    vi.mocked(countMembers).mockResolvedValue(48);
+
+    window.matchMedia = ((query: string) => ({ ...originalMatchMedia(query), matches: false })) as typeof window.matchMedia;
+    renderScreen(<SmallGroupsPage />, { role: UserRole.GeneralAdmin });
+
+    expect(await screen.findByText('Terça-feira')).toBeInTheDocument();
+    expect(screen.queryByText('Dia')).not.toBeInTheDocument();
+  });
+
+  it('keeps the meeting day as a column on wide screens', async () => {
+    vi.mocked(listSmallGroupsWithCounts).mockResolvedValue([{ id: 'g1', name: 'Doris', meetingDay: 'tuesday', peopleCount: 7 }]);
+    vi.mocked(countSmallGroupPeople).mockResolvedValue(7);
+    vi.mocked(countMembers).mockResolvedValue(48);
+
+    renderScreen(<SmallGroupsPage />, { role: UserRole.GeneralAdmin });
+
+    expect(await screen.findByText('Dia')).toBeInTheDocument();
   });
 });

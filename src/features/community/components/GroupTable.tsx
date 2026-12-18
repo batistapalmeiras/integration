@@ -19,7 +19,7 @@ import { NameWithAvatar } from '../../../shared/components/NameWithAvatar';
 import { PageHeader } from '../../../shared/components/PageHeader';
 // Local
 import { CommunityGroupWithCount, GroupInput, WEEK_DAY_LABELS, WeekDay } from '../../../shared/domain/communityGroups';
-import { CountPill, DaySuffix, HeaderCounts } from '../styles/GroupTable';
+import { CountPill, DayText, DaySuffix, HeaderCounts } from '../styles/GroupTable';
 import { GroupModal } from './GroupModal';
 
 const PEOPLE_COLUMN_WIDTH = 72;
@@ -52,6 +52,18 @@ export function GroupTable({ title, fieldLabel, rows, loading, error, smallGroup
       />,
     );
 
+  const dayColumn = smallGroup && inlineAction;
+
+  const nameCell = (row: CommunityGroupWithCount) => {
+    if (!tileFor) return row.name;
+
+    return (
+      <NameWithAvatar name={row.name} avatar={tileFor(row.name)}>
+        {smallGroup && !inlineAction && row.meetingDay && <DayText>{WEEK_DAY_LABELS[row.meetingDay]}</DayText>}
+      </NameWithAvatar>
+    );
+  };
+
   const addButton = (
     <Button variant="secondary" onClick={openAdd}>
       <Plus size={16} />
@@ -80,17 +92,15 @@ export function GroupTable({ title, fieldLabel, rows, loading, error, smallGroup
         <List>
           <ListHeader aria-hidden="true">
             <ListGrow>Nome</ListGrow>
-            {smallGroup && <ListStatusCell>Dia</ListStatusCell>}
+            {dayColumn && <ListStatusCell>Dia</ListStatusCell>}
             <ListSlot $width={PEOPLE_COLUMN_WIDTH}>Pessoas</ListSlot>
             <ListSlot $width={16} />
           </ListHeader>
           {rows.map((row) => (
             <ListItem key={row.id}>
               <ListRowButton type="button" onClick={() => onRowClick(row.id)}>
-                <ListRowText>
-                  {tileFor ? <NameWithAvatar name={row.name} avatar={tileFor(row.name)} /> : row.name}
-                </ListRowText>
-                {smallGroup && (
+                <ListRowText>{nameCell(row)}</ListRowText>
+                {dayColumn && (
                   <ListStatusCell>{row.meetingDay ? <DayName day={row.meetingDay} /> : '—'}</ListStatusCell>
                 )}
                 <ListSlot $width={PEOPLE_COLUMN_WIDTH}>
