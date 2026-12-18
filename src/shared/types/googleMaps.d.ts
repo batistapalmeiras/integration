@@ -12,6 +12,7 @@ declare namespace google.maps {
   interface MapOptions {
     center: LatLngLiteral;
     zoom: number;
+    minZoom?: number;
     disableDefaultUI?: boolean;
     zoomControl?: boolean;
     fullscreenControl?: boolean;

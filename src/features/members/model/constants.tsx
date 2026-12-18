@@ -47,11 +47,13 @@ export const MAP_UNAVAILABLE = {
   error: 'Não foi possível carregar o mapa. Atualize a página para tentar de novo.',
 };
 
-export const CHURCH_NAME = 'Igreja Batista Central no Palmeiras';
+export const CHURCH_NAME = 'Igreja Batista Palmeiras';
 
 export const CHURCH_POSITION = { lat: -19.9667318, lng: -43.9815418 };
 
 export const INITIAL_ZOOM = 14;
+
+export const MIN_ZOOM = 11;
 
 export const SELECTED_ZOOM = 15;
 
@@ -59,9 +61,15 @@ export const MAX_ZOOM = 18;
 
 export const CHURCH_Z_INDEX = 1000;
 
-export const MIN_RADIUS = 20;
+export const CHURCH_FONT_SIZE = 13;
 
-export const EXTRA_RADIUS = 14;
+export const MIN_FONT_SIZE = 11;
+
+export const EXTRA_FONT_SIZE = 3;
+
+export const PILL_PADDING_X = 10;
+
+export const PILL_PADDING_Y = 6;
 
 export const SHADOW_PADDING = 8;
 

@@ -2,21 +2,24 @@
 import { useEffect, useRef } from 'react';
 // Libs
 import { theme, useMediaQuery } from 'bp-kit';
+import { LocateFixed } from 'lucide-react';
 // Local
 import { formatPercent } from '../../../../../shared/domain/neighborhoods';
 import { bubbleIcon } from '../../../model/bubbleIcon';
 import {
+  CHURCH_FONT_SIZE,
   CHURCH_NAME,
   CHURCH_POSITION,
   CHURCH_Z_INDEX,
-  EXTRA_RADIUS,
+  EXTRA_FONT_SIZE,
   INITIAL_ZOOM,
   MAX_ZOOM,
-  MIN_RADIUS,
+  MIN_FONT_SIZE,
+  MIN_ZOOM,
   SELECTED_ZOOM,
 } from '../../../model/constants';
 import { MapPlace } from '../../../model/types';
-import { MapCanvas } from '../styles/NeighborhoodMap';
+import { CenterButton, MapCanvas } from '../styles/NeighborhoodMap';
 
 interface INeighborhoodMapProps {
   maps: typeof google.maps;
@@ -36,13 +39,20 @@ export function NeighborhoodMap({ maps, places, selectedKey, onSelect }: INeighb
     map.current = new maps.Map(canvas.current, {
       center: CHURCH_POSITION,
       zoom: INITIAL_ZOOM,
+      minZoom: MIN_ZOOM,
       disableDefaultUI: true,
       zoomControl: true,
       clickableIcons: false,
       gestureHandling: 'greedy',
     });
 
-    new maps.Marker({ map: map.current, position: CHURCH_POSITION, title: CHURCH_NAME, zIndex: CHURCH_Z_INDEX });
+    new maps.Marker({
+      map: map.current,
+      position: CHURCH_POSITION,
+      title: CHURCH_NAME,
+      zIndex: CHURCH_Z_INDEX,
+      icon: bubbleIcon(maps, CHURCH_NAME, CHURCH_FONT_SIZE, true),
+    });
   }, [maps]);
 
   useEffect(() => {
@@ -54,15 +64,14 @@ export function NeighborhoodMap({ maps, places, selectedKey, onSelect }: INeighb
 
     const markers = places.map((place) => {
       const selected = place.key === selectedKey;
-      const radius = MIN_RADIUS + EXTRA_RADIUS * Math.sqrt(place.members / biggest);
-      const text = formatPercent(place.percent);
+      const fontSize = MIN_FONT_SIZE + EXTRA_FONT_SIZE * Math.sqrt(place.members / biggest);
 
       const marker = new maps.Marker({
         map: map.current,
         position: place.position,
         title: `${place.neighborhood} · ${formatPercent(place.percent)}`,
         zIndex: selected ? places.length + 1 : undefined,
-        icon: bubbleIcon(maps, text, radius, selected),
+        icon: bubbleIcon(maps, `${place.neighborhood} · ${place.members}`, fontSize, selected),
       });
 
       marker.addListener('click', () => {
@@ -84,5 +93,17 @@ export function NeighborhoodMap({ maps, places, selectedKey, onSelect }: INeighb
     map.current.setZoom(Math.max(map.current.getZoom() ?? 0, SELECTED_ZOOM));
   }, [places, selectedKey]);
 
-  return <MapCanvas ref={canvas} />;
+  const centerOnChurch = () => {
+    map.current?.panTo(CHURCH_POSITION);
+    map.current?.setZoom(INITIAL_ZOOM);
+  };
+
+  return (
+    <>
+      <MapCanvas ref={canvas} />
+      <CenterButton type="button" aria-label="Centralizar na igreja" onClick={centerOnChurch}>
+        <LocateFixed size={20} aria-hidden="true" />
+      </CenterButton>
+    </>
+  );
 }
