@@ -16,6 +16,7 @@ const member = (overrides: Partial<MemberRow>): MemberRow => ({
   maritalStatus: null,
   inSmallGroup: true,
   inMinistry: true,
+  profession: 'lawyer',
   neighborhood: null,
   ...overrides,
 });
@@ -44,5 +45,23 @@ describe('members without a small group or a ministry', () => {
     expect(matches(member({ inSmallGroup: false }), both)).toBe(false);
     expect(matches(member({ inMinistry: false }), both)).toBe(false);
     expect(matches(member({}), both)).toBe(false);
+  });
+});
+
+describe('members without a profession', () => {
+  const unspecified = (row: MemberRow) =>
+    matchesMember(row, { ...NO_MEMBER_FILTERS, profession: ['unspecified'] }, '', '2026-11-23');
+
+  it('keeps who has no profession or chose Outra', () => {
+    expect(unspecified(member({ profession: null }))).toBe(true);
+    expect(unspecified(member({ profession: 'other' }))).toBe(true);
+  });
+
+  it('drops who has a profession', () => {
+    expect(unspecified(member({ profession: 'lawyer' }))).toBe(false);
+  });
+
+  it('keeps everyone when the filter is off', () => {
+    expect(matchesMember(member({ profession: 'lawyer' }), NO_MEMBER_FILTERS, '', '2026-11-23')).toBe(true);
   });
 });

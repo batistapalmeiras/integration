@@ -201,7 +201,7 @@ export async function saveMemberRecord(personId: string, record: MemberRecord): 
 export async function listMemberRows(): Promise<MemberRow[]> {
   const { data, error } = await supabase
     .from('people')
-    .select('id, name, phone, entry_type, membership_status, member_profiles(photo_updated_at, photo_folder, gender, marital_status, address_city, address_neighborhood), member_flags(flag), person_sensitive(birth_date), person_small_groups!person_small_groups_person_id_fkey(small_group_id), person_ministries(ministry_id)')
+    .select('id, name, phone, entry_type, membership_status, member_profiles(photo_updated_at, photo_folder, gender, marital_status, profession, address_city, address_neighborhood), member_flags(flag), person_sensitive(birth_date), person_small_groups!person_small_groups_person_id_fkey(small_group_id), person_ministries(ministry_id)')
     .eq('status', 'member')
     .order('name', { ascending: true });
   if (error) throw error;
@@ -214,6 +214,7 @@ export async function listMemberRows(): Promise<MemberRow[]> {
       flags: flags.map((item) => item.flag).filter(isMemberFlag),
       inSmallGroup: smallGroups.length > 0,
       inMinistry: ministries.length > 0,
+      profession: profile?.profession ?? null,
       neighborhood: neighborhoodOf(profile?.address_city ?? null, profile?.address_neighborhood ?? null),
       birthDate: sensitive?.birth_date ?? null,
       gender: toGender(profile?.gender ?? null),

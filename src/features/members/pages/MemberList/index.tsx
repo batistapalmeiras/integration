@@ -9,6 +9,7 @@ import {
   Pagination,
   SearchInput,
   Skeleton,
+  Switch,
   text,
   theme,
   useMediaQuery,
@@ -130,7 +131,16 @@ export function MembersPage() {
             {coupled ? (
               <CountBadge icon={Users} count={totalCount} singular="casal" plural="casais" />
             ) : (
-              <PeopleCount count={totalCount} />
+              <>
+                <PeopleCount count={totalCount} />
+                <Switch
+                  label="Sem profissão"
+                  checked={filters.profession.length > 0}
+                  onChange={(event) =>
+                    setFilters(grouping, { ...filters, profession: event.target.checked ? ['unspecified'] : [] })
+                  }
+                />
+              </>
             )}
             {neighborhoodName && (
               <Button variant="secondary" size="sm" onClick={() => filterNeighborhood(undefined)}>

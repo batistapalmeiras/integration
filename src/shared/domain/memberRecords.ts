@@ -401,5 +401,6 @@ export interface MemberRow {
   maritalStatus: MaritalStatus | null;
   inSmallGroup: boolean;
   inMinistry: boolean;
+  profession: string | null;
   neighborhood: MemberNeighborhood | null;
 }

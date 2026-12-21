@@ -4,6 +4,7 @@ import { AgeGroup } from '../../../shared/domain/ageGroups';
 import { EntryType } from '../../../shared/types/church';
 import { Gender, MaritalStatus, MembershipStatus } from '../../../shared/domain/memberRecords';
 import { MemberFlag } from '../../../shared/domain/memberFlags';
+import { ProfessionFilter } from '../../../shared/domain/professionFilter';
 import { MissingCommunity } from '../../../shared/domain/missingCommunity';
 
 export interface MemberFilters {
@@ -14,6 +15,7 @@ export interface MemberFilters {
   ageGroup: AgeGroup[];
   flag: MemberFlag[];
   missing: MissingCommunity[];
+  profession: ProfessionFilter[];
   neighborhood: string[];
 }
 

@@ -2,6 +2,7 @@
 import { Couple, MemberGrouping } from '../../../shared/domain/couples';
 import { MemberRow } from '../../../shared/domain/memberRecords';
 import { ageGroupOf, ageOn } from '../../../shared/domain/ageGroups';
+import { isProfessionUnspecified } from '../../../shared/domain/professionFilter';
 import { isMissingCommunity } from '../../../shared/domain/missingCommunity';
 import { matchesNameOrPhone } from '../../../shared/domain/search';
 import { sameItems } from '../../../shared/lib/sameItems';
@@ -34,6 +35,7 @@ export function matchesMember(member: MemberRow, filters: MemberFilters, search:
     allows(filters.gender, member.gender) &&
     allows(filters.maritalStatus, member.maritalStatus) &&
     allows(filters.ageGroup, member.birthDate ? ageGroupOf(ageOn(member.birthDate, today)) : null) &&
+    (filters.profession.length === 0 || isProfessionUnspecified(member.profession)) &&
     allows(filters.neighborhood, member.neighborhood?.key ?? null) &&
     (filters.flag.length === 0 || member.flags.some((flag) => filters.flag.includes(flag))) &&
     (filters.missing.length === 0 || filters.missing.every((missing) => isMissingCommunity(member, missing)))

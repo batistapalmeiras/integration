@@ -12,6 +12,7 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   ageGroup: [],
   flag: [],
   missing: [],
+  profession: [],
   neighborhood: [],
 };
 
@@ -25,6 +26,7 @@ export const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]
     'status',
     'flag',
     'missing',
+    'profession',
     'entryType',
     'gender',
     'maritalStatus',
