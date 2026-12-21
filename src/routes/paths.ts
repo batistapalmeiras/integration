@@ -18,7 +18,6 @@ export enum AppRoute {
   MakeupAttendance = '/turmas/reposicao',
   MembershipInterest = '/integracao/ficha-de-interesse',
   MembershipSignup = '/cadastro-do-conselho',
-  MemberUpdate = '/atualizacao-cadastral',
   Members = '/membros',
   Birthdays = '/membros/aniversariantes',
   NeighborhoodMap = '/bairros',

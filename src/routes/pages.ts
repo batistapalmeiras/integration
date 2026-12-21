@@ -25,7 +25,6 @@ export const IntegrationSignupPage = lazyPage(() => import('../features/integrat
 export const MakeupAttendancePage = lazyPage(() => import('../features/makeupAttendance'), 'MakeupAttendancePage');
 export const MembershipInterestPage = lazyPage(() => import('../features/membershipForm/pages/MembershipInterest'), 'MembershipInterestPage');
 export const MembershipSignupPage = lazyPage(() => import('../features/membershipForm/pages/MembershipSignup'), 'MembershipSignupPage');
-export const MemberUpdatePage = lazyPage(() => import('../features/memberUpdate'), 'MemberUpdatePage');
 
 export const DashboardPage = lazyPage(() => import('../features/dashboard'), 'DashboardPage');
 export const ProfilePage = lazyPage(() => import('../features/members/pages/Profile'), 'ProfilePage');

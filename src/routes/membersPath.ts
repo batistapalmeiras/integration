@@ -3,7 +3,6 @@ import { AGE_GROUP_NAMES } from '../shared/domain/ageGroups';
 import { GROUPING_PATH_LABELS } from '../shared/domain/couples';
 import { MEMBER_FLAG_LABELS } from '../shared/domain/memberFlags';
 import { MISSING_COMMUNITY_LABELS } from '../shared/domain/missingCommunity';
-import { REGISTRATION_FILTER_LABELS } from '../shared/domain/registrationCampaign';
 import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../shared/domain/memberRecords';
 import { encodePathFilters, ListFilters, PathFilter, slugTable } from '../shared/lib/pathFilters';
 import { ENTRY_TYPE_LABELS } from '../shared/types/church';
@@ -18,7 +17,6 @@ export type MembersFilterKey =
   | 'ageGroup'
   | 'flag'
   | 'missing'
-  | 'registration'
   | 'neighborhood';
 
 const NEIGHBORHOOD_PREFIX = 'bairro-';
@@ -32,7 +30,6 @@ export const MEMBERS_FILTERS: PathFilter<MembersFilterKey>[] = [
   { key: 'ageGroup', slugs: slugTable(AGE_GROUP_NAMES) },
   { key: 'flag', slugs: slugTable(MEMBER_FLAG_LABELS) },
   { key: 'missing', slugs: slugTable(MISSING_COMMUNITY_LABELS) },
-  { key: 'registration', slugs: slugTable(REGISTRATION_FILTER_LABELS) },
   {
     key: 'neighborhood',
     toSlug: (key) => `${NEIGHBORHOOD_PREFIX}${key}`,

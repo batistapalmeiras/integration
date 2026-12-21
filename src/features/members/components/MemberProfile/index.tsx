@@ -33,7 +33,6 @@ import { FamilyPanel } from './components/FamilyPanel';
 import { GroupNames } from './components/GroupNames';
 import { MemberHistory } from './components/MemberHistory';
 import { PhotoModal } from './components/PhotoModal';
-import { RegistrationConfirmation } from './components/RegistrationConfirmation';
 
 const MEMBERSHIP_SECTION = 'membership';
 const CADASTRO_SECTIONS = ['contact', 'personal', 'address'];
@@ -62,7 +61,7 @@ export function MemberProfile({ id }: IMemberProfileProps) {
   if (loadError) return <Empty title="Membro não encontrado" description={loadError} />;
   if (!page) return <Skeleton $h="320px" />;
 
-  const { record, info, community, flags, registrationConfirmedAt } = page;
+  const { record, info, community, flags } = page;
   const councils = info.council ? [info.council] : [];
   const smallGroups = community.smallGroupNames;
   const ministries = community.ministryNames;
@@ -179,7 +178,6 @@ export function MemberProfile({ id }: IMemberProfileProps) {
               </LinkButton>
             )}
             <AccessRolePill personId={id} />
-            <RegistrationConfirmation personId={id} confirmedAt={registrationConfirmedAt} />
           </HeroStatus>
           <HeroCards>
             <MemberFlagsCard flags={flags} />

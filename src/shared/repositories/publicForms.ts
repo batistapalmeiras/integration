@@ -1,7 +1,6 @@
 // Local
 import { supabase } from '../lib/supabase';
 import { CohortSchedule, IntegrationSignupAnswers, MakeupLessons } from '../domain/publicClasses';
-import { MemberUpdateAnswers, SavedMemberData } from '../domain/memberUpdate';
 import {
   MembershipEligibility,
   MembershipFormAnswers,
@@ -153,41 +152,6 @@ export async function checkMembershipSignupCpf(cpf: string): Promise<void> {
 
 export async function submitMembershipSignup(answers: MembershipFormAnswers): Promise<void> {
   const { error } = await supabase.rpc('submit_membership_signup', membershipAnswerParams(answers));
-  if (error) throw error;
-}
-
-const MEMBER_UPDATE_DONE_HINT = 'member_update_done';
-
-export async function checkMemberUpdateCpf(cpf: string): Promise<SavedMemberData | null> {
-  const { data, error } = await supabase.rpc('check_member_update_cpf', { p_cpf: cpf }).single();
-  if (error?.hint === MEMBER_UPDATE_DONE_HINT) return null;
-  if (error) throw error;
-  return { name: data.person_name, confirmed: data.confirmed };
-}
-
-export async function submitMemberUpdate(answers: MemberUpdateAnswers): Promise<void> {
-  const { error } = await supabase.rpc('submit_member_update', {
-    p_cpf: answers.cpf,
-    p_name: answers.name,
-    p_gender: answers.gender,
-    p_birth_date: answers.birthDate,
-    p_marital_status: answers.maritalStatus,
-    p_profession: answers.profession,
-    p_phone: answers.phone,
-    p_email: answers.email,
-    p_address_zip: answers.zip,
-    p_address_street: answers.street,
-    p_address_number: answers.number,
-    p_address_complement: answers.complement,
-    p_address_neighborhood: answers.neighborhood,
-    p_address_city: answers.city,
-    p_address_state: answers.state,
-  });
-  if (error) throw error;
-}
-
-export async function submitMemberProfession(cpf: string, profession: string): Promise<void> {
-  const { error } = await supabase.rpc('submit_member_profession', { p_cpf: cpf, p_profession: profession });
   if (error) throw error;
 }
 

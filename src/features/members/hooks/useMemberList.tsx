@@ -10,7 +10,6 @@ import { todayKey } from '../../../shared/domain/dates';
 import { MEMBER_FLAG_LABELS } from '../../../shared/domain/memberFlags';
 import { GENDER_LABELS, MARITAL_STATUS_LABELS, MEMBERSHIP_STATUS_LABELS } from '../../../shared/domain/memberRecords';
 import { MISSING_COMMUNITY_LABELS } from '../../../shared/domain/missingCommunity';
-import { REGISTRATION_FILTER_LABELS } from '../../../shared/domain/registrationCampaign';
 import { ENTRY_TYPE_LABELS } from '../../../shared/types/church';
 import { useFamilyTraits } from '../../../shared/queries/person';
 import { activeFilterCountOf, filtersFor, matchesCouple, matchesMember } from '../model/filters';
@@ -52,7 +51,6 @@ export function useMemberList(pageSizeOf: (grouping: MemberGrouping) => number |
     ageGroup: pickKeys(list.filter('ageGroup'), AGE_GROUP_NAMES),
     flag: pickKeys(list.filter('flag'), MEMBER_FLAG_LABELS),
     missing: pickKeys(list.filter('missing'), MISSING_COMMUNITY_LABELS),
-    registration: pickKeys(list.filter('registration'), REGISTRATION_FILTER_LABELS),
     neighborhood: list.filter('neighborhood'),
   });
 

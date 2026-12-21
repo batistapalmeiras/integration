@@ -9,14 +9,11 @@ import { MembershipFormValues } from '../model/types';
 import { SelectField } from '../../../shared/components/SelectField';
 import { isFutureDate } from '../../../shared/domain/dates';
 
-const LOCKED_FIELD_STYLE = { opacity: 0.6, cursor: 'not-allowed' };
-
 interface IPersonalStepProps {
   control: Control<MembershipFormValues>;
-  cpfReadOnly?: boolean;
 }
 
-export function PersonalStep({ control, cpfReadOnly = false }: IPersonalStepProps) {
+export function PersonalStep({ control }: IPersonalStepProps) {
   return (
     <>
       <TextInput label="Nome completo" control={control} name="name" autoComplete="name" />
@@ -26,8 +23,6 @@ export function PersonalStep({ control, cpfReadOnly = false }: IPersonalStepProp
           control={control}
           name="cpf"
           mask="cpf"
-          disabled={cpfReadOnly}
-          wrapperStyle={cpfReadOnly ? LOCKED_FIELD_STYLE : undefined}
           inputMode="numeric"
           placeholder="000.000.000-00"
         />

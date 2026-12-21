@@ -9,7 +9,6 @@ import {
   Pagination,
   SearchInput,
   Skeleton,
-  Switch,
   text,
   theme,
   useMediaQuery,
@@ -131,16 +130,7 @@ export function MembersPage() {
             {coupled ? (
               <CountBadge icon={Users} count={totalCount} singular="casal" plural="casais" />
             ) : (
-              <>
-                <PeopleCount count={totalCount} />
-                <Switch
-                  label="Pendentes"
-                  checked={filters.registration.includes('pending')}
-                  onChange={(event) =>
-                    setFilters(grouping, { ...filters, registration: [event.target.checked ? 'pending' : 'confirmed'] })
-                  }
-                />
-              </>
+              <PeopleCount count={totalCount} />
             )}
             {neighborhoodName && (
               <Button variant="secondary" size="sm" onClick={() => filterNeighborhood(undefined)}>

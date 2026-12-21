@@ -5,7 +5,6 @@ import { EntryType } from '../../../shared/types/church';
 import { Gender, MaritalStatus, MembershipStatus } from '../../../shared/domain/memberRecords';
 import { MemberFlag } from '../../../shared/domain/memberFlags';
 import { MissingCommunity } from '../../../shared/domain/missingCommunity';
-import { RegistrationFilter } from '../../../shared/domain/registrationCampaign';
 
 export interface MemberFilters {
   status: MembershipStatus[];
@@ -15,7 +14,6 @@ export interface MemberFilters {
   ageGroup: AgeGroup[];
   flag: MemberFlag[];
   missing: MissingCommunity[];
-  registration: RegistrationFilter[];
   neighborhood: string[];
 }
 

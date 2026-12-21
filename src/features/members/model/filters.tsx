@@ -34,7 +34,6 @@ export function matchesMember(member: MemberRow, filters: MemberFilters, search:
     allows(filters.gender, member.gender) &&
     allows(filters.maritalStatus, member.maritalStatus) &&
     allows(filters.ageGroup, member.birthDate ? ageGroupOf(ageOn(member.birthDate, today)) : null) &&
-    allows(filters.registration, member.registrationConfirmed ? 'confirmed' : 'pending') &&
     allows(filters.neighborhood, member.neighborhood?.key ?? null) &&
     (filters.flag.length === 0 || member.flags.some((flag) => filters.flag.includes(flag))) &&
     (filters.missing.length === 0 || filters.missing.every((missing) => isMissingCommunity(member, missing)))

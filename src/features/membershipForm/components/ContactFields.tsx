@@ -4,14 +4,14 @@ import { Control } from 'react-hook-form';
 import { text, TextInput } from 'bp-kit';
 // Local
 import { PHONE_PLACEHOLDER } from '../../../shared/domain/text';
-import { MembershipFormValues, PhoneField } from '../model/types';
+import { MembershipFormValues } from '../model/types';
 
 interface IContactFieldsProps {
   control: Control<MembershipFormValues>;
-  phone: PhoneField;
+  optionalPhone: boolean;
 }
 
-export function ContactFields({ control, phone }: IContactFieldsProps) {
+export function ContactFields({ control, optionalPhone }: IContactFieldsProps) {
   return (
     <>
       <TextInput
@@ -22,9 +22,9 @@ export function ContactFields({ control, phone }: IContactFieldsProps) {
         autoComplete="email"
         placeholder={text.fields.emailPlaceholder}
       />
-      {phone !== 'hidden' && (
+      {optionalPhone && (
         <TextInput
-          label={phone === 'optional' ? 'Telefone (opcional)' : 'Telefone'}
+          label="Telefone (opcional)"
           control={control}
           name="phone"
           mask="phone"

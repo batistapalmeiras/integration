@@ -124,10 +124,3 @@ export type StepSchema = z.ZodType<Record<string, unknown>, Record<string, unkno
 export function stepSchemas(optionalPhone: boolean): StepSchema[] {
   return [personalSchema, photoSchema, contactSchema(optionalPhone), journeySchema, statuteSchema, serveSchema];
 }
-
-export const memberUpdateSchemas: Record<'personal' | 'contact' | 'address' | 'profession', StepSchema> = {
-  personal: personalSchema,
-  contact: phoneEmailSchema(false),
-  address: addressSchema,
-  profession: personalSchema.pick({ profession: true }),
-};

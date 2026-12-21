@@ -386,7 +386,6 @@ export interface MemberPage {
   info: MemberRecordInfo;
   community: MemberCommunity;
   flags: MemberFlagMark[];
-  registrationConfirmedAt: string | null;
 }
 
 export interface MemberRow {
@@ -402,6 +401,5 @@ export interface MemberRow {
   maritalStatus: MaritalStatus | null;
   inSmallGroup: boolean;
   inMinistry: boolean;
-  registrationConfirmed: boolean;
   neighborhood: MemberNeighborhood | null;
 }

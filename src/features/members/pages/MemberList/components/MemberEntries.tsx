@@ -4,7 +4,7 @@ import { TonePill } from '../../../../../shared/components/StatusPill';
 // Local
 import { Couple } from '../../../../../shared/domain/couples';
 import { MEMBERSHIP_STATUS_LABELS, MEMBERSHIP_STATUS_TONES, MemberRow  } from '../../../../../shared/domain/memberRecords';
-import { ConfirmedChip, CoupleCard, CoupleGrid, MemberCardName, PhotoFrame } from '../styles/MemberEntries';
+import { CoupleCard, CoupleGrid, MemberCardName, PhotoFrame } from '../styles/MemberEntries';
 import { MemberCard } from '../styles';
 
 type PhotoUrls = Record<string, string>;
@@ -28,13 +28,6 @@ export function MemberTileContent({ member, photoUrl, interactive = false }: IMe
     <>
       <PhotoFrame>
         <MemberPhoto url={photoUrl} size={MEMBER_PHOTO_SIZE} shape="square" interactive={interactive} fluid />
-        {member.registrationConfirmed && (
-          <ConfirmedChip>
-            <TonePill $tone="success" title="Cadastro confirmado">
-              Confirmado
-            </TonePill>
-          </ConfirmedChip>
-        )}
       </PhotoFrame>
       <MemberCardName>{member.name}</MemberCardName>
       <StatusPill member={member} />

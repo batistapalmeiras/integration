@@ -12,14 +12,12 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   ageGroup: [],
   flag: [],
   missing: [],
-  registration: [],
   neighborhood: [],
 };
 
 export const DEFAULT_MEMBER_FILTERS: MemberFilters = {
   ...NO_MEMBER_FILTERS,
   status: ['active'],
-  registration: ['pending'],
 };
 
 export const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]> = {
@@ -31,7 +29,6 @@ export const FILTERS_BY_GROUPING: Record<MemberGrouping, (keyof MemberFilters)[]
     'gender',
     'maritalStatus',
     'ageGroup',
-    'registration',
     'neighborhood',
   ],
   couple: ['status', 'flag'],

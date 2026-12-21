@@ -33,7 +33,6 @@ import {
   IntegrationSignupPage,
   MakeupAttendancePage,
   MemberProfilePage,
-  MemberUpdatePage,
   NeighborhoodMapPage,
   ConfirmMemberPage,
   MembersPage,
@@ -84,7 +83,6 @@ export const PUBLIC_ROUTES: RouteDefinition[] = [
   { path: `${LEGACY_CLASSES_PATH}/*`, element: <LegacyClassesRedirect /> },
   { path: AppRoute.MembershipInterest, element: <MembershipInterestPage /> },
   { path: AppRoute.MembershipSignup, element: <MembershipSignupPage /> },
-  { path: AppRoute.MemberUpdate, element: <MemberUpdatePage /> },
   { path: `${AppRoute.PublicForm}/:slug`, element: <FormPublicPage /> },
 ];
 
