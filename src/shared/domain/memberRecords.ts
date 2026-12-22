@@ -254,6 +254,7 @@ export const PROFESSION_LABELS = {
   laboratory_technician: 'Técnico(a) de laboratório',
   maintenance_technician: 'Técnico(a) de manutenção',
   refrigeration_technician: 'Técnico(a) de refrigeração',
+  occupational_safety_technician: 'Técnico(a) de segurança do trabalho',
   alarm_technician: 'Técnico(a) de segurança eletrônica',
   sound_technician: 'Técnico(a) de som',
   telecom_technician: 'Técnico(a) de telecomunicações',
