@@ -3,10 +3,13 @@ import { birthdayAgeLabel, isBirthdayToday, MemberBirthday } from '../../../shar
 import { weekdayLabel } from '../../../shared/domain/dates';
 
 export function birthdayDetail(birthday: MemberBirthday, today: string): string {
+  const currentYear = Number(today.slice(0, 4));
+  const year = birthday.birthDate.slice(5) < today.slice(5) ? currentYear + 1 : currentYear;
+
   const day = isBirthdayToday(birthday.birthDate, today)
     ? 'Hoje'
-    : weekdayLabel(`${today.slice(0, 4)}${birthday.birthDate.slice(4)}`);
+    : weekdayLabel(`${year}${birthday.birthDate.slice(4)}`);
 
-  const age = birthdayAgeLabel(birthday.birthDate, Number(today.slice(0, 4)), today);
+  const age = birthdayAgeLabel(birthday.birthDate, year, today);
   return age ? `${day} · ${age.toLowerCase()}` : day;
 }

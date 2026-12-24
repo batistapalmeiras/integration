@@ -3,7 +3,7 @@ import { Skeleton, text } from "bp-kit";
 import { ChevronRight } from "lucide-react";
 // Components
 import { DateBadge } from "../../../shared/components/DateBadge";
-import { birthdayMonth, birthdaysInMonth, birthdaysInWeek, isBirthdayToday } from "../../../shared/domain/birthdays";
+import { birthdayMonth, birthdaysInMonth, upcomingBirthdaysInWeek, isBirthdayToday } from "../../../shared/domain/birthdays";
 import { todayKey } from "../../../shared/domain/dates";
 import { useMemberBirthdays } from "../../../shared/queries/person";
 import { NAV_ITEMS } from "../../../routes/navigation";
@@ -42,14 +42,14 @@ export function BirthdaysHeading({ area }: { area: string }) {
 export function BirthdaysHighlight() {
   const { data, loading, error } = useMemberBirthdays();
   const today = todayKey();
-  const week = birthdaysInWeek(data ?? [], today);
+  const week = upcomingBirthdaysInWeek(data ?? [], today);
 
   return (
     <Panel aria-labelledby="birthdays-title">
       {loading && <Skeleton $h="120px" />}
       {!loading && !!error && <PanelText>{text.feedback.loadError}</PanelText>}
       {!loading && !error && week.length === 0 && (
-        <PanelText>Nenhum membro faz aniversário esta semana.</PanelText>
+        <PanelText>Nenhum aniversário até o fim da semana.</PanelText>
       )}
       {week.length > 0 && (
         <AgendaList>

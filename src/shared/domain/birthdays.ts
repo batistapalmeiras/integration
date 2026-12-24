@@ -32,11 +32,13 @@ export function birthdaysInMonth(
     );
 }
 
-export function birthdaysInWeek(
+export function upcomingBirthdaysInWeek(
   birthdays: MemberBirthday[],
   today: string,
 ): MemberBirthday[] {
-  const monthDays = weekDateKeys(today).map((dateKey) => dateKey.slice(5));
+  const monthDays = weekDateKeys(today)
+    .filter((dateKey) => dateKey >= today)
+    .map((dateKey) => dateKey.slice(5));
   return birthdays
     .filter((birthday) => monthDays.includes(birthday.birthDate.slice(5)))
     .sort(

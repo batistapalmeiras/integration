@@ -3,11 +3,11 @@ import {
   ageTurning,
   birthdayAgeLabel,
   birthdaysInMonth,
-  birthdaysInWeek,
   birthdaysListText,
   isBirthdayToday,
   MemberBirthday,
   shiftMonth,
+  upcomingBirthdaysInWeek,
 } from '../../src/shared/domain/birthdays';
 
 const birthday = (name: string, birthDate: string, phone: string | null = null): MemberBirthday => ({
@@ -35,7 +35,7 @@ describe('birthdaysInMonth', () => {
   });
 });
 
-describe('birthdaysInWeek', () => {
+describe('upcomingBirthdaysInWeek', () => {
   const WEEK = [
     birthday('Davi', '1995-12-05'),
     birthday('Ana', '1985-11-29'),
@@ -46,20 +46,20 @@ describe('birthdaysInWeek', () => {
   ];
 
   it('covers Sunday to Saturday, across the month change, in the order of the week', () => {
-    expect(birthdaysInWeek(WEEK, '2026-12-02').map((b) => b.name)).toEqual(['Ana', 'Bia', 'Zeca', 'Davi']);
+    expect(upcomingBirthdaysInWeek(WEEK, '2026-11-29').map((b) => b.name)).toEqual(['Ana', 'Bia', 'Zeca', 'Davi']);
   });
 
-  it('includes the days of the week that already passed', () => {
-    expect(birthdaysInWeek(WEEK, '2026-12-05').map((b) => b.name)).toContain('Ana');
+  it('leaves out the days that already passed and keeps today', () => {
+    expect(upcomingBirthdaysInWeek(WEEK, '2026-12-01').map((b) => b.name)).toEqual(['Bia', 'Zeca', 'Davi']);
   });
 
   it('crosses the year change', () => {
     const newYear = [birthday('Lia', '1990-01-02'), birthday('Rui', '1990-12-30')];
-    expect(birthdaysInWeek(newYear, '2026-12-31').map((b) => b.name)).toEqual(['Rui', 'Lia']);
+    expect(upcomingBirthdaysInWeek(newYear, '2026-12-30').map((b) => b.name)).toEqual(['Rui', 'Lia']);
   });
 
   it('is empty when nobody is celebrating that week', () => {
-    expect(birthdaysInWeek(WEEK, '2026-12-15')).toEqual([]);
+    expect(upcomingBirthdaysInWeek(WEEK, '2026-12-15')).toEqual([]);
   });
 });
 
