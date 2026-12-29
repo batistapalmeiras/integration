@@ -3,6 +3,14 @@ import { Card } from 'bp-kit';
 import styled from 'styled-components';
 
 export const Page = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  main {
+    flex: 1;
+  }
+
   [id] {
     scroll-margin-top: 72px;
   }

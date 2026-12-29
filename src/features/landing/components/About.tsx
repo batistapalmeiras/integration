@@ -9,13 +9,12 @@ import {
   PURPOSE_HIGHLIGHT,
   STATEMENTS,
 } from '../model/constants';
-import { SiteSection } from '../model/enums';
 import { Column, Columns, Container, Grid, Panel, Paragraph, Photo, Section, Subtitle, TextLink, Title } from '../styles';
 import { Highlight, Pastor } from '../styles/About';
 
 export function About() {
   return (
-    <Section id={SiteSection.About} $soft>
+    <Section $soft>
       <Container>
         <Columns>
           <Column data-reveal>

@@ -19,5 +19,5 @@ export interface ISeries {
 
 export interface IFooterColumn {
   title: string;
-  links: { label: string; target: string }[];
+  links: { label: string; to: string }[];
 }

@@ -1,18 +1,18 @@
 // Local
+import { SitePage, sitePath } from '../../../routes/paths';
 import graduation from '../../../assets/landing/graduation.jpg';
 import kids from '../../../assets/landing/kids.jpg';
 import smallGroup from '../../../assets/landing/small-group.jpg';
 import solidarity from '../../../assets/landing/solidarity.jpg';
 import { ChannelVideo } from '../../../shared/types/channelVideo';
-import { SiteSection } from './enums';
 import { IFooterColumn, IParticipation, ISeries, IStatement } from './types';
 
 export const NAV_LINKS = [
-  { section: SiteSection.Home, label: 'Início' },
-  { section: SiteSection.About, label: 'Conheça' },
-  { section: SiteSection.Participate, label: 'Participe' },
-  { section: SiteSection.Messages, label: 'Mensagens' },
-  { section: SiteSection.Contribute, label: 'Contribua' },
+  { to: sitePath(), label: 'Início' },
+  { to: sitePath(SitePage.About), label: 'Conheça' },
+  { to: sitePath(SitePage.Participate), label: 'Participe' },
+  { to: sitePath(SitePage.Messages), label: 'Mensagens' },
+  { to: sitePath(SitePage.Contribute), label: 'Contribua' },
 ];
 
 export const HEADLINE = ['Mais que uma igreja,', 'Uma familia'];
@@ -215,17 +215,22 @@ export const REVEAL_OFFSET = '48px';
 
 export const PASTOR_ANCHOR = 'pastor';
 
+export const CONTACT_ANCHOR = 'contato';
+
 export const FOOTER_COLUMNS: IFooterColumn[] = [
   {
     title: 'Conheça',
     links: [
-      { label: 'Nossa História', target: SiteSection.About },
-      { label: 'Pastor', target: PASTOR_ANCHOR },
-      { label: 'Contribua', target: SiteSection.Contribute },
-      { label: 'Fale com a gente', target: SiteSection.Contact },
+      { label: 'Nossa História', to: sitePath(SitePage.About) },
+      { label: 'Pastor', to: sitePath(SitePage.About, PASTOR_ANCHOR) },
+      { label: 'Contribua', to: sitePath(SitePage.Contribute) },
+      { label: 'Fale com a gente', to: sitePath(undefined, CONTACT_ANCHOR) },
     ],
   },
-  { title: 'Participe', links: PARTICIPATIONS.map(({ title, anchor }) => ({ label: title, target: anchor })) },
+  {
+    title: 'Participe',
+    links: PARTICIPATIONS.map(({ title, anchor }) => ({ label: title, to: sitePath(SitePage.Participate, anchor) })),
+  },
 ];
 
 export const FOOTER_CHANNELS = [

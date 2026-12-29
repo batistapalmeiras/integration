@@ -56,4 +56,8 @@ export const Nav = styled.nav`
     font-weight: 600;
     color: ${({ theme }) => theme.colors.body};
   }
+
+  a.active {
+    color: ${({ theme }) => theme.colors.luxe};
+  }
 `;

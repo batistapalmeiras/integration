@@ -1,13 +1,12 @@
+// Libs
+import { Link } from 'react-router-dom';
 // Local
-import { useSectionScroll } from '../hooks/useSectionScroll';
+import { SitePage, sitePath } from '../../../routes/paths';
 import { BANK_LINK_TEXT, PARTICIPATIONS } from '../model/constants';
-import { SiteSection } from '../model/enums';
 import { Container, Paragraph, Section, TextLink, Title } from '../styles';
 import { Block, Blocks, Copy, Media } from '../styles/Participate';
 
 export function Participate() {
-  const scrollTo = useSectionScroll();
-
   const renderParagraph = (paragraph: string) => {
     const [before, after] = paragraph.split(BANK_LINK_TEXT);
     if (after === undefined) return paragraph;
@@ -15,7 +14,7 @@ export function Participate() {
     return (
       <>
         {before}
-        <TextLink href={`#${SiteSection.Contribute}`} onClick={scrollTo(SiteSection.Contribute)}>
+        <TextLink as={Link} to={sitePath(SitePage.Contribute)}>
           {BANK_LINK_TEXT}
         </TextLink>
         {after}
@@ -24,7 +23,7 @@ export function Participate() {
   };
 
   return (
-    <Section id={SiteSection.Participate}>
+    <Section>
       <Container>
         <Blocks>
           {PARTICIPATIONS.map(({ title, anchor, photo, photoAlt, paragraphs }, index) => (

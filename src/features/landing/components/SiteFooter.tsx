@@ -1,6 +1,7 @@
+// Libs
+import { Link } from 'react-router-dom';
 // Local
 import logo from '../../../assets/palmeiras-horizontal-verde.png';
-import { useSectionScroll } from '../hooks/useSectionScroll';
 import {
   ADDRESS,
   CHURCH_EMAIL,
@@ -14,8 +15,6 @@ import { Container, Muted, Subtitle } from '../styles';
 import { Bottom, Brand, Columns, Footer, FooterColumn } from '../styles/SiteFooter';
 
 export function SiteFooter() {
-  const scrollTo = useSectionScroll();
-
   return (
     <Footer>
       <Container>
@@ -23,10 +22,10 @@ export function SiteFooter() {
           {FOOTER_COLUMNS.map(({ title, links }) => (
             <FooterColumn key={title}>
               <Subtitle as="strong">{title}</Subtitle>
-              {links.map(({ label, target }) => (
-                <a key={label} href={`#${target}`} onClick={scrollTo(target)}>
+              {links.map(({ label, to }) => (
+                <Link key={label} to={to}>
                   {label}
-                </a>
+                </Link>
               ))}
             </FooterColumn>
           ))}

@@ -5,7 +5,6 @@ import { Button } from 'bp-kit';
 // Local
 import offering from '../../../assets/landing/offering.jpg';
 import { BANK_HOLDER, BANK_LINES, CONTRIBUTION_TEXT, PIX_KEY } from '../model/constants';
-import { SiteSection } from '../model/enums';
 import { Column, Columns, Container, Panel, Paragraph, Photo, Section, Subtitle, Title } from '../styles';
 import { Generosity } from '../styles/Contribution';
 
@@ -18,7 +17,7 @@ export function Contribution() {
   };
 
   return (
-    <Section id={SiteSection.Contribute}>
+    <Section>
       <Container>
         <Columns>
           <Column data-reveal>

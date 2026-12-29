@@ -10,7 +10,6 @@ import {
   YOUTUBE_UPLOADS_ID,
   YOUTUBE_WATCH_URL,
 } from '../model/constants';
-import { SiteSection } from '../model/enums';
 import { Container, Grid, Muted, Section, Subtitle, Title } from '../styles';
 import { Cover, Duration, Links, SeriesLink, VideoDescription, VideoLink, VideoTitle } from '../styles/Messages';
 
@@ -20,7 +19,7 @@ export function Messages() {
   const videos = useChannelVideos();
 
   return (
-    <Section id={SiteSection.Messages} $soft>
+    <Section $soft>
       <Container>
         <Title data-reveal>Mensagens</Title>
         <Grid>

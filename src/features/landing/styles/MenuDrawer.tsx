@@ -33,6 +33,10 @@ export const Panel = styled.div`
     font-weight: 600;
     color: ${({ theme }) => theme.colors.ink};
   }
+
+  a.active {
+    color: ${({ theme }) => theme.colors.luxe};
+  }
 `;
 
 export const CloseButton = styled.button`

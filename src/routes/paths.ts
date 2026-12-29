@@ -35,6 +35,13 @@ export enum AppRoute {
   Site = '/site',
 }
 
+export enum SitePage {
+  About = 'conheca',
+  Participate = 'participe',
+  Messages = 'mensagens',
+  Contribute = 'contribua',
+}
+
 export const profilePath = (profileId: string) => `${AppRoute.Profile}/${profileId}`;
 
 const sectionPath = (base: string, section?: string) => (section ? `${base}/${section}` : base);
@@ -42,6 +49,9 @@ const sectionPath = (base: string, section?: string) => (section ? `${base}/${se
 export const profileAccessPath = (profileId: string) => sectionPath(profilePath(profileId), 'acesso');
 
 export const memberPath = (personId: string, section?: string) => sectionPath(`${AppRoute.Members}/${personId}`, section);
+
+export const sitePath = (page?: SitePage, anchor?: string) =>
+  `${sectionPath(AppRoute.Site, page)}${anchor ? `#${anchor}` : ''}`;
 
 export const confirmMemberPath = (personId: string) => `${AppRoute.Membership}/${personId}/confirmar`;
 

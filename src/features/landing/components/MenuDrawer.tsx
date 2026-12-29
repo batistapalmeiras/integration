@@ -2,18 +2,17 @@
 import { MouseEvent } from 'react';
 // Libs
 import { X } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 // Local
 import { useMenuDrawer } from '../hooks/useMenuDrawer';
 import { NAV_LINKS } from '../model/constants';
-import { SiteSection } from '../model/enums';
 import { CloseButton, Overlay, Panel } from '../styles/MenuDrawer';
 
 interface IMenuDrawerProps {
   close: () => void;
-  goTo: (section: SiteSection) => (event: MouseEvent) => void;
 }
 
-export function MenuDrawer({ close, goTo }: IMenuDrawerProps) {
+export function MenuDrawer({ close }: IMenuDrawerProps) {
   useMenuDrawer(close);
 
   return (
@@ -22,10 +21,10 @@ export function MenuDrawer({ close, goTo }: IMenuDrawerProps) {
         <CloseButton type="button" aria-label="Fechar" onClick={close} autoFocus>
           <X size={24} aria-hidden="true" />
         </CloseButton>
-        {NAV_LINKS.map(({ section, label }) => (
-          <a key={section} href={`#${section}`} onClick={goTo(section)}>
+        {NAV_LINKS.map(({ to, label }) => (
+          <NavLink key={to} to={to} end onClick={close}>
             {label}
-          </a>
+          </NavLink>
         ))}
       </Panel>
     </Overlay>

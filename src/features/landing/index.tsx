@@ -1,33 +1,35 @@
+// Libs
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 // Local
+import { AppRoute, SitePage } from '../../routes/paths';
 import { About } from './components/About';
-import { Contact } from './components/Contact';
 import { Contribution } from './components/Contribution';
-import { Hero } from './components/Hero';
-import { Intro } from './components/Intro';
+import { Home } from './components/Home';
 import { Messages } from './components/Messages';
 import { Participate } from './components/Participate';
-import { ServiceInfo } from './components/ServiceInfo';
+import { Reveal } from './components/Reveal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
-import { useReveal } from './hooks/useReveal';
+import { useHashScroll } from './hooks/useHashScroll';
 import { Page } from './styles';
 
 export function LandingPage() {
-  const ref = useReveal<HTMLDivElement>();
+  const { pathname } = useLocation();
+  useHashScroll();
 
   return (
-    <Page ref={ref}>
+    <Page>
       <SiteHeader />
-      <main>
-        <Hero />
-        <Intro />
-        <ServiceInfo />
-        <About />
-        <Participate />
-        <Messages />
-        <Contribution />
-        <Contact />
-      </main>
+      <Reveal key={pathname}>
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path={SitePage.About} element={<About />} />
+          <Route path={SitePage.Participate} element={<Participate />} />
+          <Route path={SitePage.Messages} element={<Messages />} />
+          <Route path={SitePage.Contribute} element={<Contribution />} />
+          <Route path="*" element={<Navigate to={AppRoute.Site} replace />} />
+        </Routes>
+      </Reveal>
       <SiteFooter />
     </Page>
   );
