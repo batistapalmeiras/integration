@@ -57,7 +57,7 @@ export const STATEMENTS: IStatement[] = [
     title: 'Missão',
     text: 'A missão da Igreja Batista Palmeiras é tornar Jesus Cristo vivo e ativo em nós, de modo que o mundo experimente o amor, a graça e a misericórdia de Deus entre nós.',
   },
-  { title: 'Valores', text: 'Acreditamos em uma Igreja Bíblica, contemporânea, relevante e relacional.' },
+  { title: 'Valores', text: 'Acreditamos em uma Igreja Bíblica, contextualizada, simples, relevante e relacional.' },
 ];
 
 export const PASTOR_PARAGRAPHS = [
