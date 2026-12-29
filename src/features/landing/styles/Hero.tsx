@@ -9,7 +9,7 @@ export const Banner = styled.section`
   height: clamp(280px, 52vh, 420px);
   padding: 20px;
 
-  img {
+  > img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -20,41 +20,16 @@ export const Banner = styled.section`
   &::after {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.55);
     content: '';
   }
 `;
 
-export const Frame = styled.div`
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 820px;
-  padding: ${({ theme }) => theme.spacing.xxl} ${({ theme }) => theme.spacing.base};
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  text-align: center;
-  color: #fff;
-`;
-
-export const Headline = styled.h1`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: ${({ theme }) => theme.spacing.base};
-  margin: 0;
-
-  span {
-    font-size: clamp(16px, 2.2vw, 26px);
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  strong {
-    font-family: 'Caveat Brush', cursive;
-    font-size: clamp(44px, 6vw, 72px);
-    font-weight: 400;
-    line-height: 1.1;
-  }
+export const Heading = styled.h1`
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
 `;

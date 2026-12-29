@@ -3,7 +3,7 @@ import { useSectionScroll } from '../hooks/useSectionScroll';
 import { BANK_LINK_TEXT, PARTICIPATIONS } from '../model/constants';
 import { SiteSection } from '../model/enums';
 import { Container, Paragraph, Section, TextLink, Title } from '../styles';
-import { Block, Copy, Media } from '../styles/Participate';
+import { Block, Blocks, Copy, Media } from '../styles/Participate';
 
 export function Participate() {
   const scrollTo = useSectionScroll();
@@ -26,19 +26,21 @@ export function Participate() {
   return (
     <Section id={SiteSection.Participate}>
       <Container>
-        {PARTICIPATIONS.map(({ title, photo, photoAlt, paragraphs }, index) => (
-          <Block key={title} $reversed={index % 2 === 0} data-reveal>
-            <Copy>
-              <Title>{title}</Title>
-              {paragraphs.map((paragraph) => (
-                <Paragraph key={paragraph}>{renderParagraph(paragraph)}</Paragraph>
-              ))}
-            </Copy>
-            <Media>
-              <img src={photo} alt={photoAlt} loading="lazy" />
-            </Media>
-          </Block>
-        ))}
+        <Blocks>
+          {PARTICIPATIONS.map(({ title, photo, photoAlt, paragraphs }, index) => (
+            <Block key={title} $reversed={index % 2 === 0} data-reveal>
+              <Copy>
+                <Title>{title}</Title>
+                {paragraphs.map((paragraph) => (
+                  <Paragraph key={paragraph}>{renderParagraph(paragraph)}</Paragraph>
+                ))}
+              </Copy>
+              <Media>
+                <img src={photo} alt={photoAlt} loading="lazy" />
+              </Media>
+            </Block>
+          ))}
+        </Blocks>
       </Container>
     </Section>
   );

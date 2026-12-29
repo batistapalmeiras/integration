@@ -4,15 +4,15 @@ import { Button, Textarea, TextInput } from 'bp-kit';
 import { useContactForm } from '../hooks/useContactForm';
 import { CONTACT_PLACEHOLDER } from '../model/constants';
 import { SiteSection } from '../model/enums';
-import { Panel, Section, Title } from '../styles';
-import { ContactForm, Narrow } from '../styles/Contact';
+import { Container, Panel, Section, Title } from '../styles';
+import { ContactForm } from '../styles/Contact';
 
 export function Contact() {
   const { control, submit } = useContactForm();
 
   return (
     <Section id={SiteSection.Contact} $soft>
-      <Narrow data-reveal>
+      <Container data-reveal>
         <Title>Fale com a gente</Title>
         <Panel>
           <ContactForm onSubmit={submit} noValidate>
@@ -25,7 +25,7 @@ export function Contact() {
             </Button>
           </ContactForm>
         </Panel>
-      </Narrow>
+      </Container>
     </Section>
   );
 }

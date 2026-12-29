@@ -84,15 +84,3 @@ export const Photo = styled.img`
   border-radius: ${({ theme }) => theme.rounded.md};
   object-fit: cover;
 `;
-
-export const PhotoFrame = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: ${({ theme }) => theme.rounded.md};
-  background: ${({ theme }) => theme.colors.primarySoft};
-  font-size: ${({ theme }) => theme.typography.bodySm.fontSize};
-  color: ${({ theme }) => theme.colors.luxe};
-`;

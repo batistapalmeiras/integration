@@ -1,14 +1,15 @@
 // Libs
 import styled from 'styled-components';
-// Local
-import { Container } from '.';
-
-export const Narrow = styled(Container)`
-  max-width: 560px;
-`;
 
 export const ContactForm = styled.form`
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: ${({ theme }) => theme.spacing.base};
+
+  > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+
+  @media ${({ theme }) => theme.media.aboveMobile} {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 `;

@@ -1,6 +1,5 @@
 // Local
 import { About } from './components/About';
-import { BrandArt } from './components/BrandArt';
 import { Contact } from './components/Contact';
 import { Contribution } from './components/Contribution';
 import { Hero } from './components/Hero';
@@ -20,7 +19,6 @@ export function LandingPage() {
       <SiteHeader />
       <main>
         <Hero />
-        <BrandArt />
         <Intro />
         <ServiceInfo />
         <About />

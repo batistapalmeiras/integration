@@ -1,5 +1,6 @@
 // Local
-import history from '../../../assets/landing/history.jpg';
+import congregation from '../../../assets/landing/congregation.jpg';
+import pastor from '../../../assets/landing/pastor.jpg';
 import {
   HISTORY_PARAGRAPHS,
   PASTOR_EMAIL,
@@ -8,7 +9,7 @@ import {
   STATEMENTS,
 } from '../model/constants';
 import { SiteSection } from '../model/enums';
-import { Column, Columns, Container, Grid, Panel, Paragraph, Photo, PhotoFrame, Section, Subtitle, TextLink, Title } from '../styles';
+import { Column, Columns, Container, Grid, Panel, Paragraph, Photo, Section, Subtitle, TextLink, Title } from '../styles';
 import { Highlight, Pastor } from '../styles/About';
 
 export function About() {
@@ -23,7 +24,7 @@ export function About() {
             ))}
           </Column>
           <Column data-reveal>
-            <Photo src={history} alt="Pregação na Igreja Batista Palmeiras" loading="lazy" />
+            <Photo src={congregation} alt="Igreja reunida em oração" loading="lazy" />
           </Column>
         </Columns>
         <Grid>
@@ -36,7 +37,7 @@ export function About() {
         </Grid>
         <Highlight data-reveal>{PURPOSE_HIGHLIGHT}</Highlight>
         <Pastor data-reveal>
-          <PhotoFrame>Foto do pastor</PhotoFrame>
+          <Photo src={pastor} alt="Pastor Ismael Aredes" loading="lazy" />
           <Column>
             <Subtitle>Pastor Ismael Aredes</Subtitle>
             {PASTOR_PARAGRAPHS.map((paragraph) => (

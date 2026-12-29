@@ -1,29 +1,13 @@
 // Libs
 import styled, { css } from 'styled-components';
 
-export const Backdrop = styled.section`
-  padding: ${({ theme }) => theme.spacing.xl} 20px;
-  background: ${({ theme }) => theme.gradients.primary};
-  color: ${({ theme }) => theme.colors.onPrimary};
-`;
-
 export const Art = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: ${({ theme }) => theme.spacing.xl};
-
-  img {
-    width: 160px;
-    height: auto;
-  }
-`;
-
-export const Words = styled.div`
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  width: min(340px, 100%);
+  width: min(100%, clamp(300px, 90vh, 680px));
+  color: #fff;
   container-type: inline-size;
 `;
 

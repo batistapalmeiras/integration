@@ -1,7 +1,7 @@
 // Libs
 import styled from 'styled-components';
 // Local
-import { Panel, PhotoFrame } from '.';
+import { Panel, Photo } from '.';
 
 export const Highlight = styled.p`
   margin: 0;
@@ -13,13 +13,34 @@ export const Highlight = styled.p`
 `;
 
 export const Pastor = styled(Panel)`
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xl};
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
 
-  ${PhotoFrame} {
-    flex: 0 1 260px;
+  > ${Photo} {
     aspect-ratio: 1;
+    border-radius: 0;
+  }
+
+  > div {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: ${({ theme }) => theme.spacing.xl};
+  }
+
+  @media ${({ theme }) => theme.media.aboveMobile} {
+    flex-direction: row;
+
+    > ${Photo} {
+      flex: none;
+      width: 320px;
+      min-height: 320px;
+      aspect-ratio: auto;
+    }
+
+    > div {
+      flex: 1 1 0;
+    }
   }
 `;
