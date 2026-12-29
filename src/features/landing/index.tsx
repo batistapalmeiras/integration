@@ -10,12 +10,13 @@ import { ServiceInfo } from './components/ServiceInfo';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { useReveal } from './hooks/useReveal';
+import { Page } from './styles';
 
 export function LandingPage() {
   const ref = useReveal<HTMLDivElement>();
 
   return (
-    <div ref={ref}>
+    <Page ref={ref}>
       <SiteHeader />
       <main>
         <Hero />
@@ -28,6 +29,6 @@ export function LandingPage() {
         <Contact />
       </main>
       <SiteFooter />
-    </div>
+    </Page>
   );
 }

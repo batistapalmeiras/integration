@@ -1,5 +1,5 @@
 // Libs
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // Local
 import { LandingPage } from '../../../src/features/landing';
@@ -34,6 +34,16 @@ describe('landing page', () => {
       'href',
       'https://www.youtube.com/watch?v=abc123def45',
     );
+  });
+
+  it('opens the side menu and closes it after choosing a section', async () => {
+    const user = userEvent.setup();
+    Element.prototype.scrollIntoView = vi.fn();
+    renderScreen(<LandingPage />);
+    await user.click(screen.getByLabelText('Menu', { selector: 'button' }));
+    await user.click(within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('link', { name: 'Contribua' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('copies the PIX key', async () => {

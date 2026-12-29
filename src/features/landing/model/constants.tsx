@@ -5,7 +5,7 @@ import smallGroup from '../../../assets/landing/small-group.jpg';
 import solidarity from '../../../assets/landing/solidarity.jpg';
 import { ChannelVideo } from '../../../shared/types/channelVideo';
 import { SiteSection } from './enums';
-import { IParticipation, ISeries, IStatement } from './types';
+import { IFooterColumn, IParticipation, ISeries, IStatement } from './types';
 
 export const NAV_LINKS = [
   { section: SiteSection.Home, label: 'Início' },
@@ -70,6 +70,7 @@ export const BANK_LINK_TEXT = 'clique aqui';
 export const PARTICIPATIONS: IParticipation[] = [
   {
     title: 'Pequenos Grupos',
+    anchor: 'small-groups',
     photo: smallGroup,
     photoAlt: 'Pequeno grupo reunido em uma casa',
     paragraphs: [
@@ -80,6 +81,7 @@ export const PARTICIPATIONS: IParticipation[] = [
   },
   {
     title: 'Vida Solidária',
+    anchor: 'solidary-life',
     photo: solidarity,
     photoAlt: 'Entrega de refeições do Vida Solidária',
     paragraphs: [
@@ -92,6 +94,7 @@ export const PARTICIPATIONS: IParticipation[] = [
   },
   {
     title: 'Palmeiras Kids',
+    anchor: 'kids',
     photo: kids,
     photoAlt: 'Programação do Palmeiras Kids',
     paragraphs: [
@@ -100,6 +103,7 @@ export const PARTICIPATIONS: IParticipation[] = [
   },
   {
     title: 'Oficina do Discípulo',
+    anchor: 'discipleship',
     photo: graduation,
     photoAlt: 'Formatura de uma turma da Oficina do Discípulo',
     paragraphs: [
@@ -182,10 +186,12 @@ export const SERIES: ISeries[] = [
 export const CONTRIBUTION_TEXT =
   'Nossa Igreja se mantém por meio de ofertas voluntárias, quem frequenta a Batista Palmeiras sabe que sempre falamos em generosidade. Nos ajude a avançar cada vez mais. Você pode contribuir financeiramente pelos dados abaixo:';
 
+export const CNPJ = 'CNPJ: 16.886.715/0001-23';
+
 export const BANK_HOLDER = 'Igreja Batista Central no Palmeiras';
 
 export const BANK_LINES = [
-  'CNPJ: 16.886.715/0001-23 - PIX',
+  `${CNPJ} - PIX`,
   'Banco: ITAÚ (número 341)',
   'Agência: 3075',
   'Conta-Corrente: 01580-4',
@@ -199,8 +205,6 @@ export const CONTACT_SUBJECT = 'Contato pelo site';
 
 export const FOOTER_SLOGAN = 'Igreja Batista Palmeiras | Mais que uma Igreja, uma Família!';
 
-export const FOOTER_ADDRESS = 'Av. Dom João VI, 1676 | Bairro Palmeiras | Belo Horizonte - MG | CEP 30575-460';
-
 export const REVEAL_DURATION_MS = 900;
 
 export const REVEAL_STAGGER_MS = 120;
@@ -208,3 +212,24 @@ export const REVEAL_STAGGER_MS = 120;
 export const REVEAL_MAX_STEPS = 3;
 
 export const REVEAL_OFFSET = '48px';
+
+export const PASTOR_ANCHOR = 'pastor';
+
+export const FOOTER_COLUMNS: IFooterColumn[] = [
+  {
+    title: 'Conheça',
+    links: [
+      { label: 'Nossa História', target: SiteSection.About },
+      { label: 'Pastor', target: PASTOR_ANCHOR },
+      { label: 'Contribua', target: SiteSection.Contribute },
+      { label: 'Fale com a gente', target: SiteSection.Contact },
+    ],
+  },
+  { title: 'Participe', links: PARTICIPATIONS.map(({ title, anchor }) => ({ label: title, target: anchor })) },
+];
+
+export const FOOTER_CHANNELS = [
+  { label: 'YouTube', href: YOUTUBE_CHANNEL_URL },
+  { label: 'Spotify', href: SPOTIFY_URL },
+  { label: 'Playlist de mensagens', href: `${YOUTUBE_PLAYLIST_URL}${YOUTUBE_UPLOADS_ID}` },
+];

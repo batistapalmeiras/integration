@@ -2,6 +2,12 @@
 import { Card } from 'bp-kit';
 import styled from 'styled-components';
 
+export const Page = styled.div`
+  [id] {
+    scroll-margin-top: 72px;
+  }
+`;
+
 export const Section = styled.section<{ $soft?: boolean }>`
   padding: ${({ theme }) => theme.spacing.xxl} 20px;
   background: ${({ theme, $soft }) => ($soft ? theme.colors.surfaceSoft : theme.colors.canvas)};
@@ -41,6 +47,13 @@ export const Panel = styled(Card)`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.md};
+
+  @media ${({ theme }) => theme.media.mobile} {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 `;
 
 export const Title = styled.h2`

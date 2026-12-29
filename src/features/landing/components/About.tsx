@@ -3,6 +3,7 @@ import congregation from '../../../assets/landing/congregation.jpg';
 import pastor from '../../../assets/landing/pastor.jpg';
 import {
   HISTORY_PARAGRAPHS,
+  PASTOR_ANCHOR,
   PASTOR_EMAIL,
   PASTOR_PARAGRAPHS,
   PURPOSE_HIGHLIGHT,
@@ -36,7 +37,7 @@ export function About() {
           ))}
         </Grid>
         <Highlight data-reveal>{PURPOSE_HIGHLIGHT}</Highlight>
-        <Pastor data-reveal>
+        <Pastor id={PASTOR_ANCHOR} data-reveal>
           <Photo src={pastor} alt="Pastor Ismael Aredes" loading="lazy" />
           <Column>
             <Subtitle>Pastor Ismael Aredes</Subtitle>

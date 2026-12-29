@@ -20,13 +20,13 @@ export const Pastor = styled(Panel)`
 
   > ${Photo} {
     aspect-ratio: 1;
-    border-radius: 0;
+    border-radius: ${({ theme }) => theme.rounded.md};
   }
 
   > div {
     flex: 1 1 auto;
     justify-content: center;
-    padding: ${({ theme }) => theme.spacing.xl};
+    padding: ${({ theme }) => theme.spacing.base} 0 0;
   }
 
   @media ${({ theme }) => theme.media.aboveMobile} {
@@ -37,10 +37,12 @@ export const Pastor = styled(Panel)`
       width: 320px;
       min-height: 320px;
       aspect-ratio: auto;
+      border-radius: 0;
     }
 
     > div {
       flex: 1 1 0;
+      padding: ${({ theme }) => theme.spacing.xl};
     }
   }
 `;

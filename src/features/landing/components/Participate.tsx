@@ -27,8 +27,8 @@ export function Participate() {
     <Section id={SiteSection.Participate}>
       <Container>
         <Blocks>
-          {PARTICIPATIONS.map(({ title, photo, photoAlt, paragraphs }, index) => (
-            <Block key={title} $reversed={index % 2 === 0} data-reveal>
+          {PARTICIPATIONS.map(({ title, anchor, photo, photoAlt, paragraphs }, index) => (
+            <Block key={title} id={anchor} $reversed={index % 2 === 0} data-reveal>
               <Copy>
                 <Title>{title}</Title>
                 {paragraphs.map((paragraph) => (

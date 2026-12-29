@@ -13,7 +13,7 @@ export const Blocks = styled.div`
 `;
 
 export const Block = styled(Panel)<{ $reversed: boolean }>`
-  flex-direction: column;
+  flex-direction: column-reverse;
   overflow: hidden;
   gap: 0;
   padding: 0;
@@ -26,10 +26,11 @@ export const Block = styled(Panel)<{ $reversed: boolean }>`
 export const Copy = styled(Column)`
   flex: 1 1 auto;
   justify-content: center;
-  padding: ${({ theme }) => theme.spacing.xl};
+  padding: ${({ theme }) => theme.spacing.base} 0 0;
 
   @media ${({ theme }) => theme.media.aboveMobile} {
     flex: 1 1 0;
+    padding: ${({ theme }) => theme.spacing.xl};
   }
 `;
 
@@ -43,6 +44,7 @@ export const Media = styled.div`
     inset: 0;
     width: 100%;
     height: 100%;
+    border-radius: ${({ theme }) => theme.rounded.md};
     object-fit: cover;
   }
 
@@ -50,5 +52,9 @@ export const Media = styled.div`
     flex: 1 1 0;
     height: auto;
     min-height: 440px;
+
+    img {
+      border-radius: 0;
+    }
   }
 `;
