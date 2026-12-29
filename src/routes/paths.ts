@@ -32,6 +32,7 @@ export enum AppRoute {
   FormTypes = '/formularios/tipos',
   NewFormType = '/formularios/tipos/novo',
   PublicForm = '/formulario',
+  Site = '/site',
 }
 
 export const profilePath = (profileId: string) => `${AppRoute.Profile}/${profileId}`;

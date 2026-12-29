@@ -70,6 +70,8 @@ export const queryKeys = {
   volunteers: ['volunteers', 'list'] as const,
   volunteer: (id: string) => ['volunteers', id] as const,
   volunteerCandidates: ['volunteers', 'candidates'] as const,
+
+  channelVideos: ['site', 'channel-videos'] as const,
 };
 
 export const REFERENCE_STALE_TIME = 5 * 60_000;

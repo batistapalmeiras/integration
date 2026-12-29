@@ -31,6 +31,7 @@ import {
   FormPublicPage,
   FormsRoutes,
   IntegrationSignupPage,
+  LandingPage,
   MakeupAttendancePage,
   MemberProfilePage,
   NeighborhoodMapPage,
@@ -77,6 +78,7 @@ const isFormsDetail = (pathname: string) => !FORMS_TAB_PATHS.includes(pathname.r
 const MEMBERS_LIST: RouteTarget = { element: <MembersPage />, roles: GENERAL_ADMIN };
 
 export const PUBLIC_ROUTES: RouteDefinition[] = [
+  { path: AppRoute.Site, element: <LandingPage /> },
   { path: AppRoute.IntegrationSignup, element: <IntegrationSignupPage /> },
   { path: AppRoute.MakeupAttendance, element: <MakeupAttendancePage /> },
   { path: `${AppRoute.MakeupAttendance}/:token`, element: <Navigate to={AppRoute.MakeupAttendance} replace /> },

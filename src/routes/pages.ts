@@ -21,6 +21,7 @@ export const ForgotPasswordPage = lazyPage(() => import('../features/access/page
 export const ResetPasswordPage = lazyPage(() => import('../features/access/pages/Auth'), 'ResetPasswordPage');
 export const AuthPages = lazyPage(() => import('../features/access/pages/Auth'), 'AuthPages');
 
+export const LandingPage = lazyPage(() => import('../features/landing'), 'LandingPage');
 export const IntegrationSignupPage = lazyPage(() => import('../features/integrationSignup'), 'IntegrationSignupPage');
 export const MakeupAttendancePage = lazyPage(() => import('../features/makeupAttendance'), 'MakeupAttendancePage');
 export const MembershipInterestPage = lazyPage(() => import('../features/membershipForm/pages/MembershipInterest'), 'MembershipInterestPage');
