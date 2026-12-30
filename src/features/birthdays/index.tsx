@@ -19,7 +19,7 @@ import {
 } from '../../shared/domain/birthdays';
 import { monthName, shortMonthName, todayKey } from '../../shared/domain/dates';
 import { errorMessage } from '../../shared/lib/queryCache';
-import { AppRoute } from '../../routes/paths';
+import { memberPath } from '../../routes/paths';
 // Local
 import { MONTHS } from './model/constants';
 import { useBoard } from './hooks/useBoard';
@@ -103,7 +103,7 @@ export function BirthdaysPage() {
             const age = birthdayAgeLabel(birthday.birthDate, currentYear, today);
             return (
               <BirthdayCard key={birthday.personId} $today={isToday}>
-                <RowButton type="button" onClick={() => navigate(`${AppRoute.Members}/${birthday.personId}`)}>
+                <RowButton type="button" onClick={() => navigate(memberPath(birthday.personId))}>
                   <DateBadge date={birthday.birthDate} strong={isToday} />
                   <ListGrow>
                     <Name>{birthday.name}</Name>

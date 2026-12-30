@@ -3,14 +3,15 @@ import { Skeleton, text } from "bp-kit";
 import { ChevronRight } from "lucide-react";
 // Components
 import { DateBadge } from "../../../shared/components/DateBadge";
+import { ListChevron, ListGrow } from "../../../shared/components/List";
 import { birthdayMonth, birthdaysInMonth, upcomingBirthdaysInWeek, isBirthdayToday } from "../../../shared/domain/birthdays";
 import { todayKey } from "../../../shared/domain/dates";
 import { useMemberBirthdays } from "../../../shared/queries/person";
 import { NAV_ITEMS } from "../../../routes/navigation";
+import { memberPath } from "../../../routes/paths";
 // Local
 import { birthdayDetail } from "../model/birthdays";
 import {
-  AgendaItem,
   AgendaList,
   AgendaTitle,
   PanelTitle,
@@ -19,7 +20,7 @@ import {
   PanelText,
   ViewAllButton,
 } from "../styles";
-import { AreaHeading } from "../styles/BirthdaysHighlight";
+import { AreaHeading, BirthdayLink } from "../styles/BirthdaysHighlight";
 
 export function BirthdaysHeading({ area }: { area: string }) {
   const { data } = useMemberBirthdays();
@@ -54,16 +55,17 @@ export function BirthdaysHighlight() {
       {week.length > 0 && (
         <AgendaList>
           {week.map((birthday) => (
-            <AgendaItem key={birthday.personId}>
+            <BirthdayLink key={birthday.personId} to={memberPath(birthday.personId)}>
               <DateBadge
                 date={birthday.birthDate}
                 strong={isBirthdayToday(birthday.birthDate, today)}
               />
-              <span>
+              <ListGrow>
                 <AgendaTitle>{birthday.name}</AgendaTitle>
                 <Detail>{birthdayDetail(birthday, today)}</Detail>
-              </span>
-            </AgendaItem>
+              </ListGrow>
+              <ListChevron />
+            </BirthdayLink>
           ))}
         </AgendaList>
       )}
